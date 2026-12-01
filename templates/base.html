@@ -21,15 +21,15 @@
 <link rel="stylesheet" href="{{ root }}assets/css/site.css?v={{ css_v }}">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="{{ root }}"><img src="{{ root }}assets/img/brand/mark.webp" alt="" width="40" height="40"><span>{{ site.name }}</span></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
-    <nav id="site-nav" class="site-nav">
+    <nav id="site-nav" class="site-nav" aria-label="Main menu">
       {% for n in site.nav %}<a href="{{ root }}{{ n.url.lstrip('/') }}"{% if current == n.url %} aria-current="page"{% endif %}>{{ n.label }}</a>{% endfor %}
     </nav>
   </div>
-</header>
 {% set b = current_bogo %}
 {% if b and b.start and current != '/bogo/' %}
 {% if b.show_from and b.show_from < b.start %}
@@ -41,7 +41,8 @@
   <span class="wrap">{{ b.live_banner or ("BOGO's are LIVE! " ~ b.detail.title) }}{% if b.end %} <span class="live-banner-date">through {{ b.end.strftime('%A, %B ') ~ b.end.day }}</span>{% endif %} <span class="live-banner-cta">Shop the deals &rarr;</span></span>
 </a>
 {% endif %}
-<main>
+</header>
+<main id="main">
 {% block content %}{% endblock %}
 </main>
 <footer class="site-footer">

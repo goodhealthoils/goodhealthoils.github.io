@@ -54,5 +54,23 @@ in her stephne@goodhealthoils.com Chrome profile); offer 3 banner style options,
 they exist (she likes upscale casual elegant, but mix it up). Put the options in `banner_options` so they show at
 `/promos/<slug>/banner-options/`. Fall back to the doTERRA Digital Marketing Kit only if she doesn't like any OneDrop option.
 
+## Accessibility rules (WCAG 2.1 AA - keep every update compliant)
+- **Small labels are pill tags.** `.kicker` = gold pill (#b8975a background, #2f2a36 text). Holiday/seasonal promos set
+  `kicker_style: holiday` in their YAML for the red pill (#8e1b2c background, white text) on their page and home feature.
+  Never put gold (#b8975a) text on the light background - gold is only for pill backgrounds and decorative lines.
+- **Promo pictures need real alt text.** Give every promo item (and `featured`, `home_card`) an `alt:` with the product
+  name, size, a few words about the photo, and any price/PV/dates shown in the image or on the card, e.g.
+  `alt: "Winterberry Festive Blend 15 mL, holiday photo with plaid ribbon. Wholesale $32.00."` Hero images use `hero_alt:`.
+  Never invent prices - use the ones in the picture or already on the card.
+- **Newsletter text version.** Each month, fill in `text:` in `content/newsletter.yml` (headings, paragraphs, bullets) with
+  everything the newsletter images say. It shows under the images as "Read this newsletter as text".
+- **Heading levels.** One `<h1>` per page; don't skip levels. Cards directly under a page's `<h1>` use `card(..., h=2)`;
+  the `.card-title` class keeps the look the same whatever the tag. Style headings by class, never by tag.
+- **New-tab links** get hidden " (opens in new tab)" text automatically (`mark_new_tab_links` in build.py) - keep using
+  `target="_blank"` and the `ext()` macro; no visible arrows needed.
+- Other built-ins to keep: the "Skip to main content" link, `<main id="main">`, the BOGO bar inside `<header>`,
+  `aria-label` on navs ("Main menu", "Topics") and on Learn video links ("Play video: <title>"), and the
+  `.visually-hidden` class for text meant only for screen readers.
+
 ## Known gaps
 - 90 Day Reset: Month 2 and Month 3 "Order" have no link yet; Month 3 Checklist and About use the same document.

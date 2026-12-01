@@ -12,12 +12,14 @@ end: 2026-11-30
 show_until: 2026-12-31
 home_card:
   image: assets/img/promos/bogo-2026-11/hero.webp
+  alt: "dōTERRA BOGO Pure Joy, November 23-30, essential oil bottles scattered with autumn leaves"
   title: Pure Joy BOGO
   caption: Buy one, get one FREE - November 23-30, while supplies last
 detail:
   title: Pure Joy BOGO
   subtitle: November 23-30 - while supplies last
   hero_image: assets/img/promos/bogo-2026-11/hero.webp
+  hero_alt: "dōTERRA BOGO Pure Joy, November 23-30, essential oil bottles scattered with autumn leaves"
   hero_url: https://www.doterra.com/US/en/bogo?OwnerID=88739
   intro:
     - BOGO's are back! This week we have some beautiful pairings of cozy, joyful favorites, just in time for the holidays.
@@ -38,6 +40,7 @@ detail:
     price: "Wholesale $175.50 | Retail $234.00 | 175.50 PV"
     sold: "49% sold as of Nov 30"
     image: assets/img/promos/bogo-2026-11/bundle-pricing.webp
+    alt: "Pure Joy BOGO Bundle, November 23-30, bottles from all five pairings on a table. Save up to $146. Retail $234.00, Wholesale $175.50, PV 175.50."
     url: https://www.doterra.com/US/en/bogo?OwnerID=88739
     button: Get the BOGO Bundle
   items:
@@ -47,6 +50,7 @@ detail:
       sold: "33% sold as of Nov 30"
       caption: $25 wholesale savings!
       image: assets/img/promos/bogo-2026-11/citrus-bloom-citrus-bliss.webp
+      alt: "Pure Joy BOGO, November 23-30: buy Citrus Bloom Springtime Blend 15 mL, get Citrus Bliss Invigorating Blend 15 mL free. Wholesale $28.50."
       url: https://www.doterra.com/US/en/bogo?OwnerID=88739
     - title: Buy Madagascar Vanilla 5 mL
       subtitle: Get Gingerbread Cookie 15 mL FREE
@@ -54,6 +58,7 @@ detail:
       sold: "80% sold as of Nov 30"
       caption: $30 wholesale savings!
       image: assets/img/promos/bogo-2026-11/madagascar-vanilla-gingerbread-cookie.webp
+      alt: "Pure Joy BOGO, November 23-30: buy Madagascar Vanilla 5 mL, get Gingerbread Cookie Spice Blend 15 mL free. Wholesale $40.00."
       url: https://www.doterra.com/US/en/bogo?OwnerID=88739
     - title: Buy On Guard 15 mL
       subtitle: Get Breathe 15 mL FREE
@@ -61,6 +66,7 @@ detail:
       sold: "44% sold as of Nov 30"
       caption: $29 wholesale savings!
       image: assets/img/promos/bogo-2026-11/on-guard-breathe.webp
+      alt: "Pure Joy BOGO, November 23-30: buy On Guard Protective Blend 15 mL, get Breathe Respiratory Blend 15 mL free. Wholesale $39.00."
       url: https://www.doterra.com/US/en/bogo?OwnerID=88739
     - title: Buy Peppermint 15 mL
       subtitle: Get Tangerine 15 mL FREE
@@ -68,6 +74,7 @@ detail:
       sold: "91% sold as of Nov 30"
       caption: $16 wholesale savings!
       image: assets/img/promos/bogo-2026-11/peppermint-tangerine.webp
+      alt: "Pure Joy BOGO, November 23-30: buy Peppermint 15 mL, get Tangerine 15 mL free. Wholesale $26.00."
       url: https://www.doterra.com/US/en/bogo?OwnerID=88739
     - title: Buy Serenity 15 mL
       subtitle: Get Cedarwood 15 mL + Wild Orange 15 mL FREE
@@ -75,5 +82,6 @@ detail:
       sold: "41% sold as of Nov 30"
       caption: $29 wholesale savings!
       image: assets/img/promos/bogo-2026-11/serenity-cedarwood-wild-orange.webp
+      alt: "Pure Joy BOGO, November 23-30: buy Serenity Restful Blend 15 mL, get Cedarwood 15 mL and Wild Orange 15 mL free. Wholesale $42.00."
       url: https://www.doterra.com/US/en/bogo?OwnerID=88739
   footnote: Each BOGO pairing has a limit of 5 per order. This limit also applies to the BOGO Bundle. While supplies last.

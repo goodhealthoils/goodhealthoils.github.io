@@ -5,7 +5,7 @@ Reads content/*.yml and content/promos/*.yml, renders templates/*.html, and writ
 finished static site to _site/. GitHub Actions runs this on every push (see
 .github/workflows/pages.yml). Run locally with:  python3 build.py
 """
-import datetime, hashlib, os, shutil, sys
+import datetime, hashlib, os, re, shutil, sys
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
@@ -50,6 +50,14 @@ def load_promos():
         promos.append(p)
     return promos
 
+NEW_TAB_LINK = re.compile(r'(<a\b[^>]*\btarget="_blank"[^>]*>)(.*?)(</a>)', re.S)
+NEW_TAB_NOTE = '<span class="visually-hidden"> (opens in new tab)</span>'
+
+def mark_new_tab_links(html):
+    """Accessibility: every link that opens a new tab says so to screen readers (hidden text, no visible change)."""
+    return NEW_TAB_LINK.sub(lambda m: m.group(0) if 'opens in new tab' in m.group(2)
+                            else m.group(1) + m.group(2) + NEW_TAB_NOTE + m.group(3), html)
+
 def main():
     site = load('site.yml')
     env = Environment(loader=FileSystemLoader(os.path.join(ROOT, 'templates')),
@@ -79,7 +87,7 @@ def main():
                                                  year=datetime.date.today().year, css_v=css_v, js_v=js_v, **ctx)
         dest = os.path.join(OUT, url_path.strip('/'), 'index.html')
         os.makedirs(os.path.dirname(dest), exist_ok=True)
-        with open(dest, 'w', encoding='utf-8') as f: f.write(html)
+        with open(dest, 'w', encoding='utf-8') as f: f.write(mark_new_tab_links(html))
 
     render('index.html', '', page=load('home.yml'), promos=home_promos, title=None)
     render('about.html', 'about', page=load('about.yml'), title='About')
@@ -97,7 +105,7 @@ def main():
     render('bogo.html', 'bogo', promo=current_bogo, title='BOGO Week')
     render('promo-archive.html', 'promos', promos=promos, title='All Promotions', noindex=True)
     with open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8') as f:
-        f.write(env.get_template('404.html').render(site=site, root='/', current='', year=datetime.date.today().year, title='Page not found', css_v=css_v, js_v=js_v))
+        f.write(mark_new_tab_links(env.get_template('404.html').render(site=site, root='/', current='', year=datetime.date.today().year, title='Page not found', css_v=css_v, js_v=js_v)))
     for w in warnings: print('WARNING:', w)
     print(f'Built {sum(len(fs) for _,_,fs in os.walk(OUT))} files into _site/')
 

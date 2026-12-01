@@ -1,17 +1,20 @@
 # SEASONAL / HOLIDAY promotion. Shows as a picture on the home page that opens its own detail page in a new tab.
 slug: holiday-2026
 type: seasonal
+kicker_style: holiday     # red pill tags on this page and its home-page feature
 show_on_home: true
 start: 2026-11-01
 end: 2026-12-31
 home_card:
   image: assets/img/promos/holiday-2026/hero.webp
+  alt: "dōTERRA A Season of Wōnder 2026 Holiday Collection: Advent Calendar, red Lumist diffuser, holiday blends, Mini Stick Trio, Pink Sand Lip Oil, Vanilla Dream hand cream, and Cinnamon and Lemon-Lime Drops"
   title: 2026 Holiday Collection
   caption: A Season of Wōnder - festive favorites and gifts, while supplies last
 detail:
   title: Holiday Collection 2026
   subtitle: A Season of Wōnder - While Supplies Last
   hero_image: assets/img/promos/holiday-2026/hero.webp
+  hero_alt: "dōTERRA A Season of Wōnder 2026 Holiday Collection: Advent Calendar, red Lumist diffuser, holiday blends, Mini Stick Trio, Pink Sand Lip Oil, Vanilla Dream hand cream, and Cinnamon and Lemon-Lime Drops"
   hero_url: https://www.doterra.com/US/en/pl/holiday-offers?OwnerID=88739
   intro:
     - Ready for the holidays? Here's a beautiful way to get ready and grab a few stocking stuffers and gifts at the same time.
@@ -19,14 +22,14 @@ detail:
   links:
     - {label: Shop the Holiday Collection, url: "https://www.doterra.com/US/en/pl/holiday-offers?OwnerID=88739"}
   items:
-    - {title: 2026 Advent Calendar - 12 Days of Wellness, image: assets/img/promos/holiday-2026/advent-calendar.webp, price: "Wholesale $125.00", url: "https://www.doterra.com/US/en/p/advent-calendar-2026?OwnerID=88739", sold: "88% sold as of Nov 30"}
-    - {title: Red Lumist + Holiday Joy, image: assets/img/promos/holiday-2026/lumist-holiday-joy.webp, price: "Wholesale $59.00", url: "https://www.doterra.com/US/en/p/lumist-diffuser-holiday-joy?OwnerID=88739", sold: "79% sold as of Nov 30"}
-    - {title: Holiday Joy 15 mL, image: assets/img/promos/holiday-2026/holiday-joy.webp, price: "Wholesale $28.50", url: "https://www.doterra.com/US/en/p/holiday-joy-oil?OwnerID=88739", sold: "81% sold as of Nov 30"}
-    - {title: Holiday Peace 15 mL, image: assets/img/promos/holiday-2026/holiday-peace.webp, price: "Wholesale $28.50", url: "https://www.doterra.com/US/en/p/doterra-holiday-peace-oil?OwnerID=88739", sold: "56% sold as of Nov 30"}
-    - {title: Winterberry 15 mL, image: assets/img/promos/holiday-2026/winterberry.webp, price: "Wholesale $32.00", url: "https://www.doterra.com/US/en/p/winterberry-oil?OwnerID=88739", sold: "81% sold as of Nov 30"}
-    - {title: Yule Log 15 mL, image: assets/img/promos/holiday-2026/yule-log.webp, price: "Wholesale $28.50", url: "https://www.doterra.com/US/en/p/yule-log-oil?OwnerID=88739", sold: "39% sold as of Nov 30"}
-    - {title: Vanilla Dream Restorative Hand Cream, image: assets/img/promos/holiday-2026/vanilla-dream-hand-cream.webp, price: "Wholesale $14.50", url: "https://www.doterra.com/US/en/p/vanilla-dream-restorative-hand-cream?OwnerID=88739", status: SOLD OUT}
-    - {title: Mini Stick Trio, image: assets/img/promos/holiday-2026/mini-stick-trio.webp, price: "Wholesale $48.00", url: "https://www.doterra.com/US/en/p/mini-stick-trio?OwnerID=88739", sold: "32% sold as of Nov 30"}
-    - {title: Pink Sand Lip Oil, image: assets/img/promos/holiday-2026/pink-sand-lip-oil.webp, price: "Wholesale $16.50", url: "https://www.doterra.com/US/en/p/pink-sand-lip-oil?OwnerID=88739", sold: "59% sold as of Nov 30"}
-    - {title: Lemon-Lime Drops, image: assets/img/promos/holiday-2026/lemon-lime-drops.webp, price: "Wholesale $14.50", url: "https://www.doterra.com/US/en/p/lemon-lime-drops?OwnerID=88739", sold: "57% sold as of Nov 30"}
-    - {title: Cinnamon Drops, image: assets/img/promos/holiday-2026/cinnamon-drops.webp, price: "Wholesale $14.50", url: "https://www.doterra.com/US/en/p/cinnamon-drops?OwnerID=88739", sold: "50% sold as of Nov 30"}
+    - {title: 2026 Advent Calendar - 12 Days of Wellness, alt: "dōTERRA 2026 Advent Calendar, 12 Days of Wellness, a red plaid keepsake box with 12 numbered gift packages. Wholesale $125.00.", image: assets/img/promos/holiday-2026/advent-calendar.webp, price: "Wholesale $125.00", url: "https://www.doterra.com/US/en/p/advent-calendar-2026?OwnerID=88739", sold: "88% sold as of Nov 30"}
+    - {title: Red Lumist + Holiday Joy, alt: "Red Lumist motion-activated diffuser with Holiday Joy Holiday Blend 15 mL, on a plaid gift box. Wholesale $59.00.", image: assets/img/promos/holiday-2026/lumist-holiday-joy.webp, price: "Wholesale $59.00", url: "https://www.doterra.com/US/en/p/lumist-diffuser-holiday-joy?OwnerID=88739", sold: "79% sold as of Nov 30"}
+    - {title: Holiday Joy 15 mL, alt: "Holiday Joy Holiday Blend 15 mL, holiday photo with plaid ribbon. Wholesale $28.50.", image: assets/img/promos/holiday-2026/holiday-joy.webp, price: "Wholesale $28.50", url: "https://www.doterra.com/US/en/p/holiday-joy-oil?OwnerID=88739", sold: "81% sold as of Nov 30"}
+    - {title: Holiday Peace 15 mL, alt: "Holiday Peace Holiday Blend 15 mL, holiday photo with plaid ribbon and a silver bell. Wholesale $28.50.", image: assets/img/promos/holiday-2026/holiday-peace.webp, price: "Wholesale $28.50", url: "https://www.doterra.com/US/en/p/doterra-holiday-peace-oil?OwnerID=88739", sold: "56% sold as of Nov 30"}
+    - {title: Winterberry 15 mL, alt: "Winterberry Festive Blend 15 mL, holiday photo with plaid ribbon. Wholesale $32.00.", image: assets/img/promos/holiday-2026/winterberry.webp, price: "Wholesale $32.00", url: "https://www.doterra.com/US/en/p/winterberry-oil?OwnerID=88739", sold: "81% sold as of Nov 30"}
+    - {title: Yule Log 15 mL, alt: "Yule Log Inviting Blend 15 mL, holiday photo with plaid ribbon and a gold ornament. Wholesale $28.50.", image: assets/img/promos/holiday-2026/yule-log.webp, price: "Wholesale $28.50", url: "https://www.doterra.com/US/en/p/yule-log-oil?OwnerID=88739", sold: "39% sold as of Nov 30"}
+    - {title: Vanilla Dream Restorative Hand Cream, alt: "Vanilla Dream Restorative Hand Cream 2.5 oz, beside gold holiday trees. Wholesale $14.50.", image: assets/img/promos/holiday-2026/vanilla-dream-hand-cream.webp, price: "Wholesale $14.50", url: "https://www.doterra.com/US/en/p/vanilla-dream-restorative-hand-cream?OwnerID=88739", status: SOLD OUT}
+    - {title: Mini Stick Trio, alt: "Mini Stick Trio with Deep Blue, Frankincense and Serenity Sticks, 10 g each, on red with gold ribbon. Wholesale $48.00.", image: assets/img/promos/holiday-2026/mini-stick-trio.webp, price: "Wholesale $48.00", url: "https://www.doterra.com/US/en/p/mini-stick-trio?OwnerID=88739", sold: "32% sold as of Nov 30"}
+    - {title: Pink Sand Lip Oil, alt: "Pink Sand Lip Oil beside a white knit stocking with green ribbon. Wholesale $16.50.", image: assets/img/promos/holiday-2026/pink-sand-lip-oil.webp, price: "Wholesale $16.50", url: "https://www.doterra.com/US/en/p/pink-sand-lip-oil?OwnerID=88739", sold: "59% sold as of Nov 30"}
+    - {title: Lemon-Lime Drops, alt: "Lemon-Lime Drops, 30-drop pouch with wrapped gifts and candy canes. Wholesale $14.50.", image: assets/img/promos/holiday-2026/lemon-lime-drops.webp, price: "Wholesale $14.50", url: "https://www.doterra.com/US/en/p/lemon-lime-drops?OwnerID=88739", sold: "57% sold as of Nov 30"}
+    - {title: Cinnamon Drops, alt: "Cinnamon Drops, 30-drop pouch with wrapped gifts and candy canes. Wholesale $14.50.", image: assets/img/promos/holiday-2026/cinnamon-drops.webp, price: "Wholesale $14.50", url: "https://www.doterra.com/US/en/p/cinnamon-drops?OwnerID=88739", sold: "50% sold as of Nov 30"}

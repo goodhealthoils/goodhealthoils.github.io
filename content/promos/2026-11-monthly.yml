@@ -5,7 +5,7 @@ month: November 2026
 show_on_home: true
 banner:                      # wide banner at the top of the promotions section (OneDrop by default)
   image: assets/img/promos/2026-11/banner.webp
-  alt: November 2026 promotions - Product of the Month Adaptiv 5 mL and the 2026 Holiday Collection
+  alt: "USA November promotions: FREE Product of the Month Adaptiv 5 mL, and the 2026 Holiday Collection with the Advent Calendar, holiday blends, red Lumist diffuser, lip oil, hand cream, drops and Mini Stick Trio. Items available while supplies last."
   url: https://www.doterra.com/US/en/promotions?OwnerID=88739
 banner_options:              # the 3 style choices shown at /promos/<slug>/banner-options/
   - {label: A, image: assets/img/promos/2026-11/banner-option-a.webp, note: "Holiday-forward watercolor leaves with the 2026 Holiday Collection (OneDrop, Jan Kohler)"}
@@ -14,6 +14,7 @@ banner_options:              # the 3 style choices shown at /promos/<slug>/banne
 intro: Celebrate holiday moments, start new traditions, and find a little wonder in your everyday routine.
 items:                       # one picture card per promotion; picture opens url in a new tab
   - title: Adaptiv 5 mL
+    alt: "Inhale. Exhale. Adapt. Hands holding Adaptiv Calming Blend 5 mL. FREE Product of the Month."
     subtitle: FREE with a 125 PV LRP order, Nov 1-15
     image: assets/img/promos/2026-11/adaptiv-pom.webp
     url: https://www.doterra.com/US/en/p/adaptiv-oil?OwnerID=88739
@@ -21,6 +22,7 @@ items:                       # one picture card per promotion; picture opens url
       Get Adaptiv 5 mL FREE when your 125 PV Loyalty Rewards order processes November 1-15, or anytime this month with a
       Foundational Wellness Bundle purchase. Adaptiv Calming Blend helps you feel calm and steady when life gets busy.
   - title: Midnight Forest
+    alt: "Midnight Forest Nature Blend 15 mL with a pink pumpkin and leaves. Available for a limited time."
     subtitle: Still available while supplies last
     image: assets/img/promos/2026-11/midnight-forest.webp
     url: https://www.doterra.com/US/en/p/midnight-forest-oil?OwnerID=88739
@@ -28,6 +30,7 @@ items:                       # one picture card per promotion; picture opens url
       Bring the deep, woodsy aroma of Siberian Fir, Wild Orange and Frankincense home. Diffuse it for a grounding,
       peaceful atmosphere even when you can't get outside.
   - title: New Products
+    alt: "2026 New Products: limited Pocket Diffusers, InTune Stick and 15 mL oil, On Guard Stick, Naio, and IKISE Skin Care and Immortelle."
     subtitle: IKISE skincare, Pocket Diffusers and more
     image: assets/img/promos/2026-11/new-products.webp
     url: https://www.doterra.com/US/en/pl/new-products?OwnerID=88739

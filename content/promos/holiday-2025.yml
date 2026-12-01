@@ -1,6 +1,7 @@
 # ARCHIVE - Holiday 2025 (old hidden page "Holiday 2025")
 slug: holiday-2025
 type: seasonal
+kicker_style: holiday
 show_on_home: false
 start: '2025-11-01'
 end: '2025-12-31'

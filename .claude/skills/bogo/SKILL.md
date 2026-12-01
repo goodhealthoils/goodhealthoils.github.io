@@ -70,6 +70,8 @@ d3opzdukpbxlns.cloudfront.net and issuu.com. If something new is blocked, tell h
      image: assets/img/promos/bogo-2026-11/citrus-bloom-citrus-bliss.webp
      url: https://www.doterra.com/US/en/bogo?OwnerID=88739
    ```
+   Give every item, `featured`, `home_card` and the hero (`hero_alt`) real alt text (see "Accessibility rules" in
+   CLAUDE.md): products, sizes, what the photo shows, and the price/PV/dates in the graphic.
    Put the BOGO Bundle in `detail.featured` (not `items`) - it shows as a moderate gold-framed card at the very top of the
    live page, under the eBook. Fields: kicker, title, subtitle (what's included + any free gift), text (savings), price
    ("Wholesale $X | Retail $Y | Z PV"), image (the bundle `...-Pricing-Post.jpg`), url, button. Read the bundle line at the

@@ -6,7 +6,7 @@
   <div class="cta-row"><a class="btn" href="{{ site.links.create_account }}" target="_blank" rel="noopener">Create an Account</a><a class="btn btn-outline" href="{{ page.catalog_url }}" target="_blank" rel="noopener">See the Entire Catalog</a></div>
   <ol class="steps">{% for s in page.steps %}<li>{{ s }}</li>{% endfor %}</ol>
 </div></section>
-<nav class="wrap toc">{% for s in page.sections %}<a href="#{{ s.title|lower|replace(' ','-')|replace(',','') }}">{{ s.title }}</a>{% endfor %}</nav>
+<nav class="wrap toc" aria-label="Topics">{% for s in page.sections %}<a href="#{{ s.title|lower|replace(' ','-')|replace(',','') }}">{{ s.title }}</a>{% endfor %}</nav>
 {% for s in page.sections %}
 <section class="wrap shop-sec" id="{{ s.title|lower|replace(' ','-')|replace(',','') }}">
   <h2>{{ s.title }}</h2>

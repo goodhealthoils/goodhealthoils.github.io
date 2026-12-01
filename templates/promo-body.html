@@ -1,11 +1,12 @@
 {% from "macros.html" import card, ext, src %}
 {% set d = promo.detail %}
+{% set kc = 'kicker kicker-holiday' if promo.kicker_style == 'holiday' else 'kicker' %}
 {% if d.featured %}{% set f = d.featured %}
 <section class="wrap featured-wrap">
   <article class="featured">
-    <a class="featured-media"{{ ext(f.url) }}><img src="{{ src(root, f.image) }}" alt="{{ f.title }}" loading="lazy"></a>
+    <a class="featured-media"{{ ext(f.url) }}><img src="{{ src(root, f.image) }}" alt="{{ f.alt or f.title }}" loading="lazy"></a>
     <div class="featured-text">
-      {% if f.kicker %}<p class="kicker">{{ f.kicker }}</p>{% endif %}
+      {% if f.kicker %}<p class="{{ kc }}">{{ f.kicker }}</p>{% endif %}
       <h2>{% if f.url %}<a{{ ext(f.url) }}>{{ f.title }}</a>{% else %}{{ f.title }}{% endif %}</h2>
       {% if f.subtitle %}<p class="card-sub">{{ f.subtitle }}</p>{% endif %}
       {% if f.text %}<p>{{ f.text }}</p>{% endif %}
@@ -18,10 +19,10 @@
 {% endif %}
 <section class="page-head">
   <div class="wrap split">
-    <a class="split-media"{{ ext(d.hero_url) }}><img src="{{ src(root, d.hero_image) }}" alt="{{ d.title }}"></a>
+    <a class="split-media"{{ ext(d.hero_url) }}><img src="{{ src(root, d.hero_image) }}" alt="{{ d.hero_alt or d.title }}"></a>
     <div class="split-text">
       <h1>{{ d.title }}</h1>
-      {% if d.subtitle %}<p class="kicker">{{ d.subtitle }}</p>{% endif %}
+      {% if d.subtitle %}<p class="{{ kc }}">{{ d.subtitle }}</p>{% endif %}
       {% for para in d.intro or [] %}<p>{{ para }}</p>{% endfor %}
       <div class="cta-row">{% for l in d.links or [] %}<a class="btn{% if not loop.first %} btn-outline{% endif %}"{{ ext(l.url) }}>{{ l.label }}</a>{% endfor %}</div>
     </div>
@@ -30,13 +31,13 @@
 {% if d.highlights %}
 <section class="wrap highlights">
   <div class="grid grid-{{ [d.highlights|length, 3]|min }}">{% for h in d.highlights %}
-    <div class="highlight">{% if h.kicker %}<p class="kicker">{{ h.kicker }}</p>{% endif %}<h3>{{ h.title }}</h3>{% if h.text %}<p>{{ h.text }}</p>{% endif %}{% if h.url %}<a class="link-arrow"{{ ext(h.url) }}>{{ h.link_label or 'Shop now' }} &rarr;</a>{% endif %}</div>
+    <div class="highlight">{% if h.kicker %}<p class="{{ kc }}">{{ h.kicker }}</p>{% endif %}<h2 class="card-title highlight-title">{{ h.title }}</h2>{% if h.text %}<p>{{ h.text }}</p>{% endif %}{% if h.url %}<a class="link-arrow"{{ ext(h.url) }}>{{ h.link_label or 'Shop now' }} &rarr;</a>{% endif %}</div>
   {% endfor %}</div>
 </section>
 {% endif %}
 {% if d['items'] %}
 <section class="wrap">
-  <div class="grid grid-3">{% for it in d['items'] %}{{ card(root, it) }}{% endfor %}</div>
+  <div class="grid grid-3">{% for it in d['items'] %}{{ card(root, it, h=2) }}{% endfor %}</div>
 </section>
 {% endif %}
 {% if d.footnote %}<p class="wrap fine">{{ d.footnote }}</p>{% endif %}

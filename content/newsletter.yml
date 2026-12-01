@@ -3,3 +3,30 @@ title: November 2026 Newsletter
 pdf: assets/docs/newsletter-2026-11.pdf
 pages:
   - {image: assets/img/newsletter/2026-11/page-1.webp, url: "https://www.doterra.com/US/en/promotions?OwnerID=88739"}
+# Text version of the newsletter (accessibility). Shown under the images in a "Read this newsletter as text" link.
+# Update it every month with the offers from the newsletter and doterra.com/US/en/promotions.
+text:
+  - heading: November Promotions
+    paragraphs:
+      - "This month: Adaptiv is the FREE Product of the Month, and the 2026 Holiday Collection is here. Items available while supplies last."
+  - heading: "Adaptiv 5 mL - FREE Product of the Month"
+    paragraphs:
+      - Get Adaptiv 5 mL FREE when your 125 PV Loyalty Rewards order processes November 1-15.
+      - Designed to empower and encourage you as you manage stressful and anxious feelings, this unique blend of essential oils helps create a sense of balance and calm as you adapt to any situation.
+    bullets:
+      - Mix three to four drops with Epsom salts and add to bathwater for a relaxing soak.
+      - Apply a drop to the palm of your hand, rub your hands together, and inhale deeply anytime throughout the day.
+      - Combine a few drops with Fractionated Coconut Oil as part of a soothing massage.
+      - Diffuse for a bright, sweet, citrusy, and floral aroma.
+      - Add 1-2 drops to your car diffuser.
+  - heading: Adaptiv diffuser blends
+    bullets:
+      - "Focused: 2 Adaptiv, 3 Frankincense"
+      - "Happy: 2 Adaptiv, 3 Citrus Bliss"
+      - "Chill Out: 2 Adaptiv, 2 Copaiba"
+      - "Nap Time: 2 Adaptiv, 2 Serenity"
+      - "I Love Me!: 2 Adaptiv, 3 Bergamot"
+  - heading: "A Season of Wōnder: 2026 Holiday Collection"
+    paragraphs:
+      - "The dōTERRA Advent Calendar, Holiday Joy, Holiday Peace, Yule Log and Winterberry 15 mL, the Red Lumist diffuser with Holiday Joy, Vanilla Dream Restorative Hand Cream, Pink Sand Lip Oil, Cinnamon Drops, Lemon-Lime Drops, and the Mini Stick Trio (Serenity, Frankincense and Deep Blue)."
+      - Items available while supplies last.

@@ -4,5 +4,17 @@
 <section class="page-head"><div class="wrap"><h1>{{ page.title }}</h1>{% if page.pdf %}<p><a class="btn btn-outline" href="{{ root }}{{ page.pdf }}" target="_blank" rel="noopener">Download PDF</a></p>{% endif %}</div></section>
 <section class="wrap newsletter">
   {% for pg in page.pages %}{% if pg.url %}<a{{ ext(pg.url) }}>{% endif %}<img src="{{ root }}{{ pg.image }}" alt="{{ page.title }} page {{ loop.index }}" loading="lazy">{% if pg.url %}</a>{% endif %}{% endfor %}
+  {% if page.text %}
+  <details class="nl-text">
+    <summary>Read this newsletter as text</summary>
+    <div class="nl-text-body">
+      {% for sec in page.text %}
+      {% if sec.heading %}<h2>{{ sec.heading }}</h2>{% endif %}
+      {% for para in sec.paragraphs or [] %}<p>{{ para }}</p>{% endfor %}
+      {% if sec.bullets %}<ul>{% for b in sec.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
+      {% endfor %}
+    </div>
+  </details>
+  {% endif %}
 </section>
 {% endblock %}
