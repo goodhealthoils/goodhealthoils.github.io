@@ -7,6 +7,8 @@ to check it builds with no WARNING lines, then commit to `main` and push. GitHub
 ## Golden rules
 - In visible text always write the brand as **dōTERRA** (with the ō), never "doTERRA". Links and file names stay lowercase `doterra`.
 - Every doterra.com link ends with `?OwnerID=88739` (her referral ID). link.doterra.com short links are already hers.
+  doTERRA sometimes moves pages, and its redirects DROP the OwnerID (e.g. `/US/en/shop-home` -> `/US/en/shop`). Open new
+  links in a browser and use the final address so `?OwnerID=88739` survives.
 - Promotions are content only - edit YAML in `content/`, not the templates, unless she asks for a design change.
 - Never invent prices, PV, dates or terms. Use doterra.com/US/en/promotions, the doTERRA Digital Marketing Kit, or OneDrop.
   If something is unknown, leave it out and tell her.

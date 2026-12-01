@@ -4,7 +4,7 @@ steps:
 - Click "View Info / Add to Cart" below any product to see more info.
 - Add it to your cart from the info page that opens.
 - Sign up for an account at checkout and your membership fee will be waived.
-catalog_url: https://www.doterra.com/US/en/shop-home?OwnerID=88739
+catalog_url: https://www.doterra.com/US/en/shop?OwnerID=88739
 sections:
 - title: Cleaning with On Guard
   items:
