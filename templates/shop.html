@@ -25,7 +25,7 @@
   <details class="concern searchable" id="concern-{{ c.id }}" data-keywords="{{ c.title }} {{ c.keywords }}">
     <summary>
       <span class="concern-icon" aria-hidden="true"></span>
-      <span class="concern-name"><span class="concern-kicker">Targeted Solution</span><h3 class="card-title">{{ c.bundle or c.title }}</h3><span class="concern-more">Tap to see what's inside</span></span>
+      <span class="concern-name">{% if c.image %}<img class="concern-img" src="{{ root }}{{ c.image }}" alt="{{ c.alt or c.bundle }}" loading="lazy">{% endif %}<span class="concern-name-text"><span class="concern-kicker">Targeted Solution</span><h3 class="card-title">{{ c.bundle or c.title }}</h3><span class="concern-more">Tap for more details</span></span></span>
       <ul class="concern-issues" aria-label="Sound familiar?">{% for i in c.issues %}<li>{{ i }}</li>{% endfor %}</ul>
     </summary>
     <div class="concern-card">

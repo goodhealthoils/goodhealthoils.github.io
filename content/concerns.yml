@@ -19,6 +19,8 @@ foundation:
 disclaimer: "*These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease."
 concerns:
   - id: sleep
+    image: assets/img/concerns/sleep.webp
+    alt: "Sleep Bundle: dōTERRA Serenity Restful Blend 5 mL, dōTERRA Serenity Stick + Valerian, dōTERRA Serenity Restful Complex Softgels."
     bundle: Sleep Bundle
     keywords: rest bedtime insomnia tired relax calm night serenity lavender
     title: Sleep
@@ -29,6 +31,8 @@ concerns:
     url: https://link.doterra.com/cGyBBE
     button: Shop the Sleep Bundle
   - id: stress
+    image: assets/img/concerns/stress.webp
+    alt: "Stress Bundle: dōTERRA Balance Touch, Adaptiv Calming Blend Capsules, Adaptiv Calming Blend 5 mL."
     bundle: Stress Bundle
     keywords: anxious anxiety worry calm overwhelm emotions mood relax adaptiv balance
     title: Stress
@@ -39,6 +43,8 @@ concerns:
     url: https://link.doterra.com/s_iKjb
     button: Shop the Stress Bundle
   - id: immune
+    image: assets/img/concerns/immune.webp
+    alt: "Immune Bundle: dōTERRA On Guard Protective Blend 5 mL, dōTERRA On Guard Stick + Echinacea, dōTERRA On Guard+ Protective Blend Softgels."
     bundle: Immune Bundle
     keywords: immunity cold season winter wellness germs on guard protect family school
     title: Immune System
@@ -49,6 +55,8 @@ concerns:
     url: https://link.doterra.com/8ugWBS
     button: Shop the Immune Bundle
   - id: respiratory
+    image: assets/img/concerns/respiratory.webp
+    alt: "Respiratory Bundle: dōTERRA Breathe Respiratory Blend 5 mL, dōTERRA Breathe Vapor Stick, TriEase Seasonal Blend Softgels, Cardamom 5 mL."
     bundle: Respiratory Bundle
     keywords: breathe breathing air allergies seasonal congestion lungs winter
     title: Respiratory
@@ -59,6 +67,8 @@ concerns:
     url: https://link.doterra.com/SsOVc6
     button: Shop the Respiratory Bundle
   - id: focus
+    image: assets/img/concerns/focus.webp
+    alt: "Focus Bundle: Spanish Sage 15 mL, Veggie Caps, InTune Stick + Hiba Wood, InTune Focus Blend 15 mL."
     bundle: Focus Bundle
     keywords: concentration attention study work brain clarity memory adhd energy
     title: Focus
@@ -69,6 +79,8 @@ concerns:
     url: https://link.doterra.com/JoN1Su
     button: Shop the Focus Bundle
   - id: digestive
+    image: assets/img/concerns/digestive.webp
+    alt: "Digestive Bundle: DigestZen Digestive Blend Softgels, DigestZen DigestTab Chewable Tablets, Ginger Digestive Drops, Tamer Digestive Blend Roll-On."
     bundle: Digestive Bundle
     keywords: digestion stomach tummy bloating gut upset nausea travel meals
     title: Digestive
@@ -79,6 +91,8 @@ concerns:
     url: https://link.doterra.com/T-NBZY
     button: Shop the Digestive Bundle
   - id: detox
+    image: assets/img/concerns/detox.webp
+    alt: "Detox Bundle: RevitaZen Detoxification Blend 15 mL, RevitaZen+ Advanced Organ Detoxification Complex, dōTERRA Castor Oil 300 mL, Lemon Essential Oil 15 mL."
     bundle: Detox Bundle
     keywords: cleanse liver toxins reset sluggish castor lemon
     title: Detox
@@ -89,6 +103,8 @@ concerns:
     url: https://link.doterra.com/lhGSOY
     button: Shop the Detox Bundle
   - id: pain
+    image: assets/img/concerns/pain.webp
+    alt: "Pain Bundle: Copaiba Essential Oil Softgels, Rescuer Soothing Blend Roll-On, Deep Blue Stick + Copaiba."
     bundle: Pain Bundle
     keywords: muscle joint ache sore back knee workout sports recovery deep blue copaiba arthritis inflammation
     title: Muscle & Joint Comfort
@@ -99,6 +115,8 @@ concerns:
     url: https://link.doterra.com/acM6Ta
     button: Shop the Pain Bundle
   - id: metabolic
+    image: assets/img/concerns/metabolic.webp
+    alt: "Metabolic Health Bundle: dōTERRA Fiber with Lemon CPTG Essential Oil, MetaPWR Metabolic Blend Softgels, MetaPWR Metabolic Assist."
     bundle: Metabolic Health Bundle
     keywords: metabolism weight energy blood sugar cravings appetite metapwr
     title: Energy & Metabolism
@@ -109,6 +127,8 @@ concerns:
     url: https://link.doterra.com/fd3wJE
     button: Shop the Metabolic Health Bundle
   - id: hormone
+    image: assets/img/concerns/hormone.webp
+    alt: "Hormone Health Bundle: MetaPWR Advantage with Collagen + NMN, ClaryCalm Monthly Blend Roll-On, Thyme 15 mL, Clary Sage 15 mL, Veggie Caps."
     bundle: Hormone Health Bundle
     keywords: hormones women menopause cycle period pms balance aging
     title: Hormone Balance
@@ -119,6 +139,8 @@ concerns:
     url: https://link.doterra.com/hKDtyK
     button: Shop the Hormone Health Bundle
   - id: skin
+    image: assets/img/concerns/skin.webp
+    alt: "IKISE Skin Bundle: IKISE Face Cleanser, IKISE Toner Smooth & Rich, IKISE Dual Serum Smooth & Rich, IKISE Day & Night Face Cream."
     bundle: IKISE Skin Bundle
     keywords: skincare face wrinkles aging dry acne ikise beauty
     title: Skin
