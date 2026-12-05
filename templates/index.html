@@ -28,7 +28,7 @@
   <div class="wrap">
     <h2 class="section-title" id="concern-picker-title">{{ concerns.home_title }}</h2>
     {% if concerns.home_intro %}<p class="lead">{{ concerns.home_intro }}</p>{% endif %}
-    <div class="concern-buttons">{% for c in concerns.concerns %}<a class="btn btn-outline" href="{{ root }}learn/#concern-{{ c.id }}">{{ c.title }}</a>{% endfor %}</div>
+    <div class="concern-buttons">{% for b in concerns.home_buttons or concerns.concerns %}{% if b is string or b.id is defined %}{% set c = (concerns.concerns | selectattr('id', 'equalto', b if b is string else b.id) | first) %}<a class="btn btn-outline" href="{{ root }}learn/#concern-{{ c.id }}">{{ c.title }}</a>{% else %}<a class="btn btn-outline" href="{{ root }}{{ b.url }}">{{ b.title }}</a>{% endif %}{% endfor %}</div>
   </div>
 </section>
 {% endif %}
@@ -47,7 +47,7 @@
   </div>
 </section>
 {% for p in promos.monthly %}
-{% for key, cls in [('ltos', 'promos-lto'), ('new_member', 'promos-new-member')] %}{% set sec = p[key] %}
+{% for key, cls in [('ltos', 'promos-lto')] %}{% set sec = p[key] %}
 {% if sec and sec['items'] %}
 <section class="promos {{ cls }}">
   <div class="wrap">
@@ -61,6 +61,16 @@
 </section>
 {% endif %}
 {% endfor %}
+{% if p.new_member %}
+<section class="new-member-strip">
+  <div class="wrap">
+    <p class="kicker">New to dōTERRA?</p>
+    <h2 class="card-title">{{ p.new_member.home_title or "New members get FREE gifts this month" }}</h2>
+    <p>{{ p.new_member.home_text or "Free shipping, free products and more when you join. See this month's gifts and which membership is right for you." }}</p>
+    <a class="btn" href="{{ root }}join/#new-member">See the gifts &amp; how to join</a>
+  </div>
+</section>
+{% endif %}
 {% endfor %}
 
 <section class="wrap evergreen">

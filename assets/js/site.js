@@ -32,9 +32,9 @@ document.querySelectorAll('.yt[data-yt]').forEach(a => a.addEventListener('click
   a.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
 }));
 
-// Learn page: live search - filters concerns, guides and videos as you type
+// Learn and Shop pages: live search - filters cards as you type (text + data-keywords)
 (() => {
-  const q = document.getElementById('learn-q');
+  const q = document.querySelector('.page-search input');
   if (!q) return;
   const clear = document.querySelector('.learn-clear'), count = document.querySelector('.learn-count'),
         none = document.querySelector('.learn-none'), items = [...document.querySelectorAll('.searchable')],

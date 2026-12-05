@@ -7,14 +7,22 @@
   <ol class="steps">{% for s in page.steps %}<li>{{ s }}</li>{% endfor %}</ol>
   {% if page.availability %}<p class="helpful-link">{{ page.availability.text }} <a href="{{ page.availability.url }}" target="_blank" rel="noopener">{{ page.availability.label }} &rarr;</a></p>{% endif %}
 </div></section>
+<section class="wrap shop-search-wrap">
+  <div class="learn-search page-search" role="search">
+    <label for="shop-q" class="visually-hidden">Search the Shop</label>
+    <input id="shop-q" type="search" placeholder="Search products - try &ldquo;sleep&rdquo;, &ldquo;cleaning&rdquo; or &ldquo;lavender&rdquo;" autocomplete="off" spellcheck="false">
+    <button type="button" class="learn-clear" hidden aria-label="Clear search">&times;</button>
+  </div>
+  <p class="learn-count" aria-live="polite"></p>
+</section>
 <nav class="wrap toc" aria-label="Topics">{% for s in page.sections %}<a href="#{{ s.title|lower|replace(' ','-')|replace(',','') }}">{{ s.title }}</a>{% endfor %}</nav>
 {% for s in page.sections %}
-<section class="wrap shop-sec" id="{{ s.title|lower|replace(' ','-')|replace(',','') }}">
+<section class="wrap shop-sec search-section" data-keywords="{{ s.title }}" id="{{ s.title|lower|replace(' ','-')|replace(',','') }}">
   <h2>{{ s.title }}</h2>
   {% if s.note %}<p class="muted">{{ s.note }}</p>{% endif %}
   <div class="grid grid-4">
   {% for it in s['items'] %}
-    <article class="product">
+    <article class="product searchable" data-keywords="{{ s.title }} {{ it.keywords }}">
       <a href="{{ it.url }}" target="_blank" rel="noopener"><img src="{{ root }}{{ it.image }}" alt="{{ it.name }}" loading="lazy"></a>
       <h3>{{ it.name }}</h3><p class="card-price">{{ it.price }}</p>
       <a class="btn btn-small" href="{{ it.url }}" target="_blank" rel="noopener">{{ it.button }}</a>
@@ -23,4 +31,5 @@
   </div>
 </section>
 {% endfor %}
+<p class="wrap learn-none" hidden>No products match that yet. Try another word, or <a href="{{ site.links.ask }}" target="_blank" rel="noopener">ask me</a> - I'm happy to help you find it!</p>
 {% endblock %}

@@ -34,7 +34,7 @@
 </section>
 {% set nm = new_member %}
 {% if nm and nm['items'] %}
-<section class="promos promos-new-member">
+<section class="promos promos-new-member" id="new-member">
   <div class="wrap">
     <h2 class="section-title">{{ nm.title }}</h2>
     {% if nm.intro %}<p class="lead">{{ nm.intro }}</p>{% endif %}

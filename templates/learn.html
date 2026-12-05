@@ -3,7 +3,7 @@
 {% block content %}
 <section class="page-head learn-head"><div class="wrap"><h1>{{ page.title }}</h1>
   {% if page.intro %}<p class="lead learn-lead">{{ page.intro }}</p>{% endif %}
-  <div class="learn-search" role="search">
+  <div class="learn-search page-search" role="search">
     <label for="learn-q" class="visually-hidden">Search the Learn page</label>
     <input id="learn-q" type="search" placeholder="Try &ldquo;sleep&rdquo;, &ldquo;lavender&rdquo; or &ldquo;guide&rdquo;" autocomplete="off" spellcheck="false">
     <button type="button" class="learn-clear" hidden aria-label="Clear search">&times;</button>
@@ -18,7 +18,7 @@
   <h2>{{ concerns.title }}</h2>
   <p class="concern-intro">{{ concerns.intro }} <a{{ ext(concerns.foundation.url) }}>Shop the {{ concerns.foundation.title }}</a> &middot; {{ concerns.foundation.price }}</p>
   {% for c in concerns.concerns %}
-  <article class="concern searchable" id="concern-{{ c.id }}">
+  <article class="concern searchable" id="concern-{{ c.id }}" data-keywords="{{ c.keywords }}">
     <ul class="concern-issues" aria-label="Sound familiar?">
       {% for i in c.issues %}<li>{{ i }}</li>{% endfor %}
     </ul>
@@ -39,7 +39,7 @@
   <h2>{{ page.guides_title }}</h2>
   <div class="grid grid-4 guides">
   {% for g in page.guides %}
-    <a class="guide searchable"{{ ext(g.url) }}><img src="{{ src(root, g.image) }}" alt="" loading="lazy"><span class="guide-title">{{ g.title }}</span><span class="guide-text">{{ g.text }}</span></a>
+    <a class="guide searchable" data-keywords="{{ g.keywords }} guide ebook free"{{ ext(g.url) }}><img src="{{ src(root, g.image) }}" alt="" loading="lazy"><span class="guide-title">{{ g.title }}</span><span class="guide-text">{{ g.text }}</span></a>
   {% endfor %}
   </div>
 </section>
@@ -50,7 +50,7 @@
   {% if c.playlist %}<p class="playlist-link{% if c.playlist_featured %} playlist-featured{% endif %}"><a{% if c.playlist_featured %} class="btn"{% endif %} href="{{ c.playlist }}" target="_blank" rel="noopener">Watch {{ c.playlist_label or 'the full playlist' }} &rarr;</a></p>{% endif %}
   {% if c.videos %}<div class="grid grid-3">
     {% for v in c.videos %}
-    <figure class="video-card searchable" data-keywords="{{ c.title }}"><a class="yt" aria-label="Play video: {{ v.title }}" href="https://www.youtube.com/watch?v={{ v.id }}" target="_blank" rel="noopener" data-yt="{{ v.id }}"><img src="https://i.ytimg.com/vi/{{ v.id }}/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a><figcaption>{{ v.title }}</figcaption></figure>
+    <figure class="video-card searchable" data-keywords="{{ c.title }} {{ v.keywords }} video"><a class="yt" aria-label="Play video: {{ v.title }}" href="https://www.youtube.com/watch?v={{ v.id }}" target="_blank" rel="noopener" data-yt="{{ v.id }}"><img src="https://i.ytimg.com/vi/{{ v.id }}/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a><figcaption>{{ v.title }}</figcaption></figure>
     {% endfor %}
   </div>{% endif %}
 </section>

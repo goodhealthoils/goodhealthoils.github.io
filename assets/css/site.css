@@ -214,7 +214,7 @@ a.card-media:hover img{transform:scale(1.03)}
 @media(max-width:600px){.join-compare th,.join-compare td{padding:10px 8px;font-size:.9rem}}
 
 /* about: why dōTERRA */
-.why{padding-top:40px;padding-bottom:20px}
+.why{padding-top:0;padding-bottom:36px}
 .why-point{background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow);padding:20px 22px}
 .why-point h3{font-size:1.35rem}
 .why-link{text-align:center;font-weight:700;margin-top:22px}
@@ -223,3 +223,10 @@ a.card-media:hover img{transform:scale(1.03)}
 .helpful-link{background:var(--lav);border-radius:12px;padding:12px 16px;max-width:760px}
 .helpful-link a{font-weight:700}
 input[type=search]::-webkit-search-cancel-button{display:none}
+
+.concern-buttons .btn{white-space:normal;max-width:100%}
+@media(max-width:600px){.concern-buttons .btn{font-size:.92rem;padding:9px 14px}}
+.new-member-strip{background:var(--lav);padding:30px 0;text-align:center}
+.new-member-strip .card-title{font-size:1.7rem}
+.new-member-strip p{max-width:680px;margin-left:auto;margin-right:auto}
+.shop-search-wrap{padding-top:6px}

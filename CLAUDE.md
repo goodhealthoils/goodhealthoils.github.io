@@ -27,6 +27,10 @@ to check it builds with no WARNING lines, then commit to `main` and push. GitHub
 | Shop products | `content/shop.yml` |
 | Learn videos | `content/learn.yml` |
 | About / How To Use / 90 Day Reset | `content/about.yml`, `content/how-to-use.yml`, `content/90-day-reset.yml` |
+| Shop by Concern (home buttons + Learn page sections) | `content/concerns.yml` (`home_buttons` sets the home order) |
+| Join page (/join/) | `content/join.yml` (New Member Promos come from the current monthly file) |
+| Free Guides (Learn page) | `guides:` in `content/learn.yml` (covers in `assets/img/guides/`) |
+| "Why dōTERRA" (About page, above the bio) | `why:` in `content/about.yml` |
 | Colors and fonts | `assets/css/site.css` (tokens at the top) |
 
 ## The three kinds of promotion
@@ -46,6 +50,11 @@ Each file in `content/promos/` has `type:` and `show_on_home:`.
    Build a new one with the `bogo` skill (`/bogo`, in `.claude/skills/bogo/`).
 Turn a section on or off with `show_on_home: true|false`. Optional `start`/`end` also auto-hide by date.
 Item fields: `title`, `subtitle`, `image`, `url`, `text` (longer description), `caption`, `price`, `sold` (burgundy line under the price, e.g. "40% sold as of Nov 10"), `status` (red ribbon, e.g. "SOLD OUT"), `availability`.
+
+## Search (Learn and Shop pages)
+Both pages filter as you type, matching each card's visible text plus hidden `keywords:`. When you add a shop product,
+concern, guide or video, give it a few plain-word `keywords:` people might search for (e.g. Lavender: "calm sleep relax
+skin stress"). Avoid disease claims in keywords too.
 
 ## Quick prompts and what to do
 - "Mark Winterberry sold out" -> add `status: SOLD OUT` to that item in the active holiday file.
