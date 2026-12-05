@@ -3,6 +3,7 @@
 <section class="page-head"><div class="wrap">
   <h1>{{ page.title }}</h1>
   <p class="kicker">{{ page.headline }}</p>
+  {% if page.catalog_note %}<p class="catalog-note">{{ page.catalog_note }}</p>{% endif %}
   <div class="cta-row"><a class="btn" href="{{ site.links.create_account }}" target="_blank" rel="noopener">Create an Account</a><a class="btn btn-outline" href="{{ page.catalog_url }}" target="_blank" rel="noopener">See the Entire Catalog</a></div>
   <ol class="steps">{% for s in page.steps %}<li>{{ s }}</li>{% endfor %}</ol>
   {% if page.availability %}<p class="helpful-link">{{ page.availability.text }} <a href="{{ page.availability.url }}" target="_blank" rel="noopener">{{ page.availability.label }} &rarr;</a></p>{% endif %}
@@ -31,5 +32,6 @@
   </div>
 </section>
 {% endfor %}
+{% if page.catalog_note_bottom %}<section class="wrap catalog-bottom"><p>{{ page.catalog_note_bottom }}</p><a class="btn" href="{{ page.catalog_url }}" target="_blank" rel="noopener">See the Entire Catalog</a></section>{% endif %}
 <p class="wrap learn-none" hidden>No products match that yet. Try another word, or <a href="{{ site.links.ask }}" target="_blank" rel="noopener">ask me</a> - I'm happy to help you find it!</p>
 {% endblock %}

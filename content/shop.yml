@@ -5,6 +5,8 @@ steps:
 - Add it to your cart from the info page that opens.
 - Sign up for an account at checkout and your membership fee will be waived.
 catalog_url: https://www.doterra.com/US/en/shop?OwnerID=88739
+catalog_note: These are just a few of the favorites we use every month! Looking for something else? dōTERRA has hundreds of products - tap "See the Entire Catalog" to shop them all.
+catalog_note_bottom: Didn't see what you're looking for? These are just our monthly favorites.
 availability: {text: "Wondering if something is in stock?", label: "Check dōTERRA's Product Availability page", url: "https://www.doterra.com/US/en/product-availability?OwnerID=88739"}
 sections:
 - title: Cleaning with On Guard
