@@ -180,11 +180,11 @@ a.card-media:hover img{transform:scale(1.03)}
 .concern summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:54px minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:center;padding:20px 0}
 .concern summary::-webkit-details-marker{display:none}
 .concern summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:12px}
-.concern-icon{width:46px;height:46px;border-radius:50%;position:relative;background:radial-gradient(circle at 32% 28%,#fff6d8 0,#f0d68e 22%,#c9a24e 55%,#9c7a32 100%);box-shadow:0 2px 6px rgba(120,90,30,.45),inset 0 -2px 4px rgba(0,0,0,.18),inset 0 2px 3px rgba(255,255,255,.7);transition:transform .25s}
-.concern-icon::before,.concern-icon::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:3px;margin:-1.5px 0 0 -9px;background:#fff;border-radius:2px;box-shadow:0 1px 1px rgba(0,0,0,.25)}
-.concern-icon::after{transform:rotate(90deg);transition:transform .25s}
-.concern[open] .concern-icon::after{transform:rotate(0)}
-.concern summary:hover .concern-icon{transform:scale(1.07)}
+.concern-icon{width:38px;height:38px;margin:6px auto 0;position:relative;border-radius:0 50% 50% 50%;transform:rotate(45deg);background:radial-gradient(circle at 38% 34%,#fffbe8 0,#ffe08a 16%,#f2b23a 45%,#d9861b 75%,#a9610d 100%);box-shadow:0 3px 7px rgba(150,90,20,.45),inset -2px -3px 5px rgba(120,60,0,.25),inset 2px 2px 4px rgba(255,255,255,.75);transition:transform .25s}
+.concern-icon::before,.concern-icon::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:3px;margin:-1.5px 0 0 -8px;background:#fff;border-radius:2px;box-shadow:0 1px 1px rgba(0,0,0,.25);transform:rotate(-45deg)}
+.concern-icon::after{transform:rotate(45deg);transition:transform .25s}
+.concern[open] .concern-icon::after{transform:rotate(-45deg)}
+.concern summary:hover .concern-icon{transform:rotate(45deg) scale(1.08)}
 .concern-name{grid-column:3;grid-row:1;background:var(--paper);border:2px solid var(--gold);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 20px;text-align:center}
 .concern-kicker{display:block;font:700 .75rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--plum-2)}
 .concern-name .card-title{font-size:1.75rem;margin:.1em 0}
