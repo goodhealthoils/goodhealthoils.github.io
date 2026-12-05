@@ -42,6 +42,7 @@ footnote: Also this month - the new IKISE skincare line, Targeted Solutions bund
 # New Member Promos - DMK "-Monthly Promotions-" > "New Member" album (carousel slides). Check every month.
 new_member:
   title: New Member Promos
+  home_highlight: Reach 150 PV   # which card to feature on the home page (by title); the rest are on /join/
   intro: Thinking about joining dōTERRA? New members qualify for these FREE gifts this month!
   url: https://referral.doterra.me/88739
   button: Create Your Account

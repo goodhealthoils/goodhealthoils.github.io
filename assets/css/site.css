@@ -232,3 +232,8 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 .shop-search-wrap{padding-top:6px}
 .howto{padding-top:26px;padding-bottom:26px;border-bottom:1px solid var(--line);scroll-margin-top:84px}
 .howto .video .yt{border-radius:var(--r)}
+
+.nm-feature{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:36px;align-items:center;text-align:left;max-width:1000px}
+.nm-feature .nm-media img{border-radius:var(--r);box-shadow:var(--shadow);background:#fff}
+.nm-feature p{margin-left:0}
+@media(max-width:720px){.nm-feature{grid-template-columns:1fr;gap:18px;text-align:center}.nm-feature .nm-media{max-width:300px;margin:0 auto}}

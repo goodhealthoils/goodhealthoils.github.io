@@ -62,7 +62,8 @@ ask before adding it.
    - `new_member:` **New Member Promos** (home page section, with a "Create Your Account" button to
      https://referral.doterra.me/88739). In "-Monthly Promotions-" open the **"New Member"** album: it has a
      "New Member-Promos-...-Carousel-<Month>-1..5" set. Slide 1 is a title; use slides 2-5 as the cards (one per PV level),
-     with `title`, `subtitle`, `text` and `alt` written from exactly what each slide says. Tell her what changed from last
+     with `title`, `subtitle`, `text` and `alt` written from exactly what each slide says. Set `home_highlight` to the title of
+     the card to feature on the home page (Stephne chose the 150 PV free-gift card in Dec 2026); all cards show on /join/. Tell her what changed from last
      month.
 3. **Newsletter page** (`content/newsletter.yml`). Download the month's printable newsletter PDF to
    `assets/docs/newsletter-YYYY-MM.pdf`. Turn each page into an image:
