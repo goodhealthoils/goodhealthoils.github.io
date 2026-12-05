@@ -1,12 +1,110 @@
 title: How to Use Our Products
-safety: {label: dōTERRA's Essential Oil Safety guide, text: "New to essential oils? Start with dōTERRA's tips for using them safely.", url: "https://www.doterra.com/US/en/essential-oil-safety?OwnerID=88739"}
+intro: Simple, everyday ways to use some of our favorite dōTERRA products, with short videos from dōTERRA.
+safety:
+  label: dōTERRA's Essential Oil Safety guide
+  text: New to essential oils? Start with dōTERRA's tips for using them safely.
+  url: https://www.doterra.com/US/en/essential-oil-safety?OwnerID=88739
 products:
-  - name: Deep Blue
-    text: >-
-      Formulated with plant-based menthol, methyl salicylate, and camphor, this easy-to-use product creates a deep, cooling sensation.
-      An indispensable addition to your bathroom cabinet or gym bag, it provides moisturizing emollients that leave your skin feeling soft and non-greasy.
-      The quick-drying Deep Blue Stick is soothing, convenient, and effective for use before, during, and after workouts, delivering temporary relief
-      to minor aches and muscle and joint pains associated with simple backache, arthritis, sprains, strains, and bruises.
-    shop_label: Get your Deep Blue products
-    shop_url: https://www.doterra.com/US/en/pl/deep-blue-products?OwnerID=88739
-    video: qiP7L4PcD_w
+- name: Lavender
+  text: Calming, relaxing and gentle, Lavender is one of the most loved oils in any home. Diffuse it at bedtime as part of
+    your wind-down, add a few drops to a warm bath, or apply it to the back of your neck and temples during a stressful day.
+    A drop with lotion is lovely for skin, too.
+  shop_label: Shop Lavender
+  shop_url: https://www.doterra.com/US/en/p/lavender-oil?OwnerID=88739
+  video: BGf_lrzqBsc
+  keywords: calm sleep relax skin stress
+- name: Peppermint
+  text: Cool and invigorating. Inhale Peppermint from the bottle or your palms for a quick pick-me-up, rub a diluted drop
+    on your temples and the back of your neck when you feel tension, or add a drop to water for a fresh minty boost.
+  shop_label: Shop Peppermint
+  shop_url: https://www.doterra.com/US/en/p/peppermint-oil?OwnerID=88739
+  video: DILz_VNQWlU
+  keywords: energy head tension focus breathing fresh
+- name: Lemon
+  text: Bright and cleansing. Add a drop of Lemon to your water each morning, diffuse it to freshen the air and lift your
+    mood, or mix it with water in a spray bottle for a natural surface cleaner.
+  shop_label: Shop Lemon
+  shop_url: https://www.doterra.com/US/en/p/lemon-oil?OwnerID=88739
+  video: K3RBoCFBjws
+  keywords: water cleaning mood fresh citrus
+- name: Frankincense
+  text: Known as the "king of oils." Diffuse Frankincense during prayer, meditation or quiet time, add a drop to your moisturizer
+    for healthy-looking skin, or apply it to the bottoms of your feet as part of your daily routine.
+  shop_label: Shop Frankincense
+  shop_url: https://www.doterra.com/US/en/p/frankincense-oil?OwnerID=88739
+  video: L4fIcGq0QO8
+  keywords: skin meditation calm grounding wellness
+- name: On Guard
+  text: A warm, spicy blend of Wild Orange, Clove, Cinnamon, Eucalyptus and Rosemary. Diffuse it during the cooler months,
+    add a few drops to a spray bottle for cleaning, or apply it diluted to the bottoms of your feet when the family needs
+    extra support.
+  shop_label: Shop On Guard
+  shop_url: https://www.doterra.com/US/en/p/on-guard-oil?OwnerID=88739
+  video: UaWGb1k25u4
+  keywords: immune seasonal cleaning family winter
+- name: Breathe
+  text: A cool, minty blend for easy breathing. Rub a diluted drop on your chest or the back of your neck, diffuse it at night,
+    or inhale it from your palms during seasonal changes and long days indoors.
+  shop_label: Shop Breathe
+  shop_url: https://www.doterra.com/US/en/p/breathe-respiratory-blend-oil?OwnerID=88739
+  video: 03PFVEHtngw
+  keywords: respiratory breathing seasonal sleep air
+- name: Serenity
+  text: A restful blend of Lavender, Cedarwood, Ho Wood, Ylang Ylang and more. Diffuse Serenity at bedtime, add a drop to
+    your pillow, or apply it to the bottoms of your feet as part of a calming nighttime routine.
+  shop_label: Shop Serenity
+  shop_url: https://www.doterra.com/US/en/p/doterra-serenity-oil?OwnerID=88739
+  video: AYSGFC-hfGs
+  keywords: sleep rest bedtime calm relax
+- name: Deep Blue
+  text: Formulated with plant-based menthol, methyl salicylate, and camphor, this easy-to-use product creates a deep, cooling
+    sensation. An indispensable addition to your bathroom cabinet or gym bag, it provides moisturizing emollients that leave
+    your skin feeling soft and non-greasy. The quick-drying Deep Blue Stick is soothing, convenient, and effective for use
+    before, during, and after workouts, delivering temporary relief to minor aches and muscle and joint pains associated with
+    simple backache, arthritis, sprains, strains, and bruises.
+  shop_label: Get your Deep Blue products
+  shop_url: https://www.doterra.com/US/en/pl/deep-blue-products?OwnerID=88739
+  video: qiP7L4PcD_w
+  keywords: muscle joint sore ache workout recovery
+- name: Adaptiv
+  text: A calming blend for busy, stressful moments. Diffuse Adaptiv while you work or study, apply it to your wrists and
+    neck when you feel overwhelmed, or inhale it from your palms for a calming moment anywhere.
+  shop_label: Shop Adaptiv
+  shop_url: https://www.doterra.com/US/en/p/adaptiv-oil?OwnerID=88739
+  video: A18Vj35aqqc
+  keywords: stress calm overwhelm anxious focus emotions
+- name: DigestZen
+  text: A soothing blend of Ginger, Peppermint, Caraway and more. Rub a diluted drop on your stomach after a big meal, inhale
+    it when traveling, or keep it in your bag for the moments you didn't plan for.
+  shop_label: Shop DigestZen
+  shop_url: https://www.doterra.com/US/en/p/digestzen-oil?OwnerID=88739
+  video: 6e_klocYw5c
+  keywords: digestion stomach travel meals tummy
+- name: Copaiba
+  text: A gentle, versatile oil. Add a drop to your moisturizer for clear-looking skin, apply it with Deep Blue after a workout,
+    or diffuse it with Lavender for a calm, restful evening.
+  shop_label: Shop Copaiba
+  shop_url: https://www.doterra.com/US/en/p/copaiba-oil?OwnerID=88739
+  video: YYUXmhFnsnY
+  keywords: calm skin sleep muscle stress
+- name: Balance
+  text: A woodsy, grounding blend. Apply Balance to the bottoms of your feet in the morning, diffuse it when you need a sense
+    of calm, or apply it to your wrists and neck to start the day steady.
+  shop_label: Shop Balance
+  shop_url: https://www.doterra.com/US/en/p/balance-grounding-blend-oil?OwnerID=88739
+  video: V4lFsjrxcW0
+  keywords: grounding calm emotions stress morning
+- name: Wild Orange
+  text: Sweet, uplifting and energizing. Diffuse Wild Orange to brighten your mood, add a drop to water or a smoothie, or
+    mix it into a homemade cleaner for a fresh citrus scent.
+  shop_label: Shop Wild Orange
+  shop_url: https://www.doterra.com/US/en/p/wild-orange-oil?OwnerID=88739
+  video: Dv3eleco4jE
+  keywords: mood energy uplifting cleaning citrus
+- name: Tea Tree
+  text: A must-have for every home. Apply a drop to occasional skin blemishes, add a few drops to your shampoo or cleaner,
+    or use it diluted to soothe minor skin irritations.
+  shop_label: Shop Tea Tree
+  shop_url: https://www.doterra.com/US/en/p/melaleuca-oil?OwnerID=88739
+  video: DZN8I5Ptmz8
+  keywords: skin blemishes cleaning hair melaleuca

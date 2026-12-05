@@ -1,11 +1,24 @@
 {% extends "base.html" %}
 {% block content %}
-<section class="page-head"><div class="wrap"><h1>{{ page.title }}</h1>{% if page.safety %}<p class="helpful-link">{{ page.safety.text }} <a href="{{ page.safety.url }}" target="_blank" rel="noopener">{{ page.safety.label }} &rarr;</a></p>{% endif %}</div></section>
+<section class="page-head"><div class="wrap"><h1>{{ page.title }}</h1>
+  {% if page.intro %}<p class="lead learn-lead">{{ page.intro }}</p>{% endif %}
+  {% if page.safety %}<p class="helpful-link">{{ page.safety.text }} <a href="{{ page.safety.url }}" target="_blank" rel="noopener">{{ page.safety.label }} &rarr;</a></p>{% endif %}
+  <div class="learn-search page-search" role="search">
+    <label for="howto-q" class="visually-hidden">Search How To Use</label>
+    <input id="howto-q" type="search" placeholder="Search - try &ldquo;sleep&rdquo;, &ldquo;skin&rdquo; or &ldquo;cleaning&rdquo;" autocomplete="off" spellcheck="false">
+    <button type="button" class="learn-clear" hidden aria-label="Clear search">&times;</button>
+  </div>
+  <p class="learn-count" aria-live="polite"></p>
+  <nav class="toc" aria-label="Topics">{% for p in page.products %}<a href="#{{ p.name|lower|replace(' ','-') }}">{{ p.name }}</a>{% endfor %}</nav>
+</div></section>
+<div class="search-section">
 {% for p in page.products %}
-<section class="wrap split howto">
+<section class="wrap split howto searchable" id="{{ p.name|lower|replace(' ','-') }}" data-keywords="{{ p.keywords }}">
   <div class="split-text"><h2>{{ p.name }}</h2><p>{{ p.text }}</p>
     <a class="btn" href="{{ p.shop_url }}" target="_blank" rel="noopener">{{ p.shop_label }}</a></div>
-  {% if p.video %}<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ p.video }}" title="{{ p.name }}" loading="lazy" allowfullscreen></iframe></div>{% endif %}
+  {% if p.video %}<div class="video"><a class="yt" aria-label="Play video: {{ p.name }}" href="https://www.youtube.com/watch?v={{ p.video }}" target="_blank" rel="noopener" data-yt="{{ p.video }}"><img src="https://i.ytimg.com/vi/{{ p.video }}/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a></div>{% endif %}
 </section>
 {% endfor %}
+</div>
+<p class="wrap learn-none" hidden>Nothing matches that yet. Try another word, or <a href="{{ site.links.ask }}" target="_blank" rel="noopener">ask me a question</a>!</p>
 {% endblock %}
