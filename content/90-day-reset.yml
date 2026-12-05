@@ -7,7 +7,7 @@ what_it_is:
   - You're just 90 days away from resetting your full bio terrain. Are you ready to start?
 start:
   - {title: Start Here, text: "Take the Wellness Lifestyle Assessment to get your starting point for the challenge.", image: assets/img/reset/assessment.webp, url: "https://1drv.ms/b/c/f35dce335b35f7bb/IQAbqDOA0XYhQ5pTF8nlPtoqAfUjrTgy4vopn4rC-l5GZv0?e=feSVJ1", hint: "Opens the assessment (printable)", button: "Take the Assessment"}
-  - {title: Order All Three Months, text: "You'll receive all three months of the program, shipped to you each month on your set loyalty date.", price: "Month 1 $215.00 · Month 2 $275.00 · Month 3 $270.00 (wholesale)", image: assets/img/reset/order-all.webp, url: "https://link.doterra.com/6m1rnK", hint: "Opens your dōTERRA cart", button: "Order All 3 Months"}
+  - {title: Order All Three Months, text: "You'll receive all three months of the program, shipped to you each month on your set loyalty date.", price: "Month 1 $215.00 · Month 2 $275.00 · Month 3 $270.00 (wholesale)", image: assets/img/reset/order-all.webp, url: "https://link.doterra.com/6m1rnK", hint: "Adds these products to, and opens your cart", button: "Order All 3 Months"}
 months:
 # Kit prices from doterra.com/US/en/blog/foundational-wellness-and-detoxification (Dec 2026).
   - name: Month 1 - Prepare
@@ -15,17 +15,17 @@ months:
     cards:
       - {title: Checklist, text: "Print this out to keep track of your daily progress.", image: assets/img/reset/m1-checklist.webp, url: "https://1drv.ms/b/c/f35dce335b35f7bb/IQCz9Fd7t6ZBQaQ2S7J3JkPhAQGn3Umyn2nK1M3ldK8Tmog?e=ZW7POL", hint: "Opens the printable checklist", button: "Open the Month 1 Checklist"}
       - {title: About, text: "A deep dive into everything about Month 1.", image: assets/img/reset/m1-about.webp, url: "https://1drv.ms/b/c/f35dce335b35f7bb/IQAY3m8qLjrtTIVLv2EABQe7ASDcv1q9H5AVufdXWW3kRKw?e=1MZeUC", hint: "Opens the Month 1 guide", button: "Read About Month 1"}
-      - {title: Order, text: "Also included are TerraZyme and RevitaZen oil to help with the challenge.", price: "Wholesale $215.00 (172 PV)", image: assets/img/reset/m1-order.webp, url: "https://link.doterra.com/Tnx8FX", hint: "Opens your dōTERRA cart", button: "Order Month 1"}
+      - {title: Order, text: "Also included are TerraZyme and RevitaZen oil to help with the challenge.", price: "Wholesale $215.00 (172 PV)", image: assets/img/reset/m1-order.webp, url: "https://link.doterra.com/Tnx8FX", hint: "Adds these products to, and opens your cart", button: "Order Month 1"}
   - name: Month 2 - Cleanse
     text: You support your body's natural elimination processes while maintaining the strong foundation you've built.*
     cards:
       - {title: Checklist, text: "Print this out to keep track of your daily progress.", image: assets/img/reset/m2-checklist.webp, url: "https://1drv.ms/b/c/f35dce335b35f7bb/IQBzDRw7z_e2TrHjguX6usgYAYc5T9saQn3uOMxgNtuCVEo?e=ah4RbY", hint: "Opens the printable checklist", button: "Open the Month 2 Checklist"}
       - {title: About, text: "A deep dive into everything about Month 2.", image: assets/img/reset/m2-about.webp, url: "https://1drv.ms/b/c/f35dce335b35f7bb/IQD75f288Vk0RpJIhDr-Yo3EATzc29DeWIxEAQr6Oksnlj4?e=p6OpaI", hint: "Opens the Month 2 guide", button: "Read About Month 2"}
-      - {title: Order, text: "Everything you need for Month 2 - Cleanse, in one kit.", price: "Wholesale $275.00 (215 PV)", image: assets/img/reset/m2-order.webp, url: "https://www.doterra.com/US/en/p/ninety-day-reset-cleanse-month-two?OwnerID=88739", hint: "Opens your dōTERRA cart", button: "Order Month 2"}
+      - {title: Order, text: "Everything you need for Month 2 - Cleanse, in one kit.", price: "Wholesale $275.00 (215 PV)", image: assets/img/reset/m2-order.webp, url: "https://www.doterra.com/US/en/p/ninety-day-reset-cleanse-month-two?OwnerID=88739", hint: "Opens the Month 2 kit on dōTERRA (tap Add to Bag)", button: "Order Month 2"}
   - name: Month 3 - Renew
     text: Restore balance, promote cellular renewal, and establish a routine that supports long-term wellness.*
     cards:
       - {title: Checklist, text: "Print this out to keep track of your daily progress.", image: assets/img/reset/m3-checklist.webp, url: "https://1drv.ms/b/c/f35dce335b35f7bb/IQDpFF6EwH5mQqpfK2p5XciYAQJAENOik2rujr83VuPQwKM?e=HFJcbN", hint: "Opens the printable checklist", button: "Open the Month 3 Checklist"}
       - {title: About, text: "A deep dive into everything about Month 3.", image: assets/img/reset/m3-about.webp, url: "https://1drv.ms/b/c/f35dce335b35f7bb/IQDpFF6EwH5mQqpfK2p5XciYAQJAENOik2rujr83VuPQwKM?e=SUu5pZ", hint: "Opens the Month 3 guide", button: "Read About Month 3"}   # NOTE: same document as the checklist on the old site
-      - {title: Order, text: "Everything you need for Month 3 - Renew, in one kit.", price: "Wholesale $270.00 (220 PV)", image: assets/img/reset/m3-order.webp, url: "https://www.doterra.com/US/en/p/ninety-day-reset-renew-month-three?OwnerID=88739", hint: "Opens your dōTERRA cart", button: "Order Month 3"}
+      - {title: Order, text: "Everything you need for Month 3 - Renew, in one kit.", price: "Wholesale $270.00 (220 PV)", image: assets/img/reset/m3-order.webp, url: "https://www.doterra.com/US/en/p/ninety-day-reset-renew-month-three?OwnerID=88739", hint: "Opens the Month 3 kit on dōTERRA (tap Add to Bag)", button: "Order Month 3"}
 disclaimer: "*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease."
