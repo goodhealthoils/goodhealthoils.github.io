@@ -23,6 +23,15 @@
   </div>
 </section>
 {% endfor %}
+{% if concerns and concerns.concerns %}
+<section class="concern-picker" aria-labelledby="concern-picker-title">
+  <div class="wrap">
+    <h2 class="section-title" id="concern-picker-title">{{ concerns.home_title }}</h2>
+    {% if concerns.home_intro %}<p class="lead">{{ concerns.home_intro }}</p>{% endif %}
+    <div class="concern-buttons">{% for c in concerns.concerns %}<a class="btn btn-outline" href="{{ root }}learn/#concern-{{ c.id }}">{{ c.title }}</a>{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
 <section class="promos" id="promotions">
   <div class="wrap">
     <h2 class="section-title">This Month's Promotions</h2>

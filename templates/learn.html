@@ -1,16 +1,59 @@
 {% extends "base.html" %}
+{% from "macros.html" import ext, src %}
 {% block content %}
-<section class="page-head"><div class="wrap"><h1>{{ page.title }}</h1>
-  <nav class="toc" aria-label="Topics">{% for c in page.categories %}<a href="#{{ c.title|lower|replace(' ','-')|replace(',','') }}">{{ c.title }}</a>{% endfor %}</nav></div></section>
+<section class="page-head learn-head"><div class="wrap"><h1>{{ page.title }}</h1>
+  {% if page.intro %}<p class="lead learn-lead">{{ page.intro }}</p>{% endif %}
+  <div class="learn-search" role="search">
+    <label for="learn-q" class="visually-hidden">Search the Learn page</label>
+    <input id="learn-q" type="search" placeholder="Try &ldquo;sleep&rdquo;, &ldquo;lavender&rdquo; or &ldquo;guide&rdquo;" autocomplete="off" spellcheck="false">
+    <button type="button" class="learn-clear" hidden aria-label="Clear search">&times;</button>
+  </div>
+  <p class="learn-count" aria-live="polite"></p>
+  <nav class="toc" aria-label="Topics">
+    <a href="#shop-by-concern">{{ concerns.title }}</a><a href="#free-guides">{{ page.guides_title }}</a>
+    {% for c in page.categories %}<a href="#{{ c.title|lower|replace(' ','-')|replace(',','') }}">{{ c.title }}</a>{% endfor %}
+  </nav></div></section>
+
+<section class="wrap learn-cat search-section" id="shop-by-concern">
+  <h2>{{ concerns.title }}</h2>
+  <p class="concern-intro">{{ concerns.intro }} <a{{ ext(concerns.foundation.url) }}>Shop the {{ concerns.foundation.title }}</a> &middot; {{ concerns.foundation.price }}</p>
+  {% for c in concerns.concerns %}
+  <article class="concern searchable" id="concern-{{ c.id }}">
+    <ul class="concern-issues" aria-label="Sound familiar?">
+      {% for i in c.issues %}<li>{{ i }}</li>{% endfor %}
+    </ul>
+    <div class="concern-card">
+      <p class="kicker">Targeted Solution</p>
+      <h3 class="card-title">{{ c.title }}</h3>
+      <p>{{ c.solution }}</p>
+      <p class="concern-includes"><strong>Includes:</strong> {{ c.includes|join(', ') }}</p>
+      <p class="card-price">{{ c.price }}</p>
+      <a class="btn"{{ ext(c.url) }}>{{ c.button }}</a>
+    </div>
+  </article>
+  {% endfor %}
+  <p class="fine">{{ concerns.disclaimer }}</p>
+</section>
+
+<section class="wrap learn-cat search-section" id="free-guides">
+  <h2>{{ page.guides_title }}</h2>
+  <div class="grid grid-4 guides">
+  {% for g in page.guides %}
+    <a class="guide searchable"{{ ext(g.url) }}><img src="{{ src(root, g.image) }}" alt="" loading="lazy"><span class="guide-title">{{ g.title }}</span><span class="guide-text">{{ g.text }}</span></a>
+  {% endfor %}
+  </div>
+</section>
+
 {% for c in page.categories %}
-<section class="wrap learn-cat" id="{{ c.title|lower|replace(' ','-')|replace(',','') }}">
+<section class="wrap learn-cat search-section" id="{{ c.title|lower|replace(' ','-')|replace(',','') }}" data-keywords="{{ c.title }}">
   <h2>{{ c.title }}</h2>
   {% if c.playlist %}<p class="playlist-link{% if c.playlist_featured %} playlist-featured{% endif %}"><a{% if c.playlist_featured %} class="btn"{% endif %} href="{{ c.playlist }}" target="_blank" rel="noopener">Watch {{ c.playlist_label or 'the full playlist' }} &rarr;</a></p>{% endif %}
   {% if c.videos %}<div class="grid grid-3">
     {% for v in c.videos %}
-    <figure class="video-card"><a class="yt" aria-label="Play video: {{ v.title }}" href="https://www.youtube.com/watch?v={{ v.id }}" target="_blank" rel="noopener" data-yt="{{ v.id }}"><img src="https://i.ytimg.com/vi/{{ v.id }}/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a><figcaption>{{ v.title }}</figcaption></figure>
+    <figure class="video-card searchable" data-keywords="{{ c.title }}"><a class="yt" aria-label="Play video: {{ v.title }}" href="https://www.youtube.com/watch?v={{ v.id }}" target="_blank" rel="noopener" data-yt="{{ v.id }}"><img src="https://i.ytimg.com/vi/{{ v.id }}/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a><figcaption>{{ v.title }}</figcaption></figure>
     {% endfor %}
   </div>{% endif %}
 </section>
 {% endfor %}
+<p class="wrap learn-none" hidden>Nothing matches that yet. Try another word, or <a href="{{ site.links.ask }}" target="_blank" rel="noopener">ask me a question</a>!</p>
 {% endblock %}

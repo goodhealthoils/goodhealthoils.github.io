@@ -70,6 +70,7 @@ def main():
     current_bogo = max(live_bogos, key=lambda p: p['start'] or datetime.date.min) if live_bogos else None
     for p in promos: p['page_path'] = 'bogo' if p is current_bogo else f"promos/{p['slug']}"
     env.globals['day'] = datetime.timedelta(days=1)
+    env.globals['concerns'] = load('concerns.yml')
     env.globals['current_bogo'] = current_bogo   # for the "BOGO's are LIVE" banner under the menu
     home_promos = {t: [p for p in promos if p['type'] == t and p.get('show_on_home')] for t in TYPES}
 
@@ -99,6 +100,8 @@ def main():
     render('learn.html', 'learn', page=load('learn.yml'), title='Learn')
     render('shop.html', 'shop', page=load('shop.yml'), title='Shop')
     render('reset.html', '90-day-reset', page=load('90-day-reset.yml'), title='90 Day Reset')
+    monthly_now = next(iter(home_promos.get('monthly') or []), {})
+    render('join.html', 'join', page=load('join.yml'), new_member=monthly_now.get('new_member'), title='Join')
     for p in promos:
         if p['has_page']:
             # every promo keeps a preview/archive copy here (the BOGO copy is not date-gated, so keep it out of search)

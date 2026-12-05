@@ -5,6 +5,7 @@
   <p class="kicker">{{ page.headline }}</p>
   <div class="cta-row"><a class="btn" href="{{ site.links.create_account }}" target="_blank" rel="noopener">Create an Account</a><a class="btn btn-outline" href="{{ page.catalog_url }}" target="_blank" rel="noopener">See the Entire Catalog</a></div>
   <ol class="steps">{% for s in page.steps %}<li>{{ s }}</li>{% endfor %}</ol>
+  {% if page.availability %}<p class="helpful-link">{{ page.availability.text }} <a href="{{ page.availability.url }}" target="_blank" rel="noopener">{{ page.availability.label }} &rarr;</a></p>{% endif %}
 </div></section>
 <nav class="wrap toc" aria-label="Topics">{% for s in page.sections %}<a href="#{{ s.title|lower|replace(' ','-')|replace(',','') }}">{{ s.title }}</a>{% endfor %}</nav>
 {% for s in page.sections %}

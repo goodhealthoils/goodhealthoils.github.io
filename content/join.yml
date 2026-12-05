@@ -1,0 +1,34 @@
+# Join page (/join/). Source: doterra.com/US/en/membership-comparison (Dec 2026). New Member Promos come from the current
+# monthly promo file (new_member), so they update with the monthly website update.
+title: Join dōTERRA
+intro: >-
+  Ready to save on the products you love? There are two simple ways to join dōTERRA. Both get you wholesale prices
+  and free products - the difference is whether you'd like to earn an income sharing them.
+signup_url: https://referral.doterra.me/88739
+options:
+  - title: Wholesale Customer
+    kicker: Love the products
+    text: For anyone who wants to use dōTERRA products for their health and buy at wholesale pricing.
+    benefits:
+      - "Save 25% off retail prices"
+      - "dōTERRA Rewards: get 10-30% of your orders back in points for free products"
+      - "Free Product of the Month with a 125 PV loyalty order"
+      - "A free product when you renew each year ($25 renewal)"
+    button: Become a Wholesale Customer
+  - title: Wellness Advocate
+    kicker: Love sharing them too
+    text: For anyone who loves the products, wants to share them with the people they love, and would like to create an income.
+    benefits:
+      - "Everything a Wholesale Customer gets"
+      - "Earn bonuses and commissions (with a 100 PV order each month)†"
+      - "Your own personal dōTERRA website"
+    button: Become a Wellness Advocate
+compare:
+  - {benefit: "25% off retail prices", wholesale: true, advocate: true}
+  - {benefit: "Earn dōTERRA Rewards points", wholesale: true, advocate: true}
+  - {benefit: "Free Product of the Month (125 PV loyalty order)", wholesale: true, advocate: true}
+  - {benefit: "Free product with yearly renewal", wholesale: true, advocate: true}
+  - {benefit: "Earn bonuses and commissions†", wholesale: false, advocate: true}
+  - {benefit: "Personal dōTERRA website", wholesale: false, advocate: true}
+help: Not sure which is right for you? I'm happy to help you choose.
+disclosure: "†Results vary. Average earnings are less. See the dōTERRA Opportunity and Earnings Disclosure summary."

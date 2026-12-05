@@ -1,4 +1,17 @@
 title: Learn
+intro: Search for anything - a concern, an oil, a guide or a video.
+# Free guides from doTERRA, hosted on Issuu (issuu.com/doterra-living). Covers in assets/img/guides/.
+guides_title: Free Guides
+guides:
+  - {title: Healthy Can Be Simple, text: "dōTERRA's guide to building simple, healthy daily habits.", image: assets/img/guides/healthy-can-be-simple.webp, url: "https://issuu.com/doterra-living/docs/healthy_can_be_simple"}
+  - {title: The YOU Guide, text: "A welcome guide for getting started with dōTERRA.", image: assets/img/guides/you-guide.webp, url: "https://issuu.com/doterra-living/docs/you_guide"}
+  - {title: Living Mini 2026, text: "dōTERRA's Living magazine - ideas, stories and ways to use your oils.", image: assets/img/guides/living-mini-2026.webp, url: "https://issuu.com/doterra-living/docs/living_mini_2026_doterra"}
+  - {title: Mini Product Guide - Fall/Winter 2026, text: "Every product at a glance for the season.", image: assets/img/guides/mini-product-guide-fall-winter-2026.webp, url: "https://issuu.com/doterra-living/docs/mini_product_guide_fall-winter_2026"}
+  - {title: IKISE eBook, text: "All about the new IKISE skincare ritual.", image: assets/img/guides/ikise-ebook.webp, url: "https://issuu.com/doterra-living/docs/ikise_us_ebook"}
+  - {title: Holiday Catalog 2026, text: "Gift ideas and the 2026 Holiday Collection.", image: assets/img/guides/holiday-catalog-2026.webp, url: "https://issuu.com/doterra-living/docs/doterra_holiday_catalog_2026"}
+  - {title: Pure Joy BOGO eBook, text: "Recipes, DIYs and simple ways to use the November 2026 BOGO products.", image: assets/img/guides/pure-joy-bogo-ebook.webp, url: "https://issuu.com/doterra-living/docs/november_2026_bogo_-_pure_joy_ebook"}
+  - {title: 2025 Impact Report, text: "How dōTERRA sources responsibly and gives back.", image: assets/img/guides/impact-report-2025.webp, url: "https://issuu.com/doterra-living/docs/2025_doterra_impact_report"}
+  - {title: Business Building Guide, text: "For Wellness Advocates growing a dōTERRA business.", image: assets/img/guides/business-building-guide.webp, url: "https://issuu.com/doterra-living/docs/business_buildingguide_us"}
 categories:
 - title: Continuing Education
   playlist: https://www.youtube.com/playlist?list=PLevdC7DnEV3K0DCNrul8sqnheCyPMHPXn

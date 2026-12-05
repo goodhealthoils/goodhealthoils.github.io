@@ -12,7 +12,7 @@ import yaml
 from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-BASE_PAGES = ['', 'about/', 'how-to-use/', 'newsletter/', 'learn/', 'shop/', '90-day-reset/', 'bogo/']
+BASE_PAGES = ['', 'about/', 'how-to-use/', 'newsletter/', 'learn/', 'shop/', '90-day-reset/', 'bogo/', 'join/']
 
 def pages():
     # the 8 main pages + the detail page of every current seasonal promo (on the home page or not yet ended)

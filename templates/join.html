@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "macros.html" import card, ext %}
+{% block content %}
+<section class="page-head"><div class="wrap">
+  <h1>{{ page.title }}</h1>
+  <p class="lead join-lead">{{ page.intro }}</p>
+</div></section>
+<section class="wrap join-options">
+  <div class="grid grid-2">
+  {% for o in page.options %}
+    <article class="join-option">
+      <p class="kicker">{{ o.kicker }}</p>
+      <h2 class="card-title">{{ o.title }}</h2>
+      <p>{{ o.text }}</p>
+      <ul class="join-benefits">{% for b in o.benefits %}<li>{{ b }}</li>{% endfor %}</ul>
+      <a class="btn"{{ ext(page.signup_url) }}>{{ o.button }}</a>
+    </article>
+  {% endfor %}
+  </div>
+</section>
+<section class="wrap join-compare">
+  <h2>Compare the benefits</h2>
+  <table>
+    <thead><tr><th scope="col">Benefit</th><th scope="col">Wholesale Customer</th><th scope="col">Wellness Advocate</th></tr></thead>
+    <tbody>
+    {% for r in page.compare %}
+      <tr><th scope="row">{{ r.benefit }}</th>
+        <td>{% if r.wholesale %}<span aria-hidden="true">&#10003;</span><span class="visually-hidden">Yes</span>{% else %}<span aria-hidden="true">&ndash;</span><span class="visually-hidden">No</span>{% endif %}</td>
+        <td>{% if r.advocate %}<span aria-hidden="true">&#10003;</span><span class="visually-hidden">Yes</span>{% else %}<span aria-hidden="true">&ndash;</span><span class="visually-hidden">No</span>{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="fine">{{ page.disclosure }}</p>
+</section>
+{% set nm = new_member %}
+{% if nm and nm['items'] %}
+<section class="promos promos-new-member">
+  <div class="wrap">
+    <h2 class="section-title">{{ nm.title }}</h2>
+    {% if nm.intro %}<p class="lead">{{ nm.intro }}</p>{% endif %}
+    <div class="grid grid-4">{% for it in nm['items'] %}{{ card(root, it) }}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+<section class="wrap join-help">
+  <p class="lead">{{ page.help }}</p>
+  <div class="cta-row"><a class="btn"{{ ext(page.signup_url) }}>Create Your Account</a><a class="btn btn-outline"{{ ext(site.links.consult) }}>Schedule Free Consult</a><a class="btn btn-outline"{{ ext(site.links.ask) }}>Ask a Question</a></div>
+</section>
+{% endblock %}

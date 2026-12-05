@@ -31,3 +31,33 @@ document.querySelectorAll('.yt[data-yt]').forEach(a => a.addEventListener('click
   e.preventDefault();
   a.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
 }));
+
+// Learn page: live search - filters concerns, guides and videos as you type
+(() => {
+  const q = document.getElementById('learn-q');
+  if (!q) return;
+  const clear = document.querySelector('.learn-clear'), count = document.querySelector('.learn-count'),
+        none = document.querySelector('.learn-none'), items = [...document.querySelectorAll('.searchable')],
+        sections = [...document.querySelectorAll('.search-section')];
+  const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  items.forEach(el => { el._text = norm(el.textContent + ' ' + (el.dataset.keywords || '')); });
+  sections.forEach(s => { s._text = norm(s.querySelector('h2')?.textContent || ''); });
+  const run = () => {
+    const words = norm(q.value).trim().split(/\s+/).filter(Boolean);
+    clear.hidden = !words.length;
+    document.body.classList.toggle('searching', words.length > 0);
+    let shown = 0;
+    items.forEach(el => { const ok = words.every(w => el._text.includes(w)); el.hidden = !ok; if (ok) shown++; });
+    sections.forEach(s => {
+      const any = [...s.querySelectorAll('.searchable')].some(el => !el.hidden);
+      s.hidden = words.length > 0 && !any;
+    });
+    none.hidden = !words.length || shown > 0;
+    count.textContent = words.length ? (shown ? `${shown} result${shown === 1 ? '' : 's'} for "${q.value.trim()}"` : '') : '';
+  };
+  q.addEventListener('input', run);
+  q.addEventListener('keydown', e => { if (e.key === 'Escape') { q.value = ''; run(); } });
+  clear.addEventListener('click', () => { q.value = ''; run(); q.focus(); });
+  const pre = new URLSearchParams(location.search).get('q');
+  if (pre) { q.value = pre; run(); }
+})();
