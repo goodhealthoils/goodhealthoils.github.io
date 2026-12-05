@@ -42,6 +42,8 @@ def load_promos():
         p['show_from'], p['show_until'] = as_date(p.get('show_from')), as_date(p.get('show_until'))
         p['home_start'], p['home_end'] = p['show_from'] or p['start'], p['show_until'] or p['end']
         p['soon_until'] = p['start'] - datetime.timedelta(days=1) if p['start'] else None   # last "coming" day
+        # BOGO with an eBook: after the sale the home page shows an eBook card instead of the sale card
+        p['ebook_from'] = p['end'] + datetime.timedelta(days=1) if (p['type'] == 'bogo' and p['end'] and (p.get('detail') or {}).get('ebook')) else None
         p['has_page'] = bool(p.get('detail'))
         for it in (p.get('items') or []) + ((p.get('detail') or {}).get('items') or []):
             check_image(it.get('image'), name)

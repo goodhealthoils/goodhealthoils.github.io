@@ -38,7 +38,8 @@ Each file in `content/promos/` has `type:` and `show_on_home:`.
    page (`/promos/<slug>/`) in a new tab. Fields: `home_card`, `detail` (title, subtitle, hero_image, intro, links, items).
 3. `bogo` - BOGO week. Same shape as seasonal, plus `detail.ebook`. The one with `show_on_home: true` lives at **/bogo/**.
    Dates: `show_from` (page + home picture appear, says "BOGO's coming <day>!"), `start`/`end` (sale days, deals show),
-   then "BOGO's have Ended" with the eBook still on top; `show_until` = last day on the home page.
+   then "BOGO's have Ended" with the eBook still on top; `show_until` = last day on the home page. After the sale the
+   home page BOGO section turns into an eBook card ("Your BOGO products are on the way!") until `show_until`.
    Build a new one with the `bogo` skill (`/bogo`, in `.claude/skills/bogo/`).
 Turn a section on or off with `show_on_home: true|false`. Optional `start`/`end` also auto-hide by date.
 Item fields: `title`, `subtitle`, `image`, `url`, `text` (longer description), `caption`, `price`, `sold` (burgundy line under the price, e.g. "40% sold as of Nov 10"), `status` (red ribbon, e.g. "SOLD OUT"), `availability`.

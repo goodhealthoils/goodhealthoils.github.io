@@ -20,6 +20,10 @@ prices, PV, dates or terms).
   | `end` | last sale day. The day after, /bogo says **"BOGO's have Ended"** |
   | `show_until` | last day the home-page picture shows (/bogo keeps saying "have Ended") |
 - `detail.ebook` (title, text, url, image) is pinned to the top of /bogo in every state.
+- Home page BOGO section: during the sale it shows the sale card ("BOGO Week"). From the day after `end` until
+  `show_until` it switches by itself to an eBook card ("Your BOGO eBook" / "Your BOGO products are on the way! Here are
+  some recipes, DIYs, and simple ways to use them.") linking to the eBook. Optional overrides: `detail.ebook.home_title`,
+  `detail.ebook.home_text`.
 - A burgundy banner sits under the menu on every page (except /bogo): from `show_from` until the day before `start` it says
   "BOGO's are coming <Day, Month D>!", and from `start` through `end` it says "BOGO's are LIVE! <title> through <end>".
   Optional overrides in the yml: `soon_banner`, `live_banner`. Template: `templates/base.html`.

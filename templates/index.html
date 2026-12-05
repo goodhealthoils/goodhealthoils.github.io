@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import card, feature, ext, src %}
+{% from "macros.html" import card, feature, ebook_feature, ext, src %}
 {% block content %}
 <h1 class="visually-hidden">Good Health Oils: dōTERRA wellness with Stephne Hilgendorf</h1>
 <section class="hero">
@@ -57,8 +57,14 @@
 {% if promos.bogo %}
 <section class="promos promos-bogo">
   <div class="wrap">
+    {% set eb_from = (promos.bogo | map(attribute='ebook_from') | select | first) if promos.bogo | map(attribute='ebook_from') | select | list else None %}
+    {% if eb_from %}{% set b0 = promos.bogo | selectattr('ebook_from') | first %}
+    <h2 class="section-title" data-end="{{ b0.end }}">BOGO Week</h2>
+    <h2 class="section-title" data-start="{{ eb_from }}"{% if b0.home_end %} data-end="{{ b0.home_end }}"{% endif %}>Your BOGO eBook</h2>
+    {% else %}
     <h2 class="section-title">BOGO Week</h2>
-    {% for p in promos.bogo %}{{ feature(root, p, 'Buy one, get one free') }}{% endfor %}
+    {% endif %}
+    {% for p in promos.bogo %}{% if p.ebook_from %}{{ feature(root, p, 'Buy one, get one free', end=p.end) }}{{ ebook_feature(root, p) }}{% else %}{{ feature(root, p, 'Buy one, get one free') }}{% endif %}{% endfor %}
   </div>
 </section>
 {% endif %}

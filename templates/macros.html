@@ -20,16 +20,30 @@
 </article>
 {% endmacro %}
 
-{% macro feature(root, p, kicker) %}
+{% macro feature(root, p, kicker, start=None, end=None) %}
 {# home-page feature for a seasonal or BOGO promo: big picture that opens its detail page in a new tab #}
 {% set url = root ~ p.page_path ~ '/' if p.has_page else p.home_card.url %}
-<a class="feature" href="{{ url }}" target="_blank" rel="noopener"{% if p.home_start %} data-start="{{ p.home_start }}"{% endif %}{% if p.home_end %} data-end="{{ p.home_end }}"{% endif %}>
+<a class="feature" href="{{ url }}" target="_blank" rel="noopener"{% set s = start or p.home_start %}{% set e = end or p.home_end %}{% if s %} data-start="{{ s }}"{% endif %}{% if e %} data-end="{{ e }}"{% endif %}>
   <img src="{{ src(root, p.home_card.image) }}" alt="{{ p.home_card.alt or p.home_card.title }}" loading="lazy">
   <div class="feature-text">
     <span class="kicker{% if p.kicker_style == 'holiday' %} kicker-holiday{% endif %}">{{ kicker }}</span>
     <h3>{{ p.home_card.title }}</h3>
     {% if p.home_card.caption %}<p>{{ p.home_card.caption }}</p>{% endif %}
     <span class="link-arrow">See every offer &rarr;</span>
+  </div>
+</a>
+{% endmacro %}
+
+{% macro ebook_feature(root, p) %}
+{# home-page BOGO card after the sale: points to the eBook (recipes, DIYs, ways to use the BOGO products) #}
+{% set eb = p.detail.ebook %}
+<a class="feature"{{ ext(eb.url) }} data-start="{{ p.ebook_from }}"{% if p.home_end %} data-end="{{ p.home_end }}"{% endif %}>
+  <img src="{{ src(root, p.home_card.image) }}" alt="{{ p.home_card.alt or p.home_card.title }}" loading="lazy">
+  <div class="feature-text">
+    <span class="kicker">Free eBook</span>
+    <h3>{{ eb.home_title or "Your BOGO products are on the way!" }}</h3>
+    <p>{{ eb.home_text or "Here are some recipes, DIYs, and simple ways to use them." }}</p>
+    <span class="link-arrow">Open the {{ eb.title }} &rarr;</span>
   </div>
 </a>
 {% endmacro %}
