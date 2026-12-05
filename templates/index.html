@@ -65,10 +65,11 @@
 {% set hi = (nm['items'] | selectattr('title', 'equalto', nm.home_highlight) | first) if nm.home_highlight else none %}
 <section class="new-member-strip">
   <div class="wrap{% if hi %} nm-feature{% endif %}">
-    {% if hi %}<a class="nm-media" href="{{ root }}join/#new-member"><img src="{{ src(root, hi.image) }}" alt="{{ hi.alt or hi.title }}" loading="lazy"></a>{% endif %}
+    {% if hi %}<a class="nm-media" href="{{ root }}join/#new-member"><img src="{{ src(root, hi.image) }}" alt="{{ hi.alt or hi.title }}" loading="lazy"><span class="ribbon nm-ribbon">New Members Only</span></a>{% endif %}
     <div class="nm-text">
-      <p class="kicker">New to dōTERRA?</p>
-      <h2 class="card-title">{% if hi %}{{ hi.title }}: {{ hi.subtitle }}{% else %}{{ nm.home_title or "New members get FREE gifts this month" }}{% endif %}</h2>
+      <p class="nm-eyebrow">Just for New Members</p>
+      <h2 class="nm-title">Join this month &amp; get FREE gifts!</h2>
+      {% if hi %}<p class="nm-offer">{{ hi.title }}: {{ hi.subtitle }}</p>{% endif %}
       <p>{% if hi %}{{ hi.text }} Plus more free gifts at other levels this month.{% else %}{{ nm.home_text or "Free shipping, free products and more when you join. See this month's gifts and which membership is right for you." }}{% endif %}</p>
       <a class="btn" href="{{ root }}join/#new-member">See all the gifts &amp; how to join</a>
     </div>
