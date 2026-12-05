@@ -71,14 +71,17 @@ ask before adding it.
    everything the newsletter says (`pdftotext -layout` helps; check it against the page images). Keep the home page's
    "Read the <month> newsletter" link on; if no newsletter is available yet, set `newsletter_link: false` in the monthly
    file and tell her.
-4. **Shop page check.** `python3 .claude/tools/shop_check.py <scratch dir>` visits every product in `content/shop.yml` and
-   reports any product whose wholesale price differs, that has no "Add to Bag" (out of stock, discontinued), whose page
-   errors, or whose redirect drops OwnerID. Update prices in `content/shop.yml` that doTERRA changed (the Shop page shows
-   wholesale prices). For anything out of stock, discontinued or broken, **ask her** before removing it. Some products
-   list several sizes; check that the price matches the size named on the site.
-   link.doterra.com short links (the bundles) are her enrollment-cart links; the tool only checks that they still forward.
-   doterra.com's bot blocker answers 403 after too many page visits: if most products come back 403, stop, tell her the
-   check is waiting, and run it once more later (an hour or more). Never retry in a loop.
+4. **Shop page check.**
+   - **Prices:** download doTERRA's price list, which they keep up to date:
+     https://media.doterra.com/us/en/forms/product-guide-quick-reference.pdf (`curl` it, then `pdftotext -layout`). Each row
+     is name, item number, retail, **wholesale**, PV, size. The Shop page shows **wholesale** prices: compare every product
+     in `content/shop.yml` with its wholesale price (match name AND size) and update any that changed. Note the PDF's date.
+     Bundles and kits behind link.doterra.com short links are usually not on the list; leave their prices alone.
+   - **Stock and links:** `python3 .claude/tools/shop_check.py <scratch dir>` checks that each product page still has
+     "Add to Bag" and keeps OwnerID, and that the bundle short links still forward. doterra.com's bot blocker answers 403
+     after too many page visits: if most products come back 403, stop and run it once more later (an hour or more), never in
+     a loop. Prices from the PDF are enough to finish the update.
+   - For anything missing from the price list, out of stock, discontinued or broken, **ask her** before removing it.
 5. `python3 build.py`, with no WARNING lines.
 6. **Mockup for approval.** Serve `_site` locally (`python3 -m http.server` from `_site`) and take screenshots with
    Playwright at deviceScaleFactor 2: the home page promotions, Ongoing LTOs and New Member sections (desktop and phone), each banner option
