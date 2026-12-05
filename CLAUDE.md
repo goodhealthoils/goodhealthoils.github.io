@@ -95,4 +95,4 @@ Helpers: `.claude/tools/dmk.py` (DMK browse/download), `.claude/tools/shop_check
   `.visually-hidden` class for text meant only for screen readers.
 
 ## Known gaps
-- 90 Day Reset: Month 2 and Month 3 "Order" have no link yet; Month 3 Checklist and About use the same document.
+- 90 Day Reset: Month 3 Checklist and About use the same document.
