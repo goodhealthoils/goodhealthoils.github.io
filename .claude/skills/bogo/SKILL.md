@@ -90,5 +90,9 @@ d3opzdukpbxlns.cloudfront.net and issuu.com. If something new is blocked, tell h
 5. `python3 build.py` - no WARNING lines. Check all four states with Playwright by faking the date
    (`context.clock.setFixedTime`, timezone America/Chicago): before start, during, after end, after show_until. Look at the
    phone (390px) and desktop screenshots.
-6. Commit and push to `main` (see CLAUDE.md). Tell her it's live in about a minute at goodhealthoils.com/bogo, list the
+6. **Accessibility check (every time, before publishing).** Run `python3 .claude/tools/a11y_check.py <dates>` with a day
+   before the sale, a day during it and a day after it (e.g. `2026-11-22 2026-11-25 2026-12-02`), because the BOGO page
+   and home page change by date. It must say "All pages pass." Fix anything it flags, rebuild and run it again. Tell
+   Stephne the result.
+7. Commit and push to `main` (see CLAUDE.md). Tell her it's live in about a minute at goodhealthoils.com/bogo, list the
    pairings, the dates, and anything you couldn't confirm.

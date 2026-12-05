@@ -95,7 +95,8 @@ ask before adding it.
    (`/promos/YYYY-MM-monthly/banner-options/`), the newsletter page, and the Shop page if prices changed. Send them with
    SendUserFile (`display: render`) and list what changed, which banner is in place, the shop check results, and anything
    you couldn't confirm. Wait for her OK and any changes.
-7. **Accessibility check.** Run axe-core (npm `axe-core`, WCAG 2.1 AA + best-practice) on the home, newsletter and shop
-   pages; fix anything it flags.
+7. **Accessibility check (every time, before publishing).** After `python3 build.py`, run
+   `python3 .claude/tools/a11y_check.py` (WCAG 2.1 AA + best practices, axe-core) on every main page plus the current
+   holiday page. It must say "All pages pass." Fix anything it flags, rebuild and run it again. Tell Stephne the result.
 8. **Publish** once she approves: commit ("<Month> <Year> monthly update") and push to `main` (see CLAUDE.md). Wait for
    www.goodhealthoils.com to show the change, then tell her it's live.

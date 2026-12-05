@@ -57,9 +57,12 @@ Follow the `monthly-website-update` skill (`.claude/skills/monthly-website-updat
 promotions (3 banner options from the doTERRA Digital Marketing Kit), the newsletter page (printable newsletter from the DMK
 "Monthly Materials" album, plus its text version) and a price/stock/OwnerID check of the Shop page. Always show her a
 mockup and wait for her OK before publishing. OneDrop (sign-in, being phased out) is only a fallback she supplies images from.
-Helpers: `.claude/tools/dmk.py` (DMK browse/download) and `.claude/tools/shop_check.py` (Shop page check).
+Helpers: `.claude/tools/dmk.py` (DMK browse/download), `.claude/tools/shop_check.py` (Shop page check) and
+`.claude/tools/a11y_check.py` (accessibility check).
 
 ## Accessibility rules (WCAG 2.1 AA - keep every update compliant)
+- **Check every time.** With either skill (and after any design change), run `python3 .claude/tools/a11y_check.py`
+  after `build.py` and before publishing; it must say "All pages pass." Fix anything it flags. Tell Stephne the result.
 - **Small labels are pill tags.** `.kicker` = gold pill (#b8975a background, #2f2a36 text). Holiday/seasonal promos set
   `kicker_style: holiday` in their YAML for the red pill (#8e1b2c background, white text) on their page and home feature.
   Never put gold (#b8975a) text on the light background - gold is only for pill backgrounds and decorative lines.
