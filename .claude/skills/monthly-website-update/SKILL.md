@@ -76,6 +76,9 @@ ask before adding it.
    errors, or whose redirect drops OwnerID. Update prices in `content/shop.yml` that doTERRA changed (the Shop page shows
    wholesale prices). For anything out of stock, discontinued or broken, **ask her** before removing it. Some products
    list several sizes; check that the price matches the size named on the site.
+   link.doterra.com short links (the bundles) are her enrollment-cart links; the tool only checks that they still forward.
+   doterra.com's bot blocker answers 403 after too many page visits: if most products come back 403, stop, tell her the
+   check is waiting, and run it once more later (an hour or more). Never retry in a loop.
 5. `python3 build.py`, with no WARNING lines.
 6. **Mockup for approval.** Serve `_site` locally (`python3 -m http.server` from `_site`) and take screenshots with
    Playwright at deviceScaleFactor 2: the home page promotions, Ongoing LTOs and New Member sections (desktop and phone), each banner option
