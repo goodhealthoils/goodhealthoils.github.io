@@ -174,20 +174,33 @@ a.card-media:hover img{transform:scale(1.03)}
 .learn-none{text-align:center;padding:30px 20px;font-size:1.1rem}
 .searching .toc{display:none}
 
-/* learn: Shop by Concern */
+/* shop: Shop by Concern (collapsible) */
 .concern-intro{max-width:820px}
-.concern{display:grid;grid-template-columns:1fr minmax(0,1.6fr) 1fr;grid-template-areas:"l c r";gap:18px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);scroll-margin-top:84px}
-.concern-issues{display:contents;list-style:none;margin:0;padding:0}
-.concern-issues li{background:var(--lav);color:var(--plum);font-weight:600;border-radius:999px;padding:10px 16px;text-align:center}
-.concern-issues li:nth-child(odd){grid-column:1} .concern-issues li:nth-child(even){grid-column:3}
-.concern-issues li:nth-child(1),.concern-issues li:nth-child(2){grid-row:1} .concern-issues li:nth-child(3),.concern-issues li:nth-child(4){grid-row:2} .concern-issues li:nth-child(5),.concern-issues li:nth-child(6){grid-row:3}
-.concern-card{grid-column:2;grid-row:1 / span 3;background:var(--paper);border:2px solid var(--gold);border-radius:var(--r);box-shadow:var(--shadow);padding:24px 26px;text-align:center}
-.concern-card .card-title{font-size:1.9rem}
+.concern{border-bottom:1px solid var(--line);scroll-margin-top:100px}
+.concern summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:54px minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:center;padding:20px 0}
+.concern summary::-webkit-details-marker{display:none}
+.concern summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:12px}
+.concern-icon{width:46px;height:46px;border-radius:50%;position:relative;background:radial-gradient(circle at 32% 28%,#fff6d8 0,#f0d68e 22%,#c9a24e 55%,#9c7a32 100%);box-shadow:0 2px 6px rgba(120,90,30,.45),inset 0 -2px 4px rgba(0,0,0,.18),inset 0 2px 3px rgba(255,255,255,.7);transition:transform .25s}
+.concern-icon::before,.concern-icon::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:3px;margin:-1.5px 0 0 -9px;background:#fff;border-radius:2px;box-shadow:0 1px 1px rgba(0,0,0,.25)}
+.concern-icon::after{transform:rotate(90deg);transition:transform .25s}
+.concern[open] .concern-icon::after{transform:rotate(0)}
+.concern summary:hover .concern-icon{transform:scale(1.07)}
+.concern-name{grid-column:3;grid-row:1;background:var(--paper);border:2px solid var(--gold);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 20px;text-align:center}
+.concern-kicker{display:block;font:700 .75rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--plum-2)}
+.concern-name .card-title{font-size:1.75rem;margin:.1em 0}
+.concern-more{font-size:.9rem;color:var(--muted)}
+.concern[open] .concern-more{display:none}
+.concern-issues{grid-column:2;grid-row:1;display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.concern-issues li{background:var(--lav);color:var(--plum);font-weight:600;border-radius:999px;padding:8px 14px;font-size:.95rem}
+.concern-card{margin:0 0 24px calc(54px + 20px);background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 26px;text-align:center}
+@media(min-width:821px){.concern-card{margin-left:calc((100% - 74px) * 1 / 2.3 + 74px)}}
 .concern-includes{font-size:.95rem;color:var(--ink)}
 @media(max-width:820px){
-  .concern{display:flex;flex-direction:column;align-items:stretch}
-  .concern-issues{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  .concern summary{grid-template-columns:46px 1fr;gap:12px 14px}
+  .concern-name{grid-column:2;grid-row:1}
+  .concern-issues{grid-column:1 / -1;grid-row:2;justify-content:center}
   .concern-issues li{padding:7px 12px;font-size:.9rem}
+  .concern-card{margin:0 0 20px}
 }
 
 /* learn: free guides */

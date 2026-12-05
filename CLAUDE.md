@@ -27,7 +27,7 @@ to check it builds with no WARNING lines, then commit to `main` and push. GitHub
 | Shop products | `content/shop.yml` |
 | Learn videos | `content/learn.yml` |
 | About / How To Use / 90 Day Reset | `content/about.yml`, `content/how-to-use.yml`, `content/90-day-reset.yml` |
-| Shop by Concern (home buttons + Learn page sections) | `content/concerns.yml` (`home_buttons` sets the home order) |
+| Shop by Concern (home buttons + collapsible Shop page sections) | `content/concerns.yml` (`home_buttons` sets the home order; `bundle` = name shown) |
 | Join page (/join/) | `content/join.yml` (New Member Promos come from the current monthly file) |
 | Free Guides (Learn page) | `guides:` in `content/learn.yml` (covers in `assets/img/guides/`) |
 | "Why dōTERRA" (About page, above the bio) | `why:` in `content/about.yml` |

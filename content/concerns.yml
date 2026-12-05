@@ -1,5 +1,5 @@
 # Shop by Concern - doTERRA Targeted Solutions. Shown as buttons on the home page (above the monthly promotions) and as
-# full sections on the Learn page (/learn/#concern-<id>).
+# collapsible sections on the Shop page (/shop/#concern-<id>). `title` = plain-word topic (home buttons), `bundle` = bundle name.
 # Sources: DMK "Targeted Solutions-Educational-One Pager-US-English-2026" (bundle contents, prices, PV, descriptions) and
 # each concern's "<Concern>-Targeted Solutions-Class Handout-US-English-2026" (solution wording). Links are Stephne's own
 # link.doterra.com bundle links from content/shop.yml. `issues` are everyday concerns in plain words (no disease claims).
@@ -7,7 +7,7 @@ title: Shop by Concern
 home_title: What can we help you with?
 home_intro: Tap a topic to see a simple, natural solution.
 # Home page buttons, in order: a concern id, or {title, url} for extra buttons (Emotions -> the Learn page Emotions videos).
-home_buttons: [sleep, stress, {title: Emotions, url: "learn/#emotions"}, immune, respiratory, focus, digestive, detox, pain, metabolic, hormone, skin]
+home_buttons: [sleep, stress, {title: Emotions, url: "shop/#emotions"}, immune, respiratory, focus, digestive, detox, pain, metabolic, hormone, skin]
 intro: >-
   dōTERRA's Targeted Solutions turn common challenges into simple next steps. Every Targeted Solution builds on the
   Foundational Wellness Bundle (VMG+, EO Mega+ and PB Restore) for daily nutrition and gut health, then adds targeted
@@ -19,6 +19,7 @@ foundation:
 disclaimer: "*These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease."
 concerns:
   - id: sleep
+    bundle: Sleep Bundle
     keywords: rest bedtime insomnia tired relax calm night serenity lavender
     title: Sleep
     solution: The Sleep Bundle pairs three formats into a complete nightly wind-down, so rest becomes something you can count on. Targeted sleep support helps promote relaxation and restful sleep, so you can wake feeling refreshed and ready for the day.*
@@ -28,6 +29,7 @@ concerns:
     url: https://link.doterra.com/cGyBBE
     button: Shop the Sleep Bundle
   - id: stress
+    bundle: Stress Bundle
     keywords: anxious anxiety worry calm overwhelm emotions mood relax adaptiv balance
     title: Stress
     solution: The Stress Bundle brings together three formats for emotional balance, with daily support and in-the-moment tools for the days that ask more of you. It helps promote feelings of calm, balance and emotional well-being through the everyday demands of life.*
@@ -37,6 +39,7 @@ concerns:
     url: https://link.doterra.com/s_iKjb
     button: Shop the Stress Bundle
   - id: immune
+    bundle: Immune Bundle
     keywords: immunity cold season winter wellness germs on guard protect family school
     title: Immune System
     solution: The Immune Bundle brings dōTERRA On Guard into three easy-to-use formats for daily and seasonal immune support that fits the whole household. It helps support healthy immune function through seasonal changes and throughout the year.*
@@ -46,6 +49,7 @@ concerns:
     url: https://link.doterra.com/8ugWBS
     button: Shop the Immune Bundle
   - id: respiratory
+    bundle: Respiratory Bundle
     keywords: breathe breathing air allergies seasonal congestion lungs winter
     title: Respiratory
     solution: The Respiratory Bundle brings everyday and seasonal respiratory support into one routine, so easy breathing stays the everyday norm. It helps promote healthy respiratory function through seasonal changes and everyday life.*
@@ -55,6 +59,7 @@ concerns:
     url: https://link.doterra.com/SsOVc6
     button: Shop the Respiratory Bundle
   - id: focus
+    bundle: Focus Bundle
     keywords: concentration attention study work brain clarity memory adhd energy
     title: Focus
     solution: The Focus Bundle brings aromatic, topical and internal support into one intentional routine for mental clarity, concentration and focused work.*
@@ -64,6 +69,7 @@ concerns:
     url: https://link.doterra.com/JoN1Su
     button: Shop the Focus Bundle
   - id: digestive
+    bundle: Digestive Bundle
     keywords: digestion stomach tummy bloating gut upset nausea travel meals
     title: Digestive
     solution: The Digestive Bundle brings together four formats for digestive comfort, from daily routines to meals, travel and the moments you didn't plan for. It helps promote healthy digestion, digestive comfort and regularity.*
@@ -73,6 +79,7 @@ concerns:
     url: https://link.doterra.com/T-NBZY
     button: Shop the Digestive Bundle
   - id: detox
+    bundle: Detox Bundle
     keywords: cleanse liver toxins reset sluggish castor lemon
     title: Detox
     solution: The Detox Bundle brings four products into a steady daily routine that supports the body's natural detoxification processes. Detoxing done right isn't a one-time cleanse; it's something your body does every day with the right support.*
@@ -82,6 +89,7 @@ concerns:
     url: https://link.doterra.com/lhGSOY
     button: Shop the Detox Bundle
   - id: pain
+    bundle: Pain Bundle
     keywords: muscle joint ache sore back knee workout sports recovery deep blue copaiba arthritis inflammation
     title: Muscle & Joint Comfort
     solution: The Pain Bundle pairs daily internal support with two targeted topical formats, so muscle and joint comfort can move with you through the day. It helps promote comfort, mobility and an active lifestyle.*
@@ -91,6 +99,7 @@ concerns:
     url: https://link.doterra.com/acM6Ta
     button: Shop the Pain Bundle
   - id: metabolic
+    bundle: Metabolic Health Bundle
     keywords: metabolism weight energy blood sugar cravings appetite metapwr
     title: Energy & Metabolism
     solution: The Metabolic Health Bundle brings foundational wellness and targeted metabolic support into one daily system designed to work with your body, not against it. It helps support healthy blood sugar levels, appetite control and metabolic function.*
@@ -100,6 +109,7 @@ concerns:
     url: https://link.doterra.com/fd3wJE
     button: Shop the Metabolic Health Bundle
   - id: hormone
+    bundle: Hormone Health Bundle
     keywords: hormones women menopause cycle period pms balance aging
     title: Hormone Balance
     solution: The Hormone Health Bundle brings foundational wellness together with targeted botanical and healthy-aging support for the body's changing rhythms across every phase of life.*
@@ -109,6 +119,7 @@ concerns:
     url: https://link.doterra.com/hKDtyK
     button: Shop the Hormone Health Bundle
   - id: skin
+    bundle: IKISE Skin Bundle
     keywords: skincare face wrinkles aging dry acne ikise beauty
     title: Skin
     solution: The Skin Bundle is the four-step IKISE Skin Ritual that tends and honors your skin - cleanse, tone, treat and moisturize. When built on a Foundational Wellness base, it supports from the inside as well.

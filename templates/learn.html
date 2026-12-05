@@ -10,30 +10,9 @@
   </div>
   <p class="learn-count" aria-live="polite"></p>
   <nav class="toc" aria-label="Topics">
-    <a href="#shop-by-concern">{{ concerns.title }}</a><a href="#free-guides">{{ page.guides_title }}</a>
+    <a href="#free-guides">{{ page.guides_title }}</a>
     {% for c in page.categories %}<a href="#{{ c.title|lower|replace(' ','-')|replace(',','') }}">{{ c.title }}</a>{% endfor %}
   </nav></div></section>
-
-<section class="wrap learn-cat search-section" id="shop-by-concern">
-  <h2>{{ concerns.title }}</h2>
-  <p class="concern-intro">{{ concerns.intro }} <a{{ ext(concerns.foundation.url) }}>Shop the {{ concerns.foundation.title }}</a> &middot; {{ concerns.foundation.price }}</p>
-  {% for c in concerns.concerns %}
-  <article class="concern searchable" id="concern-{{ c.id }}" data-keywords="{{ c.keywords }}">
-    <ul class="concern-issues" aria-label="Sound familiar?">
-      {% for i in c.issues %}<li>{{ i }}</li>{% endfor %}
-    </ul>
-    <div class="concern-card">
-      <p class="kicker">Targeted Solution</p>
-      <h3 class="card-title">{{ c.title }}</h3>
-      <p>{{ c.solution }}</p>
-      <p class="concern-includes"><strong>Includes:</strong> {{ c.includes|join(', ') }}</p>
-      <p class="card-price">{{ c.price }}</p>
-      <a class="btn"{{ ext(c.url) }}>{{ c.button }}</a>
-    </div>
-  </article>
-  {% endfor %}
-  <p class="fine">{{ concerns.disclaimer }}</p>
-</section>
 
 <section class="wrap learn-cat search-section" id="free-guides">
   <h2>{{ page.guides_title }}</h2>

@@ -28,7 +28,7 @@
   <div class="wrap">
     <h2 class="section-title" id="concern-picker-title">{{ concerns.home_title }}</h2>
     {% if concerns.home_intro %}<p class="lead">{{ concerns.home_intro }}</p>{% endif %}
-    <div class="concern-buttons">{% for b in concerns.home_buttons or concerns.concerns %}{% if b is string or b.id is defined %}{% set c = (concerns.concerns | selectattr('id', 'equalto', b if b is string else b.id) | first) %}<a class="btn btn-outline" href="{{ root }}learn/#concern-{{ c.id }}">{{ c.title }}</a>{% else %}<a class="btn btn-outline" href="{{ root }}{{ b.url }}">{{ b.title }}</a>{% endif %}{% endfor %}</div>
+    <div class="concern-buttons">{% for b in concerns.home_buttons or concerns.concerns %}{% if b is string or b.id is defined %}{% set c = (concerns.concerns | selectattr('id', 'equalto', b if b is string else b.id) | first) %}<a class="btn btn-outline" href="{{ root }}shop/#concern-{{ c.id }}">{{ c.title }}</a>{% else %}<a class="btn btn-outline" href="{{ root }}{{ b.url }}">{{ b.title }}</a>{% endif %}{% endfor %}</div>
   </div>
 </section>
 {% endif %}

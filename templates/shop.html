@@ -1,10 +1,11 @@
 {% extends "base.html" %}
+{% from "macros.html" import ext %}
 {% block content %}
 <section class="page-head"><div class="wrap">
   <h1>{{ page.title }}</h1>
   <p class="kicker">{{ page.headline }}</p>
   {% if page.catalog_note %}<p class="catalog-note">{{ page.catalog_note }}</p>{% endif %}
-  <div class="cta-row"><a class="btn" href="{{ site.links.create_account }}" target="_blank" rel="noopener">Create an Account</a><a class="btn btn-outline" href="{{ page.catalog_url }}" target="_blank" rel="noopener">See the Entire Catalog</a></div>
+  <div class="cta-row"><a class="btn" href="{{ page.catalog_url }}" target="_blank" rel="noopener">See the Entire Catalog</a><a class="btn btn-outline" href="{{ site.links.create_account }}" target="_blank" rel="noopener">Create an Account</a></div>
   <ol class="steps">{% for s in page.steps %}<li>{{ s }}</li>{% endfor %}</ol>
   {% if page.availability %}<p class="helpful-link">{{ page.availability.text }} <a href="{{ page.availability.url }}" target="_blank" rel="noopener">{{ page.availability.label }} &rarr;</a></p>{% endif %}
 </div></section>
@@ -16,7 +17,27 @@
   </div>
   <p class="learn-count" aria-live="polite"></p>
 </section>
-<nav class="wrap toc" aria-label="Topics">{% for s in page.sections %}<a href="#{{ s.title|lower|replace(' ','-')|replace(',','') }}">{{ s.title }}</a>{% endfor %}</nav>
+<nav class="wrap toc" aria-label="Topics"><a href="#shop-by-concern">{{ concerns.title }}</a>{% for s in page.sections %}<a href="#{{ s.title|lower|replace(' ','-')|replace(',','') }}">{{ s.title }}</a>{% endfor %}</nav>
+<section class="wrap shop-sec search-section" id="shop-by-concern" data-keywords="concern bundle targeted solution">
+  <h2>{{ concerns.title }}</h2>
+  <p class="concern-intro">{{ concerns.intro }} <a{{ ext(concerns.foundation.url) }}>Shop the {{ concerns.foundation.title }}</a> &middot; {{ concerns.foundation.price }}</p>
+  {% for c in concerns.concerns %}
+  <details class="concern searchable" id="concern-{{ c.id }}" data-keywords="{{ c.title }} {{ c.keywords }}">
+    <summary>
+      <span class="concern-icon" aria-hidden="true"></span>
+      <span class="concern-name"><span class="concern-kicker">Targeted Solution</span><h3 class="card-title">{{ c.bundle or c.title }}</h3><span class="concern-more">Tap to see what's inside</span></span>
+      <ul class="concern-issues" aria-label="Sound familiar?">{% for i in c.issues %}<li>{{ i }}</li>{% endfor %}</ul>
+    </summary>
+    <div class="concern-card">
+      <p>{{ c.solution }}</p>
+      <p class="concern-includes"><strong>Includes:</strong> {{ c.includes|join(', ') }}</p>
+      <p class="card-price">{{ c.price }}</p>
+      <a class="btn"{{ ext(c.url) }}>{{ c.button }}</a>
+    </div>
+  </details>
+  {% endfor %}
+  <p class="fine">{{ concerns.disclaimer }}</p>
+</section>
 {% for s in page.sections %}
 <section class="wrap shop-sec search-section" data-keywords="{{ s.title }}" id="{{ s.title|lower|replace(' ','-')|replace(',','') }}">
   <h2>{{ s.title }}</h2>
