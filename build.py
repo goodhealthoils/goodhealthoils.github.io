@@ -69,6 +69,7 @@ def main():
     live_bogos = [p for p in promos if p['type'] == 'bogo' and p.get('show_on_home') and p['has_page']]
     current_bogo = max(live_bogos, key=lambda p: p['start'] or datetime.date.min) if live_bogos else None
     for p in promos: p['page_path'] = 'bogo' if p is current_bogo else f"promos/{p['slug']}"
+    env.globals['day'] = datetime.timedelta(days=1)
     env.globals['current_bogo'] = current_bogo   # for the "BOGO's are LIVE" banner under the menu
     home_promos = {t: [p for p in promos if p['type'] == t and p.get('show_on_home')] for t in TYPES}
 

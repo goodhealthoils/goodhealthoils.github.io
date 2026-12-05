@@ -14,6 +14,15 @@
 </section>
 
 
+{# BOGO week: at the very top while the sale is live (start..end); site.js shows/hides by date #}
+{% for p in promos.bogo if p.start and p.end %}
+<section class="promos promos-bogo bogo-top">
+  <div class="wrap">
+    <h2 class="section-title" data-start="{{ p.start }}" data-end="{{ p.end }}">BOGO Week</h2>
+    {{ feature(root, p, 'Buy one, get one free', start=p.start, end=p.end) }}
+  </div>
+</section>
+{% endfor %}
 <section class="promos" id="promotions">
   <div class="wrap">
     <h2 class="section-title">This Month's Promotions</h2>
@@ -45,33 +54,36 @@
 {% endfor %}
 {% endfor %}
 
-{% if promos.seasonal %}
-<section class="promos promos-seasonal">
-  <div class="wrap">
-    <h2 class="section-title">Holiday &amp; Seasonal</h2>
-    {% for p in promos.seasonal %}{{ feature(root, p, 'Limited time') }}{% endfor %}
-  </div>
-</section>
-{% endif %}
-
-{% if promos.bogo %}
-<section class="promos promos-bogo">
-  <div class="wrap">
-    {% set eb_from = (promos.bogo | map(attribute='ebook_from') | select | first) if promos.bogo | map(attribute='ebook_from') | select | list else None %}
-    {% if eb_from %}{% set b0 = promos.bogo | selectattr('ebook_from') | first %}
-    <h2 class="section-title" data-end="{{ b0.end }}">BOGO Week</h2>
-    <h2 class="section-title" data-start="{{ eb_from }}"{% if b0.home_end %} data-end="{{ b0.home_end }}"{% endif %}>Your BOGO eBook</h2>
-    {% else %}
-    <h2 class="section-title">BOGO Week</h2>
-    {% endif %}
-    {% for p in promos.bogo %}{% if p.ebook_from %}{{ feature(root, p, 'Buy one, get one free', end=p.end) }}{{ ebook_feature(root, p) }}{% else %}{{ feature(root, p, 'Buy one, get one free') }}{% endif %}{% endfor %}
-  </div>
-</section>
-{% endif %}
-
 <section class="wrap evergreen">
   <div class="grid grid-2">
     {% for it in page.evergreen %}{{ card(root, it) }}{% endfor %}
   </div>
 </section>
+{# BOGO before and after the sale week: at the bottom of the page #}
+{% for p in promos.bogo %}
+{% set coming = p.start and p.home_start and p.home_start < p.start %}
+{% set after_from = p.ebook_from or (p.end + day if p.end else None) %}
+{% if coming or (after_from and p.home_end and after_from <= p.home_end) or not (p.start and p.end) %}
+<section class="promos promos-bogo bogo-bottom">
+  <div class="wrap">
+    {% if not (p.start and p.end) %}
+    <h2 class="section-title">BOGO Week</h2>
+    {{ feature(root, p, 'Buy one, get one free') }}
+    {% else %}
+    {% if coming %}
+    <h2 class="section-title" data-start="{{ p.home_start }}" data-end="{{ p.soon_until }}">BOGO Week</h2>
+    {{ feature(root, p, 'Buy one, get one free', start=p.home_start, end=p.soon_until) }}
+    {% endif %}
+    {% if p.ebook_from and p.home_end and p.ebook_from <= p.home_end %}
+    <h2 class="section-title" data-start="{{ p.ebook_from }}" data-end="{{ p.home_end }}">Your BOGO eBook</h2>
+    {{ ebook_feature(root, p) }}
+    {% elif after_from and p.home_end and after_from <= p.home_end %}
+    <h2 class="section-title" data-start="{{ after_from }}" data-end="{{ p.home_end }}">BOGO Week</h2>
+    {{ feature(root, p, 'Buy one, get one free', start=after_from, end=p.home_end) }}
+    {% endif %}
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+{% endfor %}
 {% endblock %}

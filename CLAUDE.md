@@ -40,6 +40,8 @@ Each file in `content/promos/` has `type:` and `show_on_home:`.
    Dates: `show_from` (page + home picture appear, says "BOGO's coming <day>!"), `start`/`end` (sale days, deals show),
    then "BOGO's have Ended" with the eBook still on top; `show_until` = last day on the home page. After the sale the
    home page BOGO section turns into an eBook card ("Your BOGO products are on the way!") until `show_until`.
+   Home page placement: during the sale week (`start`-`end`) the BOGO section is at the very TOP, above the month's
+   promotions; before the sale ("coming") and afterward (eBook) it sits at the BOTTOM of the page.
    Build a new one with the `bogo` skill (`/bogo`, in `.claude/skills/bogo/`).
 Turn a section on or off with `show_on_home: true|false`. Optional `start`/`end` also auto-hide by date.
 Item fields: `title`, `subtitle`, `image`, `url`, `text` (longer description), `caption`, `price`, `sold` (burgundy line under the price, e.g. "40% sold as of Nov 10"), `status` (red ribbon, e.g. "SOLD OUT"), `availability`.

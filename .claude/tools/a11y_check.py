@@ -15,11 +15,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 BASE_PAGES = ['', 'about/', 'how-to-use/', 'newsletter/', 'learn/', 'shop/', '90-day-reset/', 'bogo/']
 
 def pages():
-    # the 8 main pages + the detail page of every seasonal promo that is on the home page (e.g. promos/holiday-2026/)
+    # the 8 main pages + the detail page of every current seasonal promo (on the home page or not yet ended)
     extra = []
     for f in sorted(glob.glob(os.path.join(ROOT, 'content', 'promos', '*.yml'))):
         p = yaml.safe_load(open(f, encoding='utf-8')) or {}
-        if p.get('type') == 'seasonal' and p.get('show_on_home') and p.get('detail'):
+        end = p.get('end')
+        current = end is None or str(end) >= datetime.datetime.now(ZoneInfo('America/Chicago')).date().isoformat()
+        if p.get('type') == 'seasonal' and p.get('detail') and (p.get('show_on_home') or current):
             extra.append(f"promos/{p.get('slug') or os.path.basename(f)[:-4]}/")
     return BASE_PAGES + extra
 

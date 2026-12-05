@@ -2,7 +2,7 @@
 slug: holiday-2026
 type: seasonal
 kicker_style: holiday     # red pill tags on this page and its home-page feature
-show_on_home: true
+show_on_home: false     # big home-page section removed Dec 2026; the page stays and the December card links to it
 start: 2026-11-01
 end: 2026-12-31
 home_card:

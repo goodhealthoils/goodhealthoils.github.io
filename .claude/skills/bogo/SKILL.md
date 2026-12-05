@@ -20,7 +20,8 @@ prices, PV, dates or terms).
   | `end` | last sale day. The day after, /bogo says **"BOGO's have Ended"** |
   | `show_until` | last day the home-page picture shows (/bogo keeps saying "have Ended") |
 - `detail.ebook` (title, text, url, image) is pinned to the top of /bogo in every state.
-- Home page BOGO section: during the sale it shows the sale card ("BOGO Week"). From the day after `end` until
+- Home page BOGO section: during the sale week it sits at the very top of the home page (above the month's promotions)
+  and shows the sale card; before and after the sale it sits at the bottom. During the sale it shows the sale card ("BOGO Week"). From the day after `end` until
   `show_until` it switches by itself to an eBook card ("Your BOGO eBook" / "Your BOGO products are on the way! Here are
   some recipes, DIYs, and simple ways to use them.") linking to the eBook. Optional overrides: `detail.ebook.home_title`,
   `detail.ebook.home_text`.
