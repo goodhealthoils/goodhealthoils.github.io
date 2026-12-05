@@ -2,7 +2,7 @@
 slug: 2026-11-monthly
 type: monthly
 month: November 2026
-show_on_home: true
+show_on_home: false
 banner:                      # wide banner at the top of the promotions section (OneDrop by default)
   image: assets/img/promos/2026-11/banner.webp
   alt: "USA November promotions: FREE Product of the Month Adaptiv 5 mL, and the 2026 Holiday Collection with the Advent Calendar, holiday blends, red Lumist diffuser, lip oil, hand cream, drops and Mini Stick Trio. Items available while supplies last."

@@ -13,11 +13,6 @@
   </div>
 </section>
 
-<section class="wrap tiles">
-  {% for t in page.tiles %}
-  <a class="tile" href="{{ root }}{{ t.url.lstrip('/') }}"><img src="{{ root }}{{ t.image }}" alt="" loading="lazy"><span>{{ t.label }}</span></a>
-  {% endfor %}
-</section>
 
 <section class="promos" id="promotions">
   <div class="wrap">
@@ -25,7 +20,7 @@
     {% for p in promos.monthly %}
       {% if p.banner %}<a class="banner"{{ ext(p.banner.url) }}><img src="{{ src(root, p.banner.image) }}" alt="{{ p.banner.alt or p.month }}"></a>{% endif %}
       {% if p.intro %}<p class="lead">{{ p.intro }}</p>{% endif %}
-      <p class="newsletter-link"><a href="{{ root }}newsletter/">Read the {{ p.month }} newsletter &rarr;</a></p>
+      {% if p.newsletter_link is not sameas false %}<p class="newsletter-link"><a href="{{ root }}newsletter/">Read the {{ p.month }} newsletter &rarr;</a></p>{% endif %}
       <div class="grid grid-3">
         {% for it in p['items'] %}{{ card(root, it) }}{% endfor %}
       </div>
@@ -33,6 +28,22 @@
     {% endfor %}
   </div>
 </section>
+{% for p in promos.monthly %}
+{% for key, cls in [('ltos', 'promos-lto'), ('new_member', 'promos-new-member')] %}{% set sec = p[key] %}
+{% if sec and sec['items'] %}
+<section class="promos {{ cls }}">
+  <div class="wrap">
+    <h2 class="section-title">{{ sec.title }}</h2>
+    {% if sec.intro %}<p class="lead">{{ sec.intro }}</p>{% endif %}
+    <div class="grid grid-4">
+      {% for it in sec['items'] %}{{ card(root, it) }}{% endfor %}
+    </div>
+    {% if sec.url %}<p class="section-cta"><a class="btn"{{ ext(sec.url) }}>{{ sec.button or 'Learn more' }}</a></p>{% endif %}
+  </div>
+</section>
+{% endif %}
+{% endfor %}
+{% endfor %}
 
 {% if promos.seasonal %}
 <section class="promos promos-seasonal">

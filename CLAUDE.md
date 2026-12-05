@@ -20,7 +20,7 @@ to check it builds with no WARNING lines, then commit to `main` and push. GitHub
 | What | File |
 |---|---|
 | Name, contact links, nav menu | `content/site.yml` |
-| Home tiles + always-on cards (Yearly Renewal, Refer a Friend) | `content/home.yml` |
+| Home always-on cards (Yearly Renewal, Refer a Friend) | `content/home.yml` |
 | Promotions (one file each) | `content/promos/*.yml` |
 | Newsletter page | `content/newsletter.yml` |
 | Shop products | `content/shop.yml` |
@@ -30,7 +30,8 @@ to check it builds with no WARNING lines, then commit to `main` and push. GitHub
 
 ## The three kinds of promotion
 Each file in `content/promos/` has `type:` and `show_on_home:`.
-1. `monthly` - Product of the Month and regular offers. Fields: `month`, `banner`, `intro`, `items`, `footnote`, optional `banner_options`.
+1. `monthly` - Product of the Month and regular offers. Fields: `month`, `banner`, `intro`, `items`, `footnote`, optional `banner_options`,
+   `ltos` (Ongoing Limited-Time Offers section) and `new_member` (New Member Promos section), each with `title`, `intro`, `items`.
    Only ONE monthly file should have `show_on_home: true`. Each month: copy last month's file to `YYYY-MM-monthly.yml`,
    update it, and set the old one to `show_on_home: false` (keep it as an archive).
 2. `seasonal` - holiday or seasonal collections. Shows on the home page as one big picture that opens its own detail
@@ -51,10 +52,11 @@ Item fields: `title`, `subtitle`, `image`, `url`, `text` (longer description), `
 - "Add a product to the shop" -> add to the right section in `content/shop.yml`; ask for the price/link if not given.
 
 ## Monthly update (first of the month)
-Follow the `monthly-doterra-promo-update` skill: banners and product graphics come from OneDrop (onedropdesigns.com, signed in
-in her stephne@goodhealthoils.com Chrome profile); offer 3 banner style options, favoring holiday or seasonal themes when
-they exist (she likes upscale casual elegant, but mix it up). Put the options in `banner_options` so they show at
-`/promos/<slug>/banner-options/`. Fall back to the doTERRA Digital Marketing Kit only if she doesn't like any OneDrop option.
+Follow the `monthly-website-update` skill (`.claude/skills/monthly-website-update/`): December-style update of the home page
+promotions (3 banner options from the doTERRA Digital Marketing Kit), the newsletter page (printable newsletter from the DMK
+"Monthly Materials" album, plus its text version) and a price/stock/OwnerID check of the Shop page. Always show her a
+mockup and wait for her OK before publishing. OneDrop (sign-in, being phased out) is only a fallback she supplies images from.
+Helpers: `.claude/tools/dmk.py` (DMK browse/download) and `.claude/tools/shop_check.py` (Shop page check).
 
 ## Accessibility rules (WCAG 2.1 AA - keep every update compliant)
 - **Small labels are pill tags.** `.kicker` = gold pill (#b8975a background, #2f2a36 text). Holiday/seasonal promos set

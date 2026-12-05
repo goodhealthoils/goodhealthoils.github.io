@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Helper for the /bogo skill: browse and download images from the doTERRA Digital Marketing Kit (Canto, public).
 
-  python3 .claude/skills/bogo/dmk.py folders                 # top-level DMK sections (find "BOGO" here)
-  python3 .claude/skills/bogo/dmk.py list FOLDER_ID [WORD]   # every image under a folder, optionally filtered by a word
-  python3 .claude/skills/bogo/dmk.py get ASSET_ID OUT.webp [WIDTH]   # download, resize (default 1400px) and save as webp
+  python3 .claude/tools/dmk.py folders                 # top-level DMK sections (find "BOGO" here)
+  python3 .claude/tools/dmk.py list FOLDER_ID [WORD]   # every image under a folder, optionally filtered by a word
+  python3 .claude/tools/dmk.py get ASSET_ID OUT.webp [WIDTH]   # download, resize (default 1400px) and save as webp
+  python3 .claude/tools/dmk.py children FOLDER_ID                # sub-folders/albums of a folder (e.g. SG4IU)
+  python3 .claude/tools/dmk.py docs ALBUM_OR_FOLDER_ID           # PDFs etc. in an album or folder
+  python3 .claude/tools/dmk.py getdoc DOC_ID OUT.pdf             # download a document (PDF) as-is
 
 Needs network access to doterra.canto.com and d3opzdukpbxlns.cloudfront.net, plus Pillow (pip install pillow).
 """
@@ -18,6 +21,22 @@ def fetch(url):
 def folders():
     for s in json.loads(fetch(f'{BASE}//landing/page/section')):
         if s.get('scheme') in ('folder', 'album'): print(f"{s['path']:8} {s['displayName']}")
+
+def children(folder):
+    d = json.loads(fetch(f'{BASE}/folder/{folder}?aggsEnabled=false&sortBy=name&size=100'))
+    for h in d['hits']['hit']:
+        for c in (h.get('children') or {}).get('allData') or []: print(f"{c['scheme']:7} {c['path']:8} {c['displayName']}")
+
+def docs(where):
+    for kind in ('album', 'folder'):
+        try: hits = json.loads(fetch(f'{BASE}/search/{kind}/{where}?aggsEnabled=false&size=100&start=0&operator=and&scheme=document'))['hits']['hit']
+        except Exception: continue
+        for h in hits: print(f"{h['path']}  {h['displayName']}")
+        return
+
+def getdoc(doc, dest):
+    with open(dest, 'wb') as f: f.write(fetch(f'{BASE}/binary/document/{doc}/download'))
+    print('saved', dest)
 
 def images(folder):
     out, start = [], 0
@@ -48,5 +67,8 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['folders']: folders()
     elif a[:1] == ['list']: list_images(a[1], a[2] if len(a) > 2 else '')
+    elif a[:1] == ['children']: children(a[1])
+    elif a[:1] == ['docs']: docs(a[1])
+    elif a[:1] == ['getdoc']: getdoc(a[1], a[2])
     elif a[:1] == ['get']: get(a[1], a[2], int(a[3]) if len(a) > 3 else 1400)
     else: print(__doc__)

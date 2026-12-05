@@ -1,9 +1,4 @@
 # Home page. The promotion sections come from content/promos/*.yml (see CLAUDE.md).
-tiles:
-  - {label: Learn, url: /learn/, image: assets/img/home/tile-learn.webp}
-  - {label: How to Use Our Products, url: /how-to-use/, image: assets/img/home/tile-how-to-use.webp}
-  - {label: Shop, url: /shop/, image: assets/img/home/tile-shop.webp}
-  - {label: About, url: /about/, image: assets/img/home/tile-about.webp}
 # Always-on cards shown after the promotions.
 evergreen:
   - title: Yearly Renewal Free Oil

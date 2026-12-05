@@ -1,32 +1,57 @@
 # Monthly newsletter page. Each month: set title, replace pages (tall images, top to bottom), and the optional PDF.
-title: November 2026 Newsletter
-pdf: assets/docs/newsletter-2026-11.pdf
+# Source: doTERRA Digital Marketing Kit > -Monthly Promotions- > Monthly Materials > "<Month> <Year>-Printable Newsletter" PDF.
+title: December 2026 Newsletter
+pdf: assets/docs/newsletter-2026-12.pdf
 pages:
-  - {image: assets/img/newsletter/2026-11/page-1.webp, url: "https://www.doterra.com/US/en/promotions?OwnerID=88739"}
+  - {image: assets/img/newsletter/2026-12/page-1.webp, url: "https://www.doterra.com/US/en/promotions?OwnerID=88739"}
+  - {image: assets/img/newsletter/2026-12/page-2.webp, url: "https://www.doterra.com/US/en/promotions?OwnerID=88739"}
 # Text version of the newsletter (accessibility). Shown under the images in a "Read this newsletter as text" link.
-# Update it every month with the offers from the newsletter and doterra.com/US/en/promotions.
+# Update it every month with everything the newsletter pages say.
 text:
-  - heading: November Promotions
+  - heading: "Product of the Month: dōTERRA Breathe + Exclusive Gift"
     paragraphs:
-      - "This month: Adaptiv is the FREE Product of the Month, and the 2026 Holiday Collection is here. Items available while supplies last."
-  - heading: "Adaptiv 5 mL - FREE Product of the Month"
-    paragraphs:
-      - Get Adaptiv 5 mL FREE when your 125 PV Loyalty Rewards order processes November 1-15.
-      - Designed to empower and encourage you as you manage stressful and anxious feelings, this unique blend of essential oils helps create a sense of balance and calm as you adapt to any situation.
+      - Get dōTERRA Breathe 5 mL PLUS a festive bell ornament for FREE December 1-15 with a 125 PV Rewards order, or anytime this month with a Foundational Wellness Bundle purchase on dōTERRA Rewards. Available while supplies last.
+      - "Combined retail value: $21.33"
+      - "3 ways to use:"
     bullets:
-      - Mix three to four drops with Epsom salts and add to bathwater for a relaxing soak.
-      - Apply a drop to the palm of your hand, rub your hands together, and inhale deeply anytime throughout the day.
-      - Combine a few drops with Fractionated Coconut Oil as part of a soothing massage.
-      - Diffuse for a bright, sweet, citrusy, and floral aroma.
-      - Add 1-2 drops to your car diffuser.
-  - heading: Adaptiv diffuser blends
-    bullets:
-      - "Focused: 2 Adaptiv, 3 Frankincense"
-      - "Happy: 2 Adaptiv, 3 Citrus Bliss"
-      - "Chill Out: 2 Adaptiv, 2 Copaiba"
-      - "Nap Time: 2 Adaptiv, 2 Serenity"
-      - "I Love Me!: 2 Adaptiv, 3 Bergamot"
-  - heading: "A Season of Wōnder: 2026 Holiday Collection"
+      - Dilute with a carrier oil and rub on your chest or feet for a cooling sensation.
+      - Diffuse during seasonal shifts, after long days indoors, or while traveling.
+      - Place a drop in your palms and inhale at bedtime as part of a restful routine.
+  - heading: "200 PV Promo: Frankincense 15 mL"
     paragraphs:
-      - "The dōTERRA Advent Calendar, Holiday Joy, Holiday Peace, Yule Log and Winterberry 15 mL, the Red Lumist diffuser with Holiday Joy, Vanilla Dream Restorative Hand Cream, Pink Sand Lip Oil, Cinnamon Drops, Lemon-Lime Drops, and the Mini Stick Trio (Serenity, Frankincense and Deep Blue)."
-      - Items available while supplies last.
+      - A timeless gift. Get Frankincense for FREE with any 200 PV order in December and fill your home with its warm, resinous aroma! Available while supplies last.
+      - "Retail value: $105.33"
+      - "Benefits:"
+    bullets:
+      - Creates a centering aroma during reflection or meditation.
+      - Supports overall well-being, including mood, sleep, and movement, when ingested.*
+      - Supports a healthy inflammatory response when taken internally.*
+  - heading: "Limited-Time Offer: dōTERRA Holiday Collection"
+    paragraphs:
+      - There's still time for a Season of Wōnder! Enjoy festive favorites like Holiday Joy 15 mL and Vanilla Dream Restorative Hand Cream. Plus, discover new products like the Mini Stick Trio and Pink Sand Lip Oil! Limit of 10 per product per account. Available while supplies last.
+  - heading: "Limited-Time Offer: Midnight Forest 15 mL"
+    paragraphs:
+      - Experience Midnight Forest and its fresh, woody aroma before it's gone. Available while supplies last.
+      - "Midnight Forest 15 mL (item 60222194): Wholesale $44.00, PV 44."
+  - heading: "DIY: dōTERRA Breathe Bath Salts"
+    paragraphs:
+      - "Ingredients: 1 cup Epsom salts, ½ cup sea salt, 10 drops dōTERRA Breathe. (dōTERRA Breathe 15 mL, item 60200190: Wholesale $29.00, PV 29.)"
+      - "Instructions:"
+    bullets:
+      - Combine the Epsom salts and sea salt in a glass bowl.
+      - Add the dōTERRA Breathe drops and stir until thoroughly combined.
+      - Allow the mixture to air-dry before transferring it to a glass jar with a lid.
+      - To use, add ¼ to ½ cup to warm running bathwater.
+      - Soak while enjoying the fresh, invigorating aroma.
+  - heading: "Your Choice Matters: Cardamom, a key ingredient in dōTERRA Breathe"
+    paragraphs:
+      - When you choose Cardamom, a key ingredient in dōTERRA Breathe, you're helping support reforestation efforts, organic cultivation practices, and harvesting communities in Guatemala.
+      - "Cardamom 5 mL (item 49350001): Wholesale $31.00, PV 31."
+    bullets:
+      - More than 22,000 trees have been planted to help restore ecosystems and protect water sources.
+      - Approximately 180 hectares are cultivated using organic practices, such as composting and natural fertilizers.
+      - Farmers receive biweekly training in growing and harvesting to improve crop quality and quantity, and ultimately their earning potential.
+  - heading: To order
+    paragraphs:
+      - "Contact your dōTERRA representative or call (800) 411-8151 and select option 9 (Monday-Friday, 9:00 a.m.-5:00 p.m. MT)."
+      - "*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease."

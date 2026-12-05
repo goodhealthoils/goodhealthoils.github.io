@@ -71,6 +71,8 @@ p{margin:0 0 1em}
 /* promotions */
 .promos{padding:44px 0}
 .promos-seasonal{background:var(--blush)} .promos-bogo{background:var(--lav)}
+.promos-lto{background:var(--paper)} .promos-new-member{background:var(--lav)}
+.section-cta{text-align:center;margin-top:26px}
 .section-title{text-align:center;margin-bottom:.8em}
 .section-title::after{content:"";display:block;width:56px;height:2px;background:var(--gold);margin:.45em auto 0}
 .banner{display:block;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);margin-bottom:22px}

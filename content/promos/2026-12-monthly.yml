@@ -1,0 +1,100 @@
+# MONTHLY promotions (Product of the Month + regular offers). One file per month.
+# Sources: doterra.com/US/en/promotions (Dec 2026) and the doTERRA Digital Marketing Kit (-Monthly Promotions- folder).
+slug: 2026-12-monthly
+type: monthly
+month: December 2026
+show_on_home: true
+banner:                      # wide banner at the top of the promotions section
+  image: assets/img/promos/2026-12/banner.webp
+  alt: "December Promotions: hands holding dōTERRA Frankincense 15 mL beside Breathe 5 mL and a white bell ornament, with cozy blankets and books."
+  url: https://www.doterra.com/US/en/promotions?OwnerID=88739
+banner_options:              # the 3 style choices shown at /promos/<slug>/banner-options/
+  - {label: A, image: assets/img/promos/2026-12/banner-option-a.webp, note: "Snowy and bright - blue mittens in the snow, with the offers written out (DMK)"}
+  - {label: B, image: assets/img/promos/2026-12/banner-option-b.webp, note: "Bold and clean - warm orange panel with the bell ornament, Breathe and Frankincense in the snow (DMK)"}
+  - {label: C, image: assets/img/promos/2026-12/banner-option-c.webp, note: "Cozy and elegant - script \"December Promotions\" with Frankincense, Breathe and the bell on a wood table (DMK)"}
+intro: Share familiar favorites, start new traditions, and find a little wonder in your everyday routine this December.
+items:                       # one picture card per promotion; picture opens url in a new tab
+  - title: Breathe 5 mL + Bell Ornament
+    alt: "Product of the Month: dōTERRA Breathe Respiratory Blend 5 mL held in blue mittens in the snow, with a white bell ornament."
+    subtitle: FREE with a 125 PV Rewards order, Dec 1-15
+    image: assets/img/promos/2026-12/breathe-pom.webp
+    url: https://www.doterra.com/US/en/p/breathe-respiratory-blend-oil?OwnerID=88739
+    text: >-
+      Make room to breathe this season! Get dōTERRA Breathe 5 mL PLUS a festive bell ornament FREE when your 125 PV
+      Rewards order processes December 1-15, or anytime this month with a Foundational Wellness Bundle purchase on
+      dōTERRA Rewards.
+  - title: FREE Frankincense 15 mL
+    alt: "200 PV: get Frankincense 15 mL FREE with any 200 PV order this December. Hands holding a Frankincense 15 mL bottle."
+    subtitle: With any 200 PV order this December
+    image: assets/img/promos/2026-12/frankincense-200pv.webp
+    url: https://www.doterra.com/US/en/p/frankincense-oil?OwnerID=88739
+    text: >-
+      Get Frankincense, the king of essential oils, for FREE with any 200 PV order this December, while supplies last.
+  - title: Holiday Collection
+    alt: "dōTERRA A Season of Wōnder 2026 Holiday Collection: Advent Calendar, red Lumist diffuser, holiday blends, Mini Stick Trio, Pink Sand Lip Oil, Vanilla Dream hand cream, and Cinnamon and Lemon-Lime Drops."
+    subtitle: Still available - limit of ten of each item
+    image: assets/img/promos/holiday-2026/hero.webp
+    url: /promos/holiday-2026/
+    text: >-
+      There's still time for a Season of Wōnder! Cinnamon Drops, Holiday Joy, the Advent Calendar and more, available
+      while supplies last. See how fast each item is selling on my holiday page.
+footnote: Also this month - the new IKISE skincare line, Targeted Solutions bundles, the Nature's Rx Kit, and FREE membership gifts for new members who join with at least 150 PV. Offers valid in the US while supplies last.
+# New Member Promos - DMK "-Monthly Promotions-" > "New Member" album (carousel slides). Check every month.
+new_member:
+  title: New Member Promos
+  intro: Thinking about joining dōTERRA? New members qualify for these FREE gifts this month!
+  url: https://referral.doterra.me/88739
+  button: Create Your Account
+  items:
+    - title: Order 100 PV
+      subtitle: Free shipping, a mini YŌU guide, and the Rewards Welcome Gift
+      text: Order 100 PV for free shipping and a mini YŌU guide. Set up Subscribe to Save to get the Rewards Welcome Gift.
+      image: assets/img/promos/2026-12/new-member-100pv.webp
+      alt: "New member, order 100 PV: free shipping, mini YŌU guide, and set up Subscribe to Save to get the Rewards Welcome Gift."
+      url: https://referral.doterra.me/88739
+    - title: 125 PV Rewards Order
+      subtitle: Free Breathe 5 mL and Festive Ornament
+      text: Get the Product of the Month, dōTERRA Breathe 5 mL and a Festive Ornament, FREE. Plus Peppermint 5 mL and a Glass Shaker with the Wellness Bundle (December only).
+      image: assets/img/promos/2026-12/new-member-125pv.webp
+      alt: "New member, 125 PV Rewards order: free Product of the Month dōTERRA Breathe 5 mL and Festive Ornament, plus Peppermint 5 mL and Glass Shaker with the Wellness Bundle. December only. Free shipping."
+      url: https://referral.doterra.me/88739
+    - title: Reach 150 PV
+      subtitle: Choose one free gift
+      text: Choose one free gift - the NEW Pebble Diffuser, On Guard + SuperMint Toothpastes, or the abōde Hand Wash Set.
+      image: assets/img/promos/2026-12/new-member-150pv.webp
+      alt: "New member, reach 150 PV: choose one free gift - NEW Pebble Diffuser, On Guard and SuperMint Toothpastes, or abōde Hand Wash Set. Free shipping."
+      url: https://referral.doterra.me/88739
+    - title: Hit 200 PV
+      subtitle: Free Frankincense 15 mL
+      text: Hit 200 PV and get Frankincense 15 mL FREE.
+      image: assets/img/promos/2026-12/new-member-200pv.webp
+      alt: "New member, hit 200 PV: free Frankincense 15 mL."
+      url: https://referral.doterra.me/88739
+# Ongoing Limited-Time Offers - DMK "-Monthly Promotions-" > "On Going LTOs" folder (one gallery per LTO). Check every month.
+ltos:
+  title: Ongoing Limited-Time Offers
+  intro: These favorites are only here for a limited time, while supplies last.
+  items:
+    - title: Midnight Forest 15 mL
+      price: "Wholesale $44.00 (44 PV)"
+      image: assets/img/promos/2026-12/lto-midnight-forest.webp
+      alt: "Midnight Forest Nature Blend 15 mL in front of a misty pine forest. Retail $58.67, Wholesale $44.00, PV 44.00."
+      url: https://www.doterra.com/US/en/p/midnight-forest-oil?OwnerID=88739
+    - title: Castor Oil + Castor Oil Pack
+      price: "Wholesale $53 (22 PV)"
+      image: assets/img/promos/2026-12/lto-castor-oil-bundle.webp
+      alt: "Castor Oil and Castor Oil Pack bundle, item 60234516, bottle beside a folded cotton pack. Wholesale $53, Retail $71, PV 22."
+      url: https://www.doterra.com/US/en/promotions?OwnerID=88739
+    - title: Pocket Diffusers
+      subtitle: On Guard and InTune
+      price: "Wholesale $12 each (10 PV)"
+      image: assets/img/promos/2026-12/lto-pocket-diffusers.webp
+      alt: "dōTERRA On Guard Pocket Diffuser. Retail $16, Wholesale $12, PV 10. For a limited time, while supplies last."
+      url: https://www.doterra.com/US/en/promotions?OwnerID=88739
+    - title: Salon Essentials
+      subtitle: Protecting Shampoo and Smoothing Conditioner
+      price: "Wholesale $54 (46 PV)"
+      image: assets/img/promos/2026-12/lto-salon-essentials.webp
+      alt: "Salon Essentials Protecting Shampoo and Smoothing Conditioner on a stone shower ledge. Retail $72, Wholesale $54, PV 46. Available while supplies last."
+      url: https://www.doterra.com/US/en/pl/salon-essentials?OwnerID=88739
+

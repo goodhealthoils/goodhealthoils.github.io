@@ -37,10 +37,10 @@ prices, PV, dates or terms).
 3. **Graphics - DMK** (doTERRA Digital Marketing Kit on Canto, public, preferred):
    https://doterra.canto.com/v/DigitalMarketingKit/landing?viewIndex=0. Use the helper:
    ```
-   python3 .claude/skills/bogo/dmk.py folders                      # find the "- <Month> BOGOs -" folder id
-   python3 .claude/skills/bogo/dmk.py list <FOLDER_ID> Post         # social posts (one per pairing + bundle)
-   python3 .claude/skills/bogo/dmk.py list <FOLDER_ID> Banner       # wide banners for the hero
-   python3 .claude/skills/bogo/dmk.py get <ASSET_ID> assets/img/promos/<slug>/<name>.webp 1000
+   python3 .claude/tools/dmk.py folders                      # find the "- <Month> BOGOs -" folder id
+   python3 .claude/tools/dmk.py list <FOLDER_ID> Post         # social posts (one per pairing + bundle)
+   python3 .claude/tools/dmk.py list <FOLDER_ID> Banner       # wide banners for the hero
+   python3 .claude/tools/dmk.py get <ASSET_ID> assets/img/promos/<slug>/<name>.webp 1000
    ```
    Pick simple, elegant graphics that show **every product in the pairing** (not a single bottle). In Nov 2026 the best
    were `<Pairing>-...-Promo-Social Media-US-English-Post.jpg` (square, BUY/GET labels) for cards and a
