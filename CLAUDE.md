@@ -1,7 +1,8 @@
 # Good Health Oils website - instructions for Claude
 
 This repo is the website for Good Health Oils, LLC (Stephne Hilgendorf, dōTERRA Diamond Wellness Advocate).
-Stephne updates it by sending Claude short prompts, often from her phone. Make the change, run `python3 build.py`
+Stephne updates it by sending Claude short prompts, often from her phone. She is on US Eastern time (the cloud
+computer's clock is UTC - check `TZ=America/New_York date` before saying "today"). Make the change, run `python3 build.py`
 to check it builds with no WARNING lines, then commit to `main` and push. GitHub Actions publishes in about a minute.
 
 ## Golden rules
@@ -55,6 +56,8 @@ Item fields: `title`, `subtitle`, `image`, `url`, `text` (longer description), `
 - "Add a product to the shop" -> add to the right section in `content/shop.yml`; ask for the price/link if not given.
 
 ## Monthly update (first of the month)
+A scheduled task ("Monthly website update") starts it at 3:38 am Eastern on the 1st; it drafts on a `monthly-update-YYYY-MM`
+branch and waits for her "approved" before publishing.
 Follow the `monthly-website-update` skill (`.claude/skills/monthly-website-update/`): December-style update of the home page
 promotions (3 banner options from the doTERRA Digital Marketing Kit), the newsletter page (printable newsletter from the DMK
 "Monthly Materials" album, plus its text version) and a price/stock/OwnerID check of the Shop page. Always show her a

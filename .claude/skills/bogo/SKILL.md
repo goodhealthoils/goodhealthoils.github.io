@@ -83,13 +83,13 @@ d3opzdukpbxlns.cloudfront.net and issuu.com. If something new is blocked, tell h
    BOTTOM of the Team App post - it lists the free bonus product and the savings. Add a free-gift-with-PV card or intro line only when a source confirms it. Leave out anything unknown and
    tell her.
 3. Download the graphics into `assets/img/promos/<slug>/` (`hero.webp`, `bundle-pricing.webp`, `<buy>-<free>.webp`, `ebook.webp`).
-4. **Ask Stephne for the dates** (her time is US Central - the container clock is UTC, so check `TZ=America/Chicago date` before saying "today") (AskUserQuestion, one question each, suggest sensible defaults from the sale dates):
+4. **Ask Stephne for the dates** (her time is US Eastern - the container clock is UTC, so check `TZ=America/New_York date` before saying "today") (AskUserQuestion, one question each, suggest sensible defaults from the sale dates):
    - When should the page show up on the site? (`show_from` - e.g. a few days before; it says "BOGO's coming <day>!")
    - What is the last day of the sale? (`end` - default the official last day; `start` comes from the sources)
    - When should it come off the home page? (`show_until` - e.g. a week after the sale; /bogo keeps the eBook and
      "BOGO's have Ended")
 5. `python3 build.py` - no WARNING lines. Check all four states with Playwright by faking the date
-   (`context.clock.setFixedTime`, timezone America/Chicago): before start, during, after end, after show_until. Look at the
+   (`context.clock.setFixedTime`, timezone America/New_York): before start, during, after end, after show_until. Look at the
    phone (390px) and desktop screenshots.
 6. **Accessibility check (every time, before publishing).** Run `python3 .claude/tools/a11y_check.py <dates>` with a day
    before the sale, a day during it and a day after it (e.g. `2026-11-22 2026-11-25 2026-12-02`), because the BOGO page

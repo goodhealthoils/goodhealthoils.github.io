@@ -12,7 +12,7 @@ dates or terms) and the **Accessibility rules** (pill tags, real alt text with p
 **Never publish without her OK.** Build everything, show her a mockup (step 6), then commit and push to `main` only after
 she approves.
 
-Her time zone is US Central; the cloud computer is on UTC, so check `TZ=America/Chicago date` before saying "today".
+Her time zone is US Eastern; the cloud computer is on UTC, so check `TZ=America/New_York date` before saying "today".
 
 ## Sources (in this order)
 1. **Offers - doterra.com/US/en/promotions?OwnerID=88739.** It has bot protection: read it with Playwright (headless

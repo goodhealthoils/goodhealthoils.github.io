@@ -4,7 +4,7 @@
   python3 build.py && python3 .claude/tools/a11y_check.py [YYYY-MM-DD ...]
 
 Checks the main pages plus the current holiday/seasonal page. Dated promos (BOGO, holiday) change with the date, so pass the dates that matter, e.g. a day
-during a BOGO sale and a day after it; with no dates it checks today (US Central). Prints PASS or each problem.
+during a BOGO sale and a day after it; with no dates it checks today (US Eastern). Prints PASS or each problem.
 Needs Node + Playwright (preinstalled in cloud sessions); installs axe-core into a temp folder the first time.
 """
 import datetime, glob, json, os, subprocess, sys, tempfile, threading, functools, http.server, socketserver
@@ -20,7 +20,7 @@ def pages():
     for f in sorted(glob.glob(os.path.join(ROOT, 'content', 'promos', '*.yml'))):
         p = yaml.safe_load(open(f, encoding='utf-8')) or {}
         end = p.get('end')
-        current = end is None or str(end) >= datetime.datetime.now(ZoneInfo('America/Chicago')).date().isoformat()
+        current = end is None or str(end) >= datetime.datetime.now(ZoneInfo('America/New_York')).date().isoformat()
         if p.get('type') == 'seasonal' and p.get('detail') and (p.get('show_on_home') or current):
             extra.append(f"promos/{p.get('slug') or os.path.basename(f)[:-4]}/")
     return BASE_PAGES + extra
@@ -34,8 +34,8 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
 const [port,pages,dates]=[process.argv[2],JSON.parse(process.argv[3]),JSON.parse(process.argv[4])];
 (async()=>{const b=await chromium.launch();let bad=0;
 for(const day of dates){console.log('=== '+day);
- for(const pg of pages){const c=await b.newContext({viewport:{width:1280,height:900},timezoneId:'America/Chicago'});
-  await c.clock.setFixedTime(new Date(day+'T10:00:00-06:00'));const p=await c.newPage();
+ for(const pg of pages){const c=await b.newContext({viewport:{width:1280,height:900},timezoneId:'America/New_York'});
+  await c.clock.setFixedTime(new Date(day+'T10:00:00-05:00'));const p=await c.newPage();
   const r0=await p.goto('http://localhost:'+port+'/'+pg,{waitUntil:'load'});
   if(!r0||r0.status()>=400){console.log(pg+': page not found (skipped)');await c.close();continue}
   await p.waitForTimeout(300);await p.addScriptTag({content:axe});
@@ -47,7 +47,7 @@ await b.close();process.exit(bad?1:0);})();
 """
 
 def main():
-    dates = sys.argv[1:] or [datetime.datetime.now(ZoneInfo('America/Chicago')).date().isoformat()]
+    dates = sys.argv[1:] or [datetime.datetime.now(ZoneInfo('America/New_York')).date().isoformat()]
     os.makedirs(WORK, exist_ok=True)
     if not os.path.exists(os.path.join(WORK, 'node_modules', 'axe-core')):
         subprocess.run(['npm', 'install', '--silent', '--prefix', WORK, 'axe-core@4.10.2'], check=True)
