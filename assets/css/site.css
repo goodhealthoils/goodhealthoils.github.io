@@ -269,3 +269,26 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 .concern-img{width:42%;max-width:190px;aspect-ratio:4/3;object-fit:cover;border-radius:10px;flex:none;background:#f3f1ee}
 .concern-name-text{flex:1;text-align:center}
 @media(max-width:600px){.concern-img{width:40%}.concern-name .card-title{font-size:1.4rem}}
+
+.podcast summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:8px 0}
+.podcast summary::-webkit-details-marker{display:none}
+.podcast summary h2{margin:0;border:0;padding:0}
+.podcast summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:12px}
+.podcast[open] .concern-icon::after{transform:rotate(-45deg)}
+.podcast summary:hover .concern-icon{transform:rotate(45deg) scale(1.08)}
+.podcast-count{color:var(--muted);font-weight:600;white-space:nowrap}
+.podcast-list{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.podcast-list a{display:flex;align-items:center;gap:14px;background:var(--paper);border-radius:12px;box-shadow:var(--shadow);padding:8px;text-decoration:none;color:var(--ink);font-weight:600;line-height:1.35}
+.podcast-list a:hover{color:var(--plum)}
+.podcast-list img{width:140px;border-radius:8px;flex:none}
+@media(max-width:820px){.podcast-list{grid-template-columns:1fr}.podcast-list img{width:110px}}
+
+.why-video{max-width:760px;margin:0 auto 28px}
+.why-video figcaption,.video-caption{text-align:center;font:600 1.25rem var(--serif);color:var(--plum);margin-top:10px}
+.why-point{display:flex;flex-direction:column}
+.why-point p{flex:1}
+.why-point-link{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--plum-2)}
+.mini-play{width:24px;height:24px;border-radius:50%;background:var(--plum);position:relative;flex:none}
+.mini-play::after{content:"";position:absolute;left:9px;top:6px;border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.hero-video{display:block}
+.podcast .concern-icon{margin:0 6px 0 4px;flex:none}

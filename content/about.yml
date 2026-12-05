@@ -9,10 +9,11 @@ paragraphs:
 why:
   title: Why dōTERRA?
   intro: dōTERRA means "gift of the earth." Their mission is simple - source the best and help the most.
+  featured_video: {id: PcRRp0viqVw, title: "Purity Isn't Easy, but Worth It"}
   points:
-    - {title: Pure and tested, text: "Every dōTERRA essential oil meets the CPTG Certified Pure Tested Grade standard, created to make sure each oil is completely pure."}
-    - {title: Responsibly sourced, text: "Through Co-Impact Sourcing, dōTERRA partners with growers around the world - keeping quality high while helping their communities thrive."}
-    - {title: Giving back, text: "The dōTERRA Healing Hands Foundation, a 501(c)(3) nonprofit, helps people in sourcing communities and beyond become healthy, safe and self-reliant."}
-    - {title: Backed by science, text: "A team of PhD scientists works with research hospitals and universities to better understand how essential oils work."}
+    - {title: Pure and tested, text: "Every dōTERRA essential oil meets the CPTG Certified Pure Tested Grade standard, created to make sure each oil is completely pure.", link: {label: Pure and Tested, video: CpuWajSPoHQ}}
+    - {title: Responsibly sourced, text: "Through Co-Impact Sourcing, dōTERRA partners with growers around the world - keeping quality high while helping their communities thrive.", link: {label: "Sourcing - Why It's Important", video: ftM169Q1UcM}}
+    - {title: Giving back, text: "The dōTERRA Healing Hands Foundation, a 501(c)(3) nonprofit, helps people in sourcing communities and beyond become healthy, safe and self-reliant.", link: {label: Pursue the Pure Love of Humanity, video: QS19H5kF_BY}}
+    - {title: Backed by science, text: "A team of PhD scientists works with research hospitals and universities to better understand how essential oils work.", link: {label: "dōTERRA Science", url: "https://www.doterra.com/US/en/blog-science?OwnerID=88739"}}
   link: {label: Read the 2025 dōTERRA Impact Report, url: "https://issuu.com/doterra-living/docs/2025_doterra_impact_report"}
 

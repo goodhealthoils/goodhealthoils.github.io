@@ -5,7 +5,8 @@
 <section class="wrap why">
   <h2 class="section-title">{{ w.title }}</h2>
   {% if w.intro %}<p class="lead">{{ w.intro }}</p>{% endif %}
-  <div class="grid grid-4">{% for pt in w.points %}<div class="why-point"><h3>{{ pt.title }}</h3><p>{{ pt.text }}</p></div>{% endfor %}</div>
+  {% if w.featured_video %}<figure class="why-video"><a class="yt" aria-label="Play video: {{ w.featured_video.title }}" href="https://www.youtube.com/watch?v={{ w.featured_video.id }}" target="_blank" rel="noopener" data-yt="{{ w.featured_video.id }}"><img src="https://i.ytimg.com/vi/{{ w.featured_video.id }}/maxresdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a><figcaption>{{ w.featured_video.title }}</figcaption></figure>{% endif %}
+  <div class="grid grid-4">{% for pt in w.points %}<div class="why-point"><h3>{{ pt.title }}</h3><p>{{ pt.text }}</p>{% if pt.link %}<a class="why-point-link" href="{{ pt.link.url or ('https://www.youtube.com/watch?v=' ~ pt.link.video) }}" target="_blank" rel="noopener">{% if pt.link.video %}<span class="mini-play" aria-hidden="true"></span>Watch: {% endif %}{{ pt.link.label }}</a>{% endif %}</div>{% endfor %}</div>
   {% if w.link %}<p class="why-link"><a href="{{ w.link.url }}" target="_blank" rel="noopener">{{ w.link.label }} &rarr;</a></p>{% endif %}
 </section>
 {% endif %}

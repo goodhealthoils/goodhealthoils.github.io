@@ -70,5 +70,6 @@ document.querySelectorAll('.yt[data-yt]').forEach(a => a.addEventListener('click
   if (q) q.addEventListener('input', () => {
     const on = q.value.trim().length > 0;
     document.querySelectorAll('details.concern').forEach(d => { if (on) d.open = !d.hidden; else d.open = ('#' + d.id) === location.hash; });
+    document.querySelectorAll('details.podcast').forEach(d => { d.open = on && [...d.querySelectorAll('.searchable')].some(el => !el.hidden); });
   });
 })();

@@ -34,5 +34,18 @@
   </div>{% endif %}
 </section>
 {% endfor %}
+{% if page.podcast %}{% set pc = page.podcast %}
+<section class="wrap learn-cat search-section" id="podcast" data-keywords="podcast">
+  <details class="podcast">
+    <summary><span class="concern-icon" aria-hidden="true"></span><h2>{{ pc.title }}</h2><span class="podcast-count">{{ pc.episodes|length }} episodes</span></summary>
+    {% if pc.intro %}<p>{{ pc.intro }} <a href="{{ pc.url }}" target="_blank" rel="noopener">Open the playlist on YouTube &rarr;</a></p>{% endif %}
+    <ul class="podcast-list">
+    {% for e in pc.episodes %}
+      <li class="searchable" data-keywords="{{ e.keywords }}"><a href="https://www.youtube.com/watch?v={{ e.id }}&amp;list={{ pc.url.split('list=')[1] }}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/{{ e.id }}/mqdefault.jpg" alt="" loading="lazy" width="160" height="90"><span>{{ e.title }}</span></a></li>
+    {% endfor %}
+    </ul>
+  </details>
+</section>
+{% endif %}
 <p class="wrap learn-none" hidden>Nothing matches that yet. Try another word, or <a href="{{ site.links.ask }}" target="_blank" rel="noopener">ask me a question</a>!</p>
 {% endblock %}

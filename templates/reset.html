@@ -2,7 +2,8 @@
 {% from "macros.html" import card %}
 {% block content %}
 <section class="page-head"><div class="wrap split">
-  <a class="split-media" href="{{ page.hero.url }}" target="_blank" rel="noopener"><img src="{{ root }}{{ page.hero.image }}" alt="90 Day Reset Challenge"></a>
+  {% if page.hero.video %}<div class="split-media"><a class="yt hero-video" aria-label="Play video: {{ page.hero.video_title }}" href="https://www.youtube.com/watch?v={{ page.hero.video }}" target="_blank" rel="noopener" data-yt="{{ page.hero.video }}"><img src="https://i.ytimg.com/vi/{{ page.hero.video }}/maxresdefault.jpg" alt=""><span class="play" aria-hidden="true"></span></a><p class="video-caption">{{ page.hero.video_title }}</p></div>
+  {% else %}<a class="split-media" href="{{ page.hero.url }}" target="_blank" rel="noopener"><img src="{{ root }}{{ page.hero.image }}" alt="90 Day Reset Challenge"></a>{% endif %}
   <div class="split-text"><h1>{{ page.title }}</h1><p class="kicker">What it is</p>{% for p in page.what_it_is %}<p>{{ p }}</p>{% endfor %}</div>
 </div></section>
 <section class="wrap"><div class="grid grid-2">{% for c in page.start %}{{ card(root, c, h=2) }}{% endfor %}</div></section>
