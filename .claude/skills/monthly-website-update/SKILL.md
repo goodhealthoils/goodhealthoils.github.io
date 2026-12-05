@@ -77,6 +77,13 @@ ask before adding it.
      is name, item number, retail, **wholesale**, PV, size. The Shop page shows **wholesale** prices: compare every product
      in `content/shop.yml` with its wholesale price (match name AND size) and update any that changed. Note the PDF's date.
      Bundles and kits behind link.doterra.com short links are usually not on the list; leave their prices alone.
+   - **Not on the price list?** For every Shop product you can't find on the list (except the link.doterra.com bundles):
+     1. Search doterra.com for it by hand in Playwright (`https://www.doterra.com/US/en/search?text=<name>&OwnerID=88739`,
+        or open its product link) and note whether it still exists and what wholesale price the page shows.
+     2. **Tell Stephne before publishing**: list each one with what you found, and ask whether it is still available and
+        whether the price still matches. Don't change or remove it until she answers.
+     (Dec 2026: she confirmed On Guard Cleaner Concentrate 12 fl oz $18.00 and the Laluz Diffuser + Lavender + Lemon
+     bundle $68.50 are still available at those prices, though neither is on the price list.)
    - **Stock and links:** `python3 .claude/tools/shop_check.py <scratch dir>` checks that each product page still has
      "Add to Bag" and keeps OwnerID, and that the bundle short links still forward. doterra.com's bot blocker answers 403
      after too many page visits: if most products come back 403, stop and run it once more later (an hour or more), never in
