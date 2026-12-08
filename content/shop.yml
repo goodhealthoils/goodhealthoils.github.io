@@ -79,6 +79,11 @@ sections:
     url: https://www.doterra.com/US/en/p/breathe-respiratory-blend-oil?OwnerID=88739
     image: assets/img/shop/10.webp
     button: View Info / Add to Cart
+  - name: Breathe Touch 10 mL
+    keywords: breathing respiratory seasonal allergies sleep roll-on touch
+    price: $20.50
+    url: https://www.doterra.com/US/en/p/doterra-breathe-touch-essential-oil-blend?OwnerID=88739
+    image: assets/img/shop/breathe-touch.webp
   - name: Simple Solutions Kit
     keywords: starter kit beginner oils
     price: $110.00
@@ -119,6 +124,11 @@ sections:
     url: https://www.doterra.com/US/en/p/lavender-oil?OwnerID=88739
     image: assets/img/shop/16.webp
     button: View Info / Add to Cart
+  - name: Lavender Touch 10 mL
+    keywords: calm sleep relax skin stress emotions roll-on touch
+    price: $21.00
+    url: https://www.doterra.com/US/en/p/lavender-touch-blend-oil?OwnerID=88739
+    image: assets/img/shop/lavender-touch.webp
   - name: Wild Orange 15 mL
     keywords: uplifting mood happy energy citrus cleaning
     price: $13.00
@@ -131,6 +141,11 @@ sections:
     url: https://www.doterra.com/US/en/p/balance-grounding-blend-oil?OwnerID=88739
     image: assets/img/shop/18.webp
     button: View Info / Add to Cart
+  - name: Balance Touch 10 mL
+    keywords: grounding calm stress anxiety emotions roll-on touch
+    price: $16.75
+    url: https://www.doterra.com/US/en/p/balance-touch?OwnerID=88739
+    image: assets/img/shop/balance-touch.webp
   - name: Laluz Diffuser + Lavender 15 mL + Lemon 15 mL
     keywords: diffuser lavender lemon aroma
     price: $68.50
@@ -157,6 +172,11 @@ sections:
     url: https://www.doterra.com/US/en/p/doterra-serenity-oil?OwnerID=88739
     image: assets/img/shop/22.webp
     button: View Info / Add to Cart
+  - name: Serenity Stick + Valerian
+    keywords: sleep rest bedtime relax calm stick valerian
+    price: $18.50
+    url: https://www.doterra.com/US/en/p/serenity-stick-valerian?OwnerID=88739
+    image: assets/img/shop/serenity-stick-valerian.webp
   - name: Sleep Bundle + Diffuser
     keywords: sleep rest bedtime relax
     price: $138.50
@@ -171,6 +191,11 @@ sections:
     url: https://www.doterra.com/US/en/p/on-guard-oil?OwnerID=88739
     image: assets/img/shop/24.webp
     button: View Info / Add to Cart
+  - name: On Guard Touch 10 mL
+    keywords: immune immunity cold season germs protect roll-on touch
+    price: $27.00
+    url: https://www.doterra.com/US/en/p/on-guard-touch-blend-oil?OwnerID=88739
+    image: assets/img/shop/on-guard-touch.webp
   - name: TriEase Softgels (60)
     keywords: allergies seasonal breathing respiratory
     price: $28.00
@@ -183,6 +208,11 @@ sections:
     url: https://www.doterra.com/US/en/p/breathe-respiratory-blend-oil?OwnerID=88739
     image: assets/img/shop/26.webp
     button: View Info / Add to Cart
+  - name: Breathe Touch 10 mL
+    keywords: breathing respiratory seasonal allergies sleep roll-on touch
+    price: $20.50
+    url: https://www.doterra.com/US/en/p/doterra-breathe-touch-essential-oil-blend?OwnerID=88739
+    image: assets/img/shop/breathe-touch.webp
   - name: Seasonal Bundle
     keywords: seasonal allergies immune breathing respiratory
     price: $96.00
