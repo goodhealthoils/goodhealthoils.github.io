@@ -352,3 +352,5 @@ input[type=search]::-webkit-search-cancel-button{display:none}
   .gho-chat.open .gho-chat-btn{display:none}
   .gho-chat-panel{position:fixed;inset:0;width:auto;max-width:none;height:auto;border-radius:0;bottom:0}
 }
+
+.product-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}

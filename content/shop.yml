@@ -196,12 +196,14 @@ sections:
     keywords: vitamins supplements nutrition vmg eo mega pb restore gut health
     price: $149.50
     url: https://link.doterra.com/so7b4a
+    info: https://www.doterra.com/US/en/p/foundational-wellness-bundle?OwnerID=88739
     image: assets/img/shop/28.webp
     button: Add to Cart
   - name: Nature's Rx Kit
     keywords: natural medicine cabinet starter kit
     price: $149.50
     url: https://link.doterra.com/C98U2Y
+    info: https://www.doterra.com/US/en/p/natures-rx?OwnerID=88739
     image: assets/img/shop/29.webp
     button: Add to Cart
   - name: Essential Foundations Kit
@@ -268,66 +270,77 @@ sections:
     keywords: metabolism weight energy blood sugar
     price: $75.00
     url: https://link.doterra.com/fd3wJE
+    info: https://www.doterra.com/US/en/p/targeted-solutions-metabolic-bundle?OwnerID=88739
     image: assets/img/shop/40.webp
     button: Add to Cart
   - name: Sleep Bundle
     keywords: sleep rest bedtime relax
     price: $60.00
     url: https://link.doterra.com/cGyBBE
+    info: https://www.doterra.com/US/en/p/targeted-solutions-sleep-bundle?OwnerID=88739
     image: assets/img/shop/41.webp
     button: Add to Cart
   - name: Stress Bundle
     keywords: stress anxiety calm
     price: $70.00
     url: https://link.doterra.com/s_iKjb
+    info: https://www.doterra.com/US/en/p/targeted-solutions-stress-bundle?OwnerID=88739
     image: assets/img/shop/42.webp
     button: Add to Cart
   - name: Respiratory Bundle
     keywords: breathing allergies seasonal
     price: $75.00
     url: https://link.doterra.com/SsOVc6
+    info: https://www.doterra.com/US/en/p/targeted-solutions-respiratory-bundle?OwnerID=88739
     image: assets/img/shop/43.webp
     button: Add to Cart
   - name: Focus Bundle
     keywords: concentration attention study
     price: $75.00
     url: https://link.doterra.com/JoN1Su
+    info: https://www.doterra.com/US/en/p/targeted-solutions-focus-bundle?OwnerID=88739
     image: assets/img/shop/44.webp
     button: Add to Cart
   - name: Hormone Health Bundle
     keywords: hormones women menopause cycle
     price: $125.00
     url: https://link.doterra.com/hKDtyK
+    info: https://www.doterra.com/US/en/p/targeted-solutions-hormone-bundle?OwnerID=88739
     image: assets/img/shop/45.webp
     button: Add to Cart
   - name: Immune Bundle
     keywords: immunity cold season
     price: $70.00
     url: https://link.doterra.com/8ugWBS
+    info: https://www.doterra.com/US/en/p/targeted-solutions-immune-bundle?OwnerID=88739
     image: assets/img/shop/46.webp
     button: Add to Cart
   - name: Digestive Bundle
     keywords: digestion stomach gut
     price: $70.00
     url: https://link.doterra.com/T-NBZY
+    info: https://www.doterra.com/US/en/p/targeted-solutions-digestive-bundle?OwnerID=88739
     image: assets/img/shop/47.webp
     button: Add to Cart
   - name: Detox Bundle
     keywords: cleanse liver toxins
     price: $70.00
     url: https://link.doterra.com/lhGSOY
+    info: https://www.doterra.com/US/en/p/targeted-solutions-detox-bundle?OwnerID=88739
     image: assets/img/shop/48.webp
     button: Add to Cart
   - name: Pain Bundle
     keywords: muscle joint ache sore
     price: $75.00
     url: https://link.doterra.com/acM6Ta
+    info: https://www.doterra.com/US/en/p/targeted-solutions-pain-bundle?OwnerID=88739
     image: assets/img/shop/49.webp
     button: Add to Cart
   - name: Skin Bundle
     keywords: skincare face ikise
     price: $147.00
     url: https://link.doterra.com/bC47MH
+    info: https://www.doterra.com/US/en/p/ikise-skin-ritual?OwnerID=88739
     image: assets/img/shop/50.webp
     button: Add to Cart
   - name: Clean Living

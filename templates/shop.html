@@ -32,7 +32,10 @@
       <p>{{ c.solution }}</p>
       <p class="concern-includes"><strong>Includes:</strong> {{ c.includes|join(', ') }}</p>
       <p class="card-price">{{ c.price }}</p>
-      <a class="btn"{{ ext(c.url) }}>{{ c.button }}</a>
+      <div class="product-btns">
+        <a class="btn" href="{{ c.url }}" target="_blank" rel="noopener" aria-label="Add to Cart: {{ c.bundle or c.title }}">Add to Cart</a>
+        {% if c.info %}<a class="btn btn-outline" href="{{ c.info }}" target="_blank" rel="noopener" aria-label="More Info: {{ c.bundle or c.title }}">More Info</a>{% endif %}
+      </div>
     </div>
   </details>
   {% endfor %}
@@ -45,9 +48,14 @@
   <div class="grid grid-4">
   {% for it in s['items'] %}
     <article class="product searchable" data-keywords="{{ s.title }} {{ it.keywords }}">
-      <a href="{{ it.url }}" target="_blank" rel="noopener"><img src="{{ root }}{{ it.image }}" alt="{{ it.name }}" loading="lazy"></a>
+      {% set cart = it.cart or (it.url if 'link.doterra.com' in it.url else none) %}
+      {% set info = it.info or (it.url if '/p/' in it.url or '/pl/' in it.url else none) %}
+      <img src="{{ root }}{{ it.image }}" alt="{{ it.name }}" loading="lazy">
       <h3>{{ it.name }}</h3><p class="card-price">{{ it.price }}</p>
-      <a class="btn btn-small" href="{{ it.url }}" target="_blank" rel="noopener">{{ it.button }}</a>
+      <div class="product-btns">
+        {% if cart %}<a class="btn btn-small" href="{{ cart }}" target="_blank" rel="noopener" aria-label="Add to Cart: {{ it.name }}">Add to Cart</a>{% endif %}
+        {% if info %}<a class="btn btn-small btn-outline" href="{{ info }}" target="_blank" rel="noopener" aria-label="More Info: {{ it.name }}">More Info</a>{% endif %}
+      </div>
     </article>
   {% endfor %}
   </div>
