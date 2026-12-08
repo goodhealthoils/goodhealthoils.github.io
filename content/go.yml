@@ -1,0 +1,3 @@
+# Short links for social posts: each entry becomes www.goodhealthoils.com/go/<slug>/,
+# which sends visitors straight on to the full url. Social Autopilot adds to this list; build.py makes the pages.
+links: []

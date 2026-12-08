@@ -110,6 +110,23 @@ def write_chat_knowledge(site, promos):
     with open(os.path.join(OUT, 'chat-knowledge.txt'), 'w', encoding='utf-8') as fh: fh.write(text)
     if len(text) > 60000: warnings.append(f'chat-knowledge.txt is large ({len(text)} chars); the free AI allowance will go less far')
 
+def write_short_links():
+    """Short links for social posts: content/go.yml lists {slug, url, title}; each becomes /go/<slug>/,
+    a tiny page that sends visitors straight on to the full link. Social Autopilot keeps go.yml up to date."""
+    import html, json
+    if not os.path.exists(os.path.join(ROOT, 'content', 'go.yml')): return
+    for g in load('go.yml').get('links') or []:
+        slug, url, title = str(g.get('slug', '')), str(g.get('url', '')), str(g.get('title') or 'Good Health Oils')
+        if not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,59}', slug) or not re.match(r'https?://', url):
+            warnings.append(f'go.yml: skipped short link {slug!r} (bad slug or url)'); continue
+        u, t = html.escape(url, quote=True), html.escape(title)
+        os.makedirs(os.path.join(OUT, 'go', slug), exist_ok=True)
+        with open(os.path.join(OUT, 'go', slug, 'index.html'), 'w', encoding='utf-8') as f:
+            f.write(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{t}</title>'
+                    f'<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={u}">'
+                    f'<link rel="canonical" href="{u}"><script>location.replace({json.dumps(url)})</script></head>'
+                    f'<body><p>Taking you to <a href="{u}">{t}</a>…</p></body></html>')
+
 def main():
     site = load('site.yml')
     env = Environment(loader=FileSystemLoader(os.path.join(ROOT, 'templates')),
@@ -162,6 +179,7 @@ def main():
     render('bogo.html', 'bogo', promo=current_bogo, title='BOGO Week')
     render('promo-archive.html', 'promos', promos=promos, title='All Promotions', noindex=True)
     write_chat_knowledge(site, promos)
+    write_short_links()
     with open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8') as f:
         f.write(mark_new_tab_links(env.get_template('404.html').render(site=site, root='/', current='', year=datetime.date.today().year, title='Page not found', css_v=css_v, js_v=js_v)))
     for w in warnings: print('WARNING:', w)
