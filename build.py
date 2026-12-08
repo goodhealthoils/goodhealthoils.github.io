@@ -68,6 +68,9 @@ def flatten(value, indent=''):
     """Turn YAML content into short plain-text lines for the chat helper (pictures and layout fields left out)."""
     lines = []
     if isinstance(value, dict):
+        if value.get('status') and value.get('title'):   # put "SOLD OUT" right on the name so the bot can't miss it
+            value = {**value, 'title': f"{value['title']} ({value['status']} - not available)"}
+            value.pop('status')
         for k, v in value.items():
             if k in SKIP_KEYS or v in (None, '', [], {}): continue
             if isinstance(v, (dict, list)):
