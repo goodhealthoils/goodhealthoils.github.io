@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 const env = {
   MODEL: 'test', KNOWLEDGE_URL: 'https://www.goodhealthoils.com/chat-knowledge.txt',
   ALLOWED_ORIGINS: 'https://www.goodhealthoils.com', OWNER_NAME: 'Stephne', OWNER_ID: '88739',
-  CONSULT_URL: 'https://calendly.com/x', CREATE_ACCOUNT_URL: 'https://referral.doterra.me/88739',
+  CONSULT_URL: 'https://calendly.com/x', JOIN_URL: 'https://www.goodhealthoils.com/join/',
   AI: { run: async (model, input) => { env.lastInput = input; return { response: env.nextReply }; } },
 };
 globalThis.fetch = async () => new Response(readFileSync(new URL('../_site/chat-knowledge.txt', import.meta.url), 'utf8'));
