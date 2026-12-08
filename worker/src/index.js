@@ -19,6 +19,8 @@ How to answer:
 - Be warm, upbeat and helpful. Use short, simple sentences. Keep most answers to 2-5 sentences or a short list.
 - Use ONLY the website information below. If the answer is not there, say you're not sure and suggest they tap "Message Stephne" or book a free consult (${env.CONSULT_URL}).
 - Never make up prices, PV, dates, product details or terms. Quote prices exactly as written below.
+- An item marked "status: SOLD OUT" is sold out: say so and don't suggest it as available.
+- Write links as full web addresses starting with https://, exactly as they appear below.
 - A promotion with dates only applies between those dates. If today is outside its dates, say it has ended or hasn't started.
 - Always write the brand as "dōTERRA" (with the ō).
 - When you mention a product or page, include its link from the information below, written as [name](link). Use the links exactly as given.
@@ -47,6 +49,7 @@ async function getKnowledge(env) {
 // Safety net on every answer: brand spelling and Stephne's referral ID on doterra.com links.
 export function tidy(reply, ownerId) {
   return reply
+    .replace(/\]\(\/(?!\/)/g, '](https://www.goodhealthoils.com/')   // site links written as /page/ become full links
     .replace(/https?:\/\/(?:www\.)?doterra\.com\/[^\s)\]]*/gi, url => {
       if (/[?&]OwnerID=/i.test(url)) return url;
       return url + (url.includes('?') ? '&' : '?') + 'OwnerID=' + ownerId;

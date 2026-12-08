@@ -16,7 +16,7 @@
     const links = [];
     const keep = (url, label) => { links.push(`<a href="${url}" target="_blank" rel="noopener">${label}<span class="visually-hidden"> (opens in new tab)</span></a>`); return `\u0000${links.length - 1}\u0000`; };
     let s = esc(text);
-    s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, label, url) => keep(url, label));
+    s = s.replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s)]+)\)/g, (_, label, url) => keep(url.startsWith('/') ? location.origin + url : url, label));
     s = s.replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)]/g, url => keep(url, url.replace(/^https?:\/\/(www\.)?/, '').replace(/\?.*$/, '')));
     s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
     return s.replace(/\u0000(\d+)\u0000/g, (_, i) => links[i]);

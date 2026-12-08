@@ -22,6 +22,8 @@ assert.equal(tidy('[Shop](https://www.doterra.com/US/en/shop-home?OwnerID=88739)
 assert.equal(tidy('See https://www.doterra.com/US/en/pl/x?foo=1', '1'), 'See https://www.doterra.com/US/en/pl/x?foo=1&OwnerID=1');
 assert.equal(tidy('DOTERRA and Doterra.', '1'), 'dōTERRA and dōTERRA.');
 
+assert.equal(tidy('See the [Holiday page](/promos/holiday-2026/)', '1'), 'See the [Holiday page](https://www.goodhealthoils.com/promos/holiday-2026/)');
+
 // normal answer, knowledge is in the system prompt
 env.nextReply = 'Holiday Joy is **Wholesale $28.50** at https://www.doterra.com/US/en/p/holiday-joy-oil';
 let r = await ask([{ role: 'user', content: 'How much is Holiday Joy?' }]);
