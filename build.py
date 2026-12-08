@@ -69,7 +69,8 @@ def flatten(value, indent=''):
     lines = []
     if isinstance(value, dict):
         if value.get('status') and value.get('title'):   # put "SOLD OUT" right on the name so the bot can't miss it
-            value = {**value, 'title': f"{value['title']} ({value['status']} - not available)"}
+            note = ' - not available' if 'sold out' in str(value['status']).lower() else ''
+            value = {**value, 'title': f"{value['title']} ({value['status']}{note})"}
             value.pop('status')
         for k, v in value.items():
             if k in SKIP_KEYS or v in (None, '', [], {}): continue
