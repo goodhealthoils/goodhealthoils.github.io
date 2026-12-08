@@ -57,5 +57,9 @@
   </div>
 </footer>
 <script src="{{ root }}assets/js/site.js?v={{ js_v }}" defer></script>
+{% if site.chat and site.chat.enabled %}
+<script id="gho-chat-config" type="application/json">{{ {'ai_url': site.chat.ai_url, 'form_key': site.chat.form_key, 'welcome': site.chat.welcome, 'suggestions': site.chat.suggestions or [], 'ask_url': site.links.ask, 'consult_url': site.links.consult} | tojson }}</script>
+<script src="{{ root }}assets/js/chat.js?v={{ chat_v }}" defer></script>
+{% endif %}
 </body>
 </html>

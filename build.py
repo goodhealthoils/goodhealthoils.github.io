@@ -60,6 +60,50 @@ def mark_new_tab_links(html):
     return NEW_TAB_LINK.sub(lambda m: m.group(0) if 'opens in new tab' in m.group(2)
                             else m.group(1) + m.group(2) + NEW_TAB_NOTE + m.group(3), html)
 
+SKIP_KEYS = {'image', 'hero_image', 'photo', 'alt', 'banner_options', 'banner', 'id', 'video', 'button',
+             'slug', 'show_on_home', 'type', 'home_card', 'hero', 'hero_alt', 'kicker_style', 'keywords', 'podcast',
+             'pdf', 'pages', 'playlist_featured', 'playlist_label', 'show_from', 'soon_until', 'soon_banner', 'live_banner'}
+
+def flatten(value, indent=''):
+    """Turn YAML content into short plain-text lines for the chat helper (pictures and layout fields left out)."""
+    lines = []
+    if isinstance(value, dict):
+        for k, v in value.items():
+            if k in SKIP_KEYS or v in (None, '', [], {}): continue
+            if isinstance(v, (dict, list)):
+                lines.append(f'{indent}{k}:'); lines += flatten(v, indent + '  ')
+            else:
+                lines.append(f'{indent}{k}: {str(v).strip()}')
+    elif isinstance(value, list):
+        for v in value:
+            sub = flatten(v, indent + '  ')
+            if sub: lines.append(f'{indent}- ' + sub[0].strip()); lines += sub[1:]
+    elif value not in (None, ''):
+        lines.append(f'{indent}{str(value).strip()}')
+    return lines
+
+def write_chat_knowledge(site, promos):
+    """Write _site/chat-knowledge.txt: everything the chat helper knows, rebuilt from content/ on every publish."""
+    base = 'https://' + site.get('domain', 'www.goodhealthoils.com') + '/'
+    parts = [f"# About this website\nSite: {site['name']} ({base}), run by {site['owner_name']}, {site.get('rank', '')} Wellness Advocate.",
+             f"Pages: " + ', '.join(f"{n['label']} {base}{n['url'].lstrip('/')}" for n in site['nav']),
+             'Links:'] + [f'  {k}: {v}' for k, v in site['links'].items() if k != 'certified_badge']
+    parts.append('\n# Promotions shown on the site right now (each runs only between its start and end dates, if given)')
+    for p in promos:
+        if not p.get('show_on_home') or (p['end'] and p['end'] < datetime.date.today()): continue   # ended promos left out
+        dates = f" (runs {p['start'] or '?'} to {p['end'] or '?'})" if (p['start'] or p['end']) else ''
+        page = f" Details page: {base}{p['page_path']}/" if p['has_page'] else ''
+        parts.append(f"\n## {p['type']} promotion{dates}.{page}")
+        parts += flatten({k: v for k, v in p.items() if k not in ('start', 'end', 'has_page', 'page_path')})
+    pages = [('Home page cards', 'home.yml'), ('Shop (wholesale prices)', 'shop.yml'), ('How to use', 'how-to-use.yml'),
+             ('About Stephne', 'about.yml'), ('90 Day Reset', '90-day-reset.yml'), ('Newsletter', 'newsletter.yml'),
+             ('Learn videos', 'learn.yml'), ('Shop by concern', 'concerns.yml'), ('Join', 'join.yml')]
+    for label, f in pages:
+        parts.append(f'\n# {label}'); parts += flatten(load(f))
+    text = '\n'.join(parts) + '\n'
+    with open(os.path.join(OUT, 'chat-knowledge.txt'), 'w', encoding='utf-8') as fh: fh.write(text)
+    if len(text) > 60000: warnings.append(f'chat-knowledge.txt is large ({len(text)} chars); the free AI allowance will go less far')
+
 def main():
     site = load('site.yml')
     env = Environment(loader=FileSystemLoader(os.path.join(ROOT, 'templates')),
@@ -83,6 +127,7 @@ def main():
     # version tag on the stylesheet so phones and browsers pick up CSS changes right away
     with open(os.path.join(ROOT, 'assets', 'css', 'site.css'), 'rb') as f: css_v = hashlib.md5(f.read()).hexdigest()[:8]
     with open(os.path.join(ROOT, 'assets', 'js', 'site.js'), 'rb') as f: js_v = hashlib.md5(f.read()).hexdigest()[:8]
+    with open(os.path.join(ROOT, 'assets', 'js', 'chat.js'), 'rb') as f: env.globals['chat_v'] = hashlib.md5(f.read()).hexdigest()[:8]
 
     def render(template, url_path, **ctx):
         depth = url_path.strip('/').count('/') + 1 if url_path.strip('/') else 0
@@ -110,6 +155,7 @@ def main():
             render('banner-options.html', f"promos/{p['slug']}/banner-options", promo=p, title='Banner options', noindex=True)
     render('bogo.html', 'bogo', promo=current_bogo, title='BOGO Week')
     render('promo-archive.html', 'promos', promos=promos, title='All Promotions', noindex=True)
+    write_chat_knowledge(site, promos)
     with open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8') as f:
         f.write(mark_new_tab_links(env.get_template('404.html').render(site=site, root='/', current='', year=datetime.date.today().year, title='Page not found', css_v=css_v, js_v=js_v)))
     for w in warnings: print('WARNING:', w)

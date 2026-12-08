@@ -1,0 +1,18 @@
+# Cloudflare Worker for the chat bubble. Deployed by .github/workflows/chat-worker.yml.
+name = "gho-chat"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[ai]
+binding = "AI"
+
+[vars]
+# Free Workers AI model. A smaller model (e.g. "@cf/meta/llama-3.1-8b-instruct-fast") makes the free allowance go further.
+MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+KNOWLEDGE_URL = "https://www.goodhealthoils.com/chat-knowledge.txt"
+ALLOWED_ORIGINS = "https://www.goodhealthoils.com,https://goodhealthoils.com"
+OWNER_NAME = "Stephne Hilgendorf"
+OWNER_ID = "88739"
+CONSULT_URL = "https://calendly.com/goodhealthoils/freeoilconsult"
+CREATE_ACCOUNT_URL = "https://referral.doterra.me/88739"

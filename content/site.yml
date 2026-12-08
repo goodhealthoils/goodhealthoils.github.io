@@ -14,6 +14,16 @@ links:
   catalog: https://www.doterra.com/US/en/shop?OwnerID=88739
   promotions: https://www.doterra.com/US/en/promotions?OwnerID=88739
   certified_badge: https://u1949579.ct.sendgrid.net/ls/click?upn=jI1qjxyAo76e8tKDKmvtZP1axitgEGGaFmGpR9oOmg6AL5moYnW7K7NX-2B3xwcTl7jX2m7bLWHsvnoV6vamP9f2t78yfTTb9uahdcMUSrrYRIXrN04Tma8GeJU0hjtSFu8096_YCldG6P-2FQMd8SYCQemR86YWyjGJmFZ9kCkE6n3g8URu3mvzUjyMNbK2bLbH7YgxXYV3Xl7RmjDVV4LBWTQxgEv6iky9tV36n31no5oNM3JydEdbkboEZDmfCgwbJw9nkO75wf15QwtdZH8VE9VV41ffv9XW16e8pT-2BZnchOnOvF-2FmgIFdp6Xk2tZz-2BoIrjQkGUV4sXKYYhqSeZpd9HHkfuhXbvjU6MhAnCQLabQALZo-3D
+# Chat bubble (bottom-right of every page). See worker/README.md for setup.
+chat:
+  enabled: false        # true shows the bubble
+  ai_url: ""            # the Cloudflare Worker address, e.g. https://gho-chat.<name>.workers.dev  (empty = message form only)
+  form_key: ""          # Web3Forms access key for "Message Stephne" (empty = link to the Ask a Question form instead)
+  welcome: Hi there! I'm Stephne's helper. Ask me about this month's promotions, products, or how to get started.
+  suggestions:
+    - What's on sale this month?
+    - How do I get wholesale prices?
+    - What's in the holiday collection?
 nav:
   - {label: Home, url: /}
   - {label: About, url: /about/}
