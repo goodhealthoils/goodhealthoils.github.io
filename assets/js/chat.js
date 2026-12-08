@@ -36,10 +36,10 @@
         <button type="button" class="gho-chat-close" aria-label="Close chat">&times;</button>
       </header>
       ${hasAI ? `<nav class="gho-chat-tabs" role="tablist">
-        <button type="button" role="tab" data-tab="ask" aria-selected="true">Ask a question</button>
-        <button type="button" role="tab" data-tab="msg" aria-selected="false">Message Stephne</button>
+        <button type="button" role="tab" data-tab="ask" aria-controls="gho-view-ask" aria-selected="true">Ask a question</button>
+        <button type="button" role="tab" data-tab="msg" aria-controls="gho-view-msg" aria-selected="false">Message Stephne</button>
       </nav>` : ''}
-      <div class="gho-chat-view" data-view="ask" ${hasAI ? '' : 'hidden'}>
+      <div class="gho-chat-view" data-view="ask" id="gho-view-ask" role="tabpanel" aria-label="Ask a question" ${hasAI ? '' : 'hidden'}>
         <div class="gho-chat-log" aria-live="polite"></div>
         <div class="gho-chat-chips"></div>
         <form class="gho-chat-ask">
@@ -52,7 +52,7 @@
         <p class="gho-chat-fine">Answers come from an AI helper and may not be perfect. Not medical advice.
           <button type="button" class="gho-link" data-go="msg">Message Stephne</button></p>
       </div>
-      <div class="gho-chat-view" data-view="msg" ${hasAI ? 'hidden' : ''}></div>
+      <div class="gho-chat-view" data-view="msg" id="gho-view-msg" role="tabpanel" aria-label="Message Stephne" ${hasAI ? 'hidden' : ''}></div>
     </section>`;
   document.body.appendChild(root);
 
@@ -139,7 +139,7 @@
         <label>Email<input name="email" type="email" autocomplete="email" required maxlength="150"></label>
         <label>Message<textarea name="message" rows="4" required maxlength="3000"></textarea></label>
         <label class="gho-check" hidden><input type="checkbox" name="include" checked> Include my chat with the helper</label>
-        <input type="checkbox" name="botcheck" class="gho-sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="checkbox" name="botcheck" hidden>
         <button type="submit" class="btn btn-small">Send message</button>
         <p class="gho-chat-status" role="status"></p>
       </form>`;

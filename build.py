@@ -90,7 +90,9 @@ def write_chat_knowledge(site, promos):
              'Links:'] + [f'  {k}: {v}' for k, v in site['links'].items() if k != 'certified_badge']
     parts.append('\n# Promotions shown on the site right now (each runs only between its start and end dates, if given)')
     for p in promos:
-        if not p.get('show_on_home') or (p['end'] and p['end'] < datetime.date.today()): continue   # ended promos left out
+        today = datetime.date.today()
+        live_page = p['has_page'] and p['end'] and (p['start'] or today) <= today <= p['end']   # e.g. holiday page still up
+        if not (p.get('show_on_home') or live_page) or (p['end'] and p['end'] < today): continue   # ended promos left out
         dates = f" (runs {p['start'] or '?'} to {p['end'] or '?'})" if (p['start'] or p['end']) else ''
         page = f" Details page: {base}{p['page_path']}/" if p['has_page'] else ''
         parts.append(f"\n## {p['type']} promotion{dates}.{page}")

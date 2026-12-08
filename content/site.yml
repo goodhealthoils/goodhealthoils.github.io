@@ -17,7 +17,7 @@ links:
 # Chat bubble (bottom-right of every page). See worker/README.md for setup.
 chat:
   enabled: false        # true shows the bubble
-  ai_url: ""            # the Cloudflare Worker address, e.g. https://gho-chat.<name>.workers.dev  (empty = message form only)
+  ai_url: "https://gho-chat.goodhealthoils-605921.workers.dev"   # the Cloudflare Worker address, e.g. https://gho-chat.<name>.workers.dev  (empty = message form only)
   form_key: "a2174922-a7f9-4e7a-bc0f-4b38ef163414"        # Web3Forms access key for "Message Stephne" (empty = link to the Ask a Question form instead)
   welcome: Hi there! I'm Stephne's helper. Ask me about this month's promotions, products, or how to get started.
   suggestions:
