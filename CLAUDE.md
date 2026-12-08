@@ -32,6 +32,7 @@ to check it builds with no WARNING lines, then commit to `main` and push. GitHub
 | Free Guides (Learn page) | `guides:` in `content/learn.yml` (covers in `assets/img/guides/`) |
 | "Why dōTERRA" (About page, above the bio) | `why:` in `content/about.yml` |
 | Colors and fonts | `assets/css/site.css` (tokens at the top) |
+| Chat bubble (AI helper + "Message Stephne") | `content/site.yml` -> `chat:` (on/off, welcome, suggestions); bot rules in `worker/src/index.js`; setup in `worker/README.md`. It learns from `content/` automatically on every build. |
 
 ## The three kinds of promotion
 Each file in `content/promos/` has `type:` and `show_on_home:`.
