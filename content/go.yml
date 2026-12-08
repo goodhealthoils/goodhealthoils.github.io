@@ -1,3 +1,6 @@
 # Short links for social posts: each entry becomes www.goodhealthoils.com/go/<slug>/,
 # which sends visitors straight on to the full url. Social Autopilot adds to this list; build.py makes the pages.
-links: []
+links:
+- slug: "immune-bundle"
+  url: "https://www.doterra.com/US/en/p/targeted-solutions-immune-bundle?OwnerID=88739"
+  title: "Immune Bundle"
