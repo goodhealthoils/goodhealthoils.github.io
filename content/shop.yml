@@ -1,52 +1,21 @@
 title: Shop
 headline: Brand NEW - Wholesale Prices for Everyone!
 steps:
-- Click "View Info / Add to Cart" below any product to see more info.
-- Add it to your cart from the info page that opens.
+- Tap "More Info" below any product to see it on dōTERRA's website, then add it to your cart there.
+- Bundles have an "Add to Cart" button that puts everything in your cart at once.
 - Sign up for an account at checkout and your membership fee will be waived.
 catalog_url: https://www.doterra.com/US/en/shop?OwnerID=88739
 catalog_note: These are just a few of the favorites we use every month! Looking for something else? dōTERRA has hundreds of products - tap "See the Entire Catalog" to shop them all.
 catalog_note_bottom: Didn't see what you're looking for? These are just our monthly favorites.
 availability: {text: "Wondering if something is in stock?", label: "Check dōTERRA's Product Availability page", url: "https://www.doterra.com/US/en/product-availability?OwnerID=88739"}
 sections:
-- title: Cleaning with On Guard
+- title: Clean Living
   items:
-  - name: Laundry Detergent - 32 fl oz
-    keywords: laundry clothes washing cleaning on guard natural non toxic
-    price: $36.00
-    url: https://www.doterra.com/US/en/p/doterra-on-guard-laundry-detergent?OwnerID=88739
-    image: assets/img/shop/00.webp
-    button: View Info / Add to Cart
-  - name: Toothpaste - 4.2 oz
-    keywords: teeth dental mouth whitening on guard
-    price: $12.00
-    url: https://www.doterra.com/US/en/p/doterra-on-guard-natural-whitening-toothpaste?OwnerID=88739
-    image: assets/img/shop/01.webp
-    button: View Info / Add to Cart
-  - name: Cleaner Concentrate - 12 fl oz
-    keywords: cleaning surfaces kitchen bathroom on guard non toxic
-    price: $18.00
-    url: https://www.doterra.com/US/en/p/onguard-cleaner-concentrate?OwnerID=88739
-    image: assets/img/shop/02.webp
-    button: View Info / Add to Cart
-  - name: Cleaning Bundle
-    keywords: cleaning home non toxic on guard laundry toothpaste
-    price: $66.00
-    url: https://link.doterra.com/ZSEtM4
-    image: assets/img/shop/03.webp
-    button: Add to Cart
-  - name: abōde Laundry Detergent - 45 count
-    keywords: laundry pods clothes washing cleaning abode
-    price: $22.50
-    url: https://www.doterra.com/US/en/p/abode-laundry-pods?OwnerID=88739
-    image: assets/img/shop/04.webp
-    button: View Info / Add to Cart
-  - name: abōde Liquid Dish Soap - 16 oz
-    keywords: dishes kitchen cleaning soap abode
-    price: $13.00
-    url: https://www.doterra.com/US/en/p/doterra-abode-dish-soap?OwnerID=88739
-    image: assets/img/shop/05.webp
-    button: View Info / Add to Cart
+  - name: Clean Living Bundle
+    keywords: cleaning non toxic home abode bundle targeted solution
+    price: $101.00
+    url: https://link.doterra.com/3Qm4IQ
+    image: assets/img/concerns/clean-living.webp
   - name: abōde Multi Purpose Cleaner Concentrate - 1 fl oz
     keywords: cleaning surfaces spray abode
     price: $9.25
@@ -59,6 +28,33 @@ sections:
     url: https://www.doterra.com/US/en/p/abode-foaming-handwash-concentrate-with-citrus-bloom?OwnerID=88739
     image: assets/img/shop/07.webp
     button: View Info / Add to Cart
+  - name: abōde Hand Wash Dispenser
+    keywords: hand soap pump dispenser bottle abode
+    price: $9.50
+    url: https://www.doterra.com/US/en/p/abode-hand-wash-dispenser?OwnerID=88739
+    image: assets/img/shop/abode-hand-wash-dispenser.webp
+  - name: abōde Liquid Dish Soap - 16 oz
+    keywords: dishes kitchen cleaning soap abode
+    price: $13.00
+    url: https://www.doterra.com/US/en/p/doterra-abode-dish-soap?OwnerID=88739
+    image: assets/img/shop/05.webp
+    button: View Info / Add to Cart
+  - name: abōde Refreshing Blend 15 mL
+    keywords: essential oil diffuse fresh citrus home scent abode
+    price: $26.00
+    url: https://www.doterra.com/US/en/p/abode-oil?OwnerID=88739
+    image: assets/img/shop/abode-refreshing-blend.webp
+  - name: abōde Laundry Pods - 45 count
+    keywords: laundry pods clothes washing cleaning abode
+    price: $22.50
+    url: https://www.doterra.com/US/en/p/abode-laundry-pods?OwnerID=88739
+    image: assets/img/shop/abode-laundry-pods.webp
+    button: View Info / Add to Cart
+  - name: abōde Dishwasher Pods - 24 count
+    keywords: dishwasher dishes kitchen cleaning pods abode
+    price: $16.25
+    url: https://www.doterra.com/US/en/p/abode-dishwasher-pods?OwnerID=88739
+    image: assets/img/shop/abode-dishwasher-pods.webp
 - title: Muscle, Joint, and Fitness
   items:
   - name: Deep Blue Stick - 1.7 fl oz
