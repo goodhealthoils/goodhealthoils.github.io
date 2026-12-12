@@ -72,6 +72,11 @@ sections:
     price: $39.00
     url: https://www.doterra.com/US/en/p/copaiba-oil?OwnerID=88739
     image: assets/img/shop/09.webp
+  - name: Copaiba Touch 10 mL
+    keywords: skin complexion calm soothe sleep roll-on touch
+    price: $27.00
+    url: https://www.doterra.com/US/en/p/copaiba-touch-oil?OwnerID=88739
+    image: assets/img/shop/copaiba-touch.webp
     button: View Info / Add to Cart
   - name: Breathe 15 mL
     keywords: breathing respiratory allergies seasonal congestion sleep

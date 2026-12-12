@@ -7,7 +7,7 @@ title: Shop by Concern
 home_title: What can we help you with?
 home_intro: Tap a topic to see a simple, natural solution.
 # Home page buttons, in order: a concern id, or {title, url} for extra buttons (Emotions -> the Learn page Emotions videos).
-home_buttons: [sleep, stress, {title: Emotions, url: "shop/#emotions"}, immune, respiratory, focus, digestive, detox, pain, metabolic, hormone, skin]
+home_buttons: [sleep, stress, {title: Emotions, url: "shop/#emotions"}, immune, respiratory, focus, digestive, detox, pain, metabolic, hormone, skin, clean-living]
 intro: >-
   dōTERRA's Targeted Solutions turn common challenges into simple next steps. Every Targeted Solution builds on the
   Foundational Wellness Bundle (VMG+, EO Mega+ and PB Restore) for daily nutrition and gut health, then adds targeted
@@ -162,3 +162,15 @@ concerns:
     url: https://link.doterra.com/bC47MH
     info: https://www.doterra.com/US/en/p/ikise-skin-ritual?OwnerID=88739
     button: Shop the Skin Bundle
+  - id: clean-living
+    image: assets/img/concerns/clean-living.webp
+    alt: "Clean Living Bundle: abōde Liquid Dish Soap, abōde Foaming Hand Wash Concentrate, abōde Multi-Purpose Surface Cleaner Concentrate, abōde Refreshing Blend, abōde Laundry Pods and abōde Dishwasher Pods on a white counter."
+    bundle: Clean Living Bundle
+    keywords: clean home cleaning non toxic natural household laundry dishes dish soap hand soap surface cleaner abode chemical free
+    title: Clean Living
+    solution: Clean living doesn't have to mean replacing everything in your cabinets at once. Start with the products you use most - dish soap, surface cleaner, laundry, and hand wash. The abōde line combines plant-based formulas with CPTG essential oils, made without ingredients such as phosphates, phthalates, dyes, and chlorine, to tackle everyday grease, grime, stains, and messes.
+    issues: [Harsh chemicals under the sink, Everyday kitchen messes, Laundry and dishes, Washing hands often, Synthetic fragrances, Small swaps for a cleaner home]
+    includes: [abōde Refreshing Blend, abōde Multi-Purpose Surface Cleaner Concentrate, abōde Laundry Pods, abōde Dishwasher Pods, abōde Liquid Dish Soap, abōde Foaming Hand Wash Concentrate]
+    price: "$101.00"
+    url: https://link.doterra.com/3Qm4IQ
+    button: Shop the Clean Living Bundle
