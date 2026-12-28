@@ -31,6 +31,7 @@ to check it builds with no WARNING lines, then commit to `main` and push. GitHub
 | Join page (/join/) | `content/join.yml` (New Member Promos come from the current monthly file) |
 | Free Guides (Learn page) | `guides:` in `content/learn.yml` (covers in `assets/img/guides/`) |
 | "Why dōTERRA" (About page, above the bio) | `why:` in `content/about.yml` |
+| Overstock page, DRAFT with sample items (not on the live site or menu; preview with `python3 build.py --drafts`) | `content/overstock.yml`, `templates/overstock.html` |
 | Colors and fonts | `assets/css/site.css` (tokens at the top) |
 | Chat bubble (AI helper + "Message Stephne") | `content/site.yml` -> `chat:` (on/off, welcome, suggestions); bot rules in `worker/src/index.js`; setup in `worker/README.md`. It learns from `content/` automatically on every build. |
 

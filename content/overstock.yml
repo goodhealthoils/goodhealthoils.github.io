@@ -1,0 +1,84 @@
+# DRAFT - Overstock page (/overstock/). Not on the live site: it is only built by `python3 build.py --drafts`,
+# and it is not in the menu (content/site.yml). Nothing here is connected to inventory, Stripe or texting.
+# SAMPLE items only. This repository is public, so never put real inventory, client details or keys in this file.
+# In the finished system the list comes from the private inventory tracker (items Stephne turns on there).
+title: Overstock
+headline: Extras from my shelf, ready for a new home
+intro: These are products I have on hand and ready to share. When they're gone, they're gone!
+draft_note: "DRAFT PREVIEW: everything below is a sample. The items are not for sale, and no payment or phone number is collected."
+steps:
+- Tap "Add to Bag" on anything you'd like.
+- Check out securely with your card.
+- I'll get your order ready and send you the details.
+# Same fields the shop service will send. "category" and "keywords" are for the headings and the search box.
+items:
+- id: sample-lavender
+  title: Lavender 15 mL
+  category: Essential Oils
+  photo: assets/img/shop/16.webp
+  price_cents: 2900
+  quantity_available: 3
+  keywords: calm sleep relax skin stress
+- id: sample-wild-orange
+  title: Wild Orange 15 mL
+  category: Essential Oils
+  photo: assets/img/shop/17.webp
+  price_cents: 1300
+  quantity_available: 2
+  keywords: uplifting mood happy energy citrus cleaning
+- id: sample-balance
+  title: Balance 15 mL
+  category: Essential Oils
+  photo: assets/img/shop/18.webp
+  price_cents: 2600
+  quantity_available: 1
+  keywords: grounding calm stress emotions
+- id: sample-serenity
+  title: Serenity 15 mL
+  category: Essential Oils
+  photo: assets/img/shop/22.webp
+  price_cents: 4200
+  quantity_available: 0
+  keywords: sleep rest bedtime relax calm
+- id: sample-lavender-touch
+  title: Lavender Touch 10 mL
+  category: Touch Roll-Ons
+  photo: assets/img/shop/lavender-touch.webp
+  price_cents: 2100
+  quantity_available: 2
+  keywords: calm sleep relax skin roll-on
+- id: sample-balance-touch
+  title: Balance Touch 10 mL
+  category: Touch Roll-Ons
+  photo: assets/img/shop/balance-touch.webp
+  price_cents: 1675
+  quantity_available: 4
+  keywords: grounding calm stress emotions roll-on
+- id: sample-laundry-pods
+  title: abōde Laundry Pods - 45 count
+  category: Clean Living
+  photo: assets/img/shop/abode-laundry-pods.webp
+  price_cents: 2250
+  quantity_available: 1
+  keywords: laundry clothes washing cleaning abode
+- id: sample-dishwasher-pods
+  title: abōde Dishwasher Pods - 24 count
+  category: Clean Living
+  photo: assets/img/shop/abode-dishwasher-pods.webp
+  price_cents: 1625
+  quantity_available: 0
+  keywords: dishwasher dishes kitchen cleaning abode
+bag:
+  title: Your Bag
+  empty: Your bag is empty. Tap "Add to Bag" on anything you'd like.
+  button: Check Out with Stripe
+  note: "Not connected yet. In the finished shop, this button opens Stripe's own secure payment page, so card numbers never touch this website."
+texts:
+  title: Want a text when I add something new?
+  intro: Leave your mobile number and I'll text you when fresh overstock goes up.
+  consent: >-
+    Yes, please send me recurring marketing texts from Good Health Oils about overstock products at the number above.
+    Consent is not a condition of purchase. Message frequency varies. Message and data rates may apply.
+    Reply STOP to stop or HELP for help.
+  button: Text Me
+  note: "Not connected yet. The finished form will also link to your texting terms and privacy policy."

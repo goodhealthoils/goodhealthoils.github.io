@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="draft-bar" role="note">{{ page.draft_note }}</p>
+<section class="page-head"><div class="wrap">
+  <h1>{{ page.title }}</h1>
+  <p class="kicker">{{ page.headline }}</p>
+  <p class="catalog-note">{{ page.intro }}</p>
+  <ol class="steps">{% for s in page.steps %}<li>{{ s }}</li>{% endfor %}</ol>
+</div></section>
+<section class="wrap shop-search-wrap">
+  <div class="learn-search page-search" role="search">
+    <label for="overstock-q" class="visually-hidden">Search Overstock</label>
+    <input id="overstock-q" type="search" placeholder="Search overstock - try &ldquo;sleep&rdquo; or &ldquo;lavender&rdquo;" autocomplete="off" spellcheck="false">
+    <button type="button" class="learn-clear" hidden aria-label="Clear search">&times;</button>
+  </div>
+  <p class="learn-count" aria-live="polite"></p>
+</section>
+{% for category in page['items']|map(attribute='category')|unique %}
+<section class="wrap shop-sec search-section">
+  <h2>{{ category }}</h2>
+  <div class="grid grid-4">
+  {% for it in page['items']|selectattr('category', 'equalto', category) %}
+    <article class="product overstock-item searchable" data-keywords="{{ category }} {{ it.keywords }}">
+      <img src="{{ root }}{{ it.photo }}" alt="{{ it.title }}" loading="lazy">
+      {% if not it.quantity_available %}<span class="ribbon">SOLD OUT</span>{% endif %}
+      <h3>{{ it.title }}</h3>
+      <p class="card-price">${{ '%.2f'|format(it.price_cents / 100) }}</p>
+      {% if it.description %}<p>{{ it.description }}</p>{% endif %}
+      <p class="card-avail">Sample &middot; {% if it.quantity_available %}{{ it.quantity_available }} available{% else %}None left{% endif %}</p>
+      {% if it.quantity_available %}<div class="product-btns"><button type="button" class="btn btn-small bag-add" data-id="{{ it.id }}" data-name="{{ it.title }}" data-cents="{{ it.price_cents }}" data-max="{{ it.quantity_available }}" aria-label="Add to Bag: {{ it.title }}">Add to Bag</button></div>{% endif %}
+    </article>
+  {% endfor %}
+  </div>
+</section>
+{% endfor %}
+<p class="wrap learn-none" hidden>Nothing on the shelf matches that right now. <a href="{{ site.links.ask }}" target="_blank" rel="noopener">Ask me</a> - I'm happy to help you find it!</p>
+<div class="wrap overstock-panels">
+  <section class="overstock-panel" id="bag" aria-labelledby="bag-title">
+    <h2 id="bag-title">{{ page.bag.title }}</h2>
+    <p class="bag-empty">{{ page.bag.empty }}</p>
+    <ul class="bag-list" hidden></ul>
+    <p class="bag-total card-price" hidden>Subtotal: <span></span></p>
+    <button type="button" class="btn" disabled>{{ page.bag.button }}</button>
+    <p class="fine">{{ page.bag.note }}</p>
+    <p class="visually-hidden bag-status" role="status"></p>
+  </section>
+  <section class="overstock-panel" aria-labelledby="texts-title">
+    <h2 id="texts-title">{{ page.texts.title }}</h2>
+    <p>{{ page.texts.intro }}</p>
+    <label class="texts-label" for="texts-phone">Mobile number</label>
+    <input id="texts-phone" type="tel" autocomplete="tel" disabled>
+    <label class="texts-consent"><input type="checkbox" disabled> <span>{{ page.texts.consent }}</span></label>
+    <button type="button" class="btn" disabled>{{ page.texts.button }}</button>
+    <p class="fine">{{ page.texts.note }}</p>
+  </section>
+</div>
+<script src="{{ root }}assets/js/overstock.js" defer></script>
+{% endblock %}

@@ -23,6 +23,7 @@ def pages():
         current = end is None or str(end) >= datetime.datetime.now(ZoneInfo('America/New_York')).date().isoformat()
         if p.get('type') == 'seasonal' and p.get('detail') and (p.get('show_on_home') or current):
             extra.append(f"promos/{p.get('slug') or os.path.basename(f)[:-4]}/")
+    if os.path.exists(os.path.join(ROOT, '_site', 'overstock')): extra.append('overstock/')   # only after build.py --drafts
     return BASE_PAGES + extra
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
