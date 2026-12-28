@@ -15,58 +15,58 @@ items:
 - id: sample-lavender
   title: Lavender 15 mL
   category: Essential Oils
-  photo: assets/img/shop/16.webp
+  photo_path: assets/img/shop/16.webp
   price_cents: 2900
-  quantity_available: 3
+  available: 3
   keywords: calm sleep relax skin stress
 - id: sample-wild-orange
   title: Wild Orange 15 mL
   category: Essential Oils
-  photo: assets/img/shop/17.webp
+  photo_path: assets/img/shop/17.webp
   price_cents: 1300
-  quantity_available: 2
+  available: 2
   keywords: uplifting mood happy energy citrus cleaning
 - id: sample-balance
   title: Balance 15 mL
   category: Essential Oils
-  photo: assets/img/shop/18.webp
+  photo_path: assets/img/shop/18.webp
   price_cents: 2600
-  quantity_available: 1
+  available: 1
   keywords: grounding calm stress emotions
 - id: sample-serenity
   title: Serenity 15 mL
   category: Essential Oils
-  photo: assets/img/shop/22.webp
+  photo_path: assets/img/shop/22.webp
   price_cents: 4200
-  quantity_available: 0
+  available: 0
   keywords: sleep rest bedtime relax calm
 - id: sample-lavender-touch
   title: Lavender Touch 10 mL
   category: Touch Roll-Ons
-  photo: assets/img/shop/lavender-touch.webp
+  photo_path: assets/img/shop/lavender-touch.webp
   price_cents: 2100
-  quantity_available: 2
+  available: 2
   keywords: calm sleep relax skin roll-on
 - id: sample-balance-touch
   title: Balance Touch 10 mL
   category: Touch Roll-Ons
-  photo: assets/img/shop/balance-touch.webp
+  photo_path: assets/img/shop/balance-touch.webp
   price_cents: 1675
-  quantity_available: 4
+  available: 4
   keywords: grounding calm stress emotions roll-on
 - id: sample-laundry-pods
   title: abōde Laundry Pods - 45 count
   category: Clean Living
-  photo: assets/img/shop/abode-laundry-pods.webp
+  photo_path: assets/img/shop/abode-laundry-pods.webp
   price_cents: 2250
-  quantity_available: 1
+  available: 1
   keywords: laundry clothes washing cleaning abode
 - id: sample-dishwasher-pods
   title: abōde Dishwasher Pods - 24 count
   category: Clean Living
-  photo: assets/img/shop/abode-dishwasher-pods.webp
+  photo_path: assets/img/shop/abode-dishwasher-pods.webp
   price_cents: 1625
-  quantity_available: 0
+  available: 0
   keywords: dishwasher dishes kitchen cleaning abode
 bag:
   title: Your Bag
