@@ -3,8 +3,9 @@
 {% if not page.shop_service %}<p class="draft-bar" role="note">{{ page.draft_note }}</p>{% endif %}
 <section class="page-head"><div class="wrap">
   <h1>{{ page.title }}</h1>
-  <p class="kicker">{{ page.sale_headline or page.headline }}</p>
-  <p class="catalog-note">{{ page.sale_note or page.intro }}</p>
+  <p class="kicker shop-kicker" data-usual="{{ page.headline }}">{{ page.headline if page.shop_service else page.sample_sale.name }}</p>
+  <p class="catalog-note shop-note" data-usual="{{ page.intro }}">{{ page.intro if page.shop_service else page.sample_sale.note }}</p>
+  <p class="shop-offer" hidden></p>
   <ol class="steps">{% for s in page.steps %}<li>{{ s }}</li>{% endfor %}</ol>
 </div></section>
 <section class="wrap shop-search-wrap">
@@ -45,6 +46,6 @@
   </section>
 {% endif %}
 </div>
-<script id="overstock-config" type="application/json">{{ {"service": page.shop_service, "samples": page.sample_items, "sample_delivery": page.sample_delivery, "root": root, "thanks": page.thanks} | tojson }}</script>
+<script id="overstock-config" type="application/json">{{ {"service": page.shop_service, "samples": page.sample_items, "sample_delivery": page.sample_delivery, "sample_sale": page.sample_sale, "root": root, "thanks": page.thanks} | tojson }}</script>
 <script src="{{ root }}assets/js/overstock.js" defer></script>
 {% endblock %}

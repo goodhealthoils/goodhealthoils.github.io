@@ -7,14 +7,15 @@ shop_service: ""
 title: Overstock
 headline: Extras from my shelf, ready for a new home
 intro: These are products I have on hand and ready to share. When they're gone, they're gone!
-# During a sale these take the place of the headline and intro. Remove them when there isn't one.
-sale_headline: Holiday 2026 Presale
-sale_note: To pre-order Holiday items, add them to your bag and I will order for you. I take payment ahead of time and ship to you after November 1, when the items become available. Shipping is $6.99 for the whole order, not per item, and tax is based on your local area.
+# A running sale's name and note take the place of the headline and intro. They come from the Shop tab in the inventory app.
 draft_note: "DRAFT PREVIEW: everything below is a sample. The items are not for sale, and no payment or phone number is collected."
 steps:
 - Tap "Add to Bag" on anything you'd like.
 - Check out securely with your card.
 - I'll get your order ready and send you the details.
+sample_sale:
+  name: Holiday 2026 Presale
+  note: To pre-order Holiday items, add them to your bag and I will order for you. I take payment ahead of time and ship to you after November 1, when the items become available. Shipping is $6.99 for the whole order, not per item, and tax is based on your local area.
 # Samples, with the same fields the shop service sends. These recreate Stephne's Holiday 2026 Presale, which has ended.
 # `preorder` means it isn't on the shelf yet: any number can be ordered, and the text says when it ships.
 sample_items:
