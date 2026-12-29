@@ -23,7 +23,12 @@
     <h2 id="bag-title">{{ page.bag.title }}</h2>
     <p class="bag-empty">{{ page.bag.empty }}</p>
     <ul class="bag-list" hidden></ul>
-    <p class="bag-total card-price" hidden>Subtotal: <span></span></p>
+    <fieldset class="bag-delivery" hidden>
+      <legend>How would you like to get it?</legend>
+      <label><input type="radio" name="delivery" value="pickup"> <span>Pick it up <small class="pickup-note"></small></span></label>
+      <label><input type="radio" name="delivery" value="ship"> <span>Ship it to me <small class="ship-note"></small></span></label>
+    </fieldset>
+    <dl class="bag-total" hidden></dl>
     <button type="button" class="btn bag-checkout" disabled>{{ page.bag.button }}</button>
     <p class="fine">{{ page.bag.note if page.shop_service else page.bag.sample_note }}</p>
     <p class="visually-hidden bag-status" role="status"></p>
@@ -40,6 +45,6 @@
   </section>
 {% endif %}
 </div>
-<script id="overstock-config" type="application/json">{{ {"service": page.shop_service, "samples": page.sample_items, "root": root, "thanks": page.thanks} | tojson }}</script>
+<script id="overstock-config" type="application/json">{{ {"service": page.shop_service, "samples": page.sample_items, "sample_delivery": page.sample_delivery, "root": root, "thanks": page.thanks} | tojson }}</script>
 <script src="{{ root }}assets/js/overstock.js" defer></script>
 {% endblock %}

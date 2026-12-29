@@ -3,10 +3,10 @@
 (() => {
   const configEl = document.getElementById('overstock-config');
   if (!configEl) return;
-  const { service, samples, root, thanks } = JSON.parse(configEl.textContent);
+  const { service, samples, sample_delivery, root, thanks } = JSON.parse(configEl.textContent);
   const $ = sel => document.querySelector(sel);
   const shelf = $('#overstock-items'), message = $('.overstock-message'), list = $('.bag-list'), empty = $('.bag-empty'),
-        total = $('.bag-total'), pay = $('.bag-checkout'), status = $('.bag-status');
+        total = $('.bag-total'), ways = $('.bag-delivery'), pay = $('.bag-checkout'), status = $('.bag-status');
   const KEY = 'gho-overstock-bag', ORDER = 'gho-overstock-order';
   const money = cents => '$' + (cents / 100).toFixed(2);
   const say = text => { message.textContent = text; message.hidden = !text; };
@@ -18,6 +18,16 @@
     return el;
   };
   let items = [], bag = new Map();   // item id -> how many
+  let delivery = {}, way = '';       // what the shop offers, and 'pickup' or 'ship' once chosen
+  // The highest cost once, then a little for each item after it. The shop service charges its own sum
+  // (private.order_shipping in gho-suite), so change both together.
+  const shipping = () => {
+    const lines = [...bag].map(([id, qty]) => ({ ...find(id), qty })), sum = (list, f) => list.reduce((n, i) => n + f(i) * i.qty, 0);
+    if (delivery.ship_free_cents && sum(lines, i => i.price_cents) >= delivery.ship_free_cents) return 0;
+    const extra = i => Math.min(i.ship_cents, delivery.ship_extra_cents), together = lines.filter(i => !i.ship_alone);
+    const first = Math.max(0, ...together.map(i => i.ship_cents));
+    return sum(lines.filter(i => i.ship_alone), i => i.ship_cents) + sum(together, extra) + first - Math.min(first, delivery.ship_extra_cents);
+  };
   try { if (service) bag = new Map(JSON.parse(localStorage.getItem(KEY)) || []); } catch { /* private browsing */ }
   const save = () => { try { if (service) localStorage.setItem(KEY, JSON.stringify([...bag])); } catch { /* same */ } };
   const keepOrder = id => { try { if (id) localStorage.setItem(ORDER, id); else localStorage.removeItem(ORDER); } catch { /* same */ } };
@@ -80,9 +90,20 @@
       return li;
     }));
     empty.hidden = bag.size > 0;
-    list.hidden = total.hidden = !bag.size;
-    total.querySelector('span').textContent = money([...bag].reduce((sum, [id, qty]) => sum + find(id).price_cents * qty, 0));
-    pay.disabled = !service || !bag.size;
+    list.hidden = total.hidden = ways.hidden = !bag.size;
+    const stuck = [...bag.keys()].map(find).filter(i => !i.can_ship), can = { pickup: delivery.pickup, ship: delivery.ship && !stuck.length };
+    if (!can[way]) way = '';
+    if (!way && can.pickup !== can.ship) way = can.pickup ? 'pickup' : 'ship';   // only one choice
+    ways.querySelectorAll('input').forEach(i => {
+      i.checked = i.value === way; i.disabled = !can[i.value];
+      i.closest('label').hidden = !delivery[i.value];
+    });
+    ways.querySelector('.pickup-note').textContent = delivery.pickup_note || '';
+    ways.querySelector('.ship-note').textContent = !bag.size ? '' : stuck.length ? `Pickup only: ${stuck.map(i => i.title).join(', ')}` : (c => c ? money(c) : 'Free')(shipping());
+    const items_cents = [...bag].reduce((sum, [id, qty]) => sum + find(id).price_cents * qty, 0), row = (a, b) => { const div = make('div'); div.append(make('dt', '', a), make('dd', '', b)); return div; };
+    const ship_cents = way === 'ship' ? shipping() : 0;
+    total.replaceChildren(row('Items', money(items_cents)), ...(way === 'ship' ? [row('Shipping', ship_cents ? money(ship_cents) : 'Free')] : []), row('Total', money(items_cents + ship_cents)));
+    pay.disabled = !service || !bag.size || !way;
     document.querySelectorAll('.bag-add').forEach(b => {
       const qty = bag.get(b.dataset.id) || 0;
       b.textContent = qty ? `In Bag (${qty})` : 'Add to Bag';
@@ -91,8 +112,8 @@
   };
 
   // Shows what's for sale now, and trims the bag to match.
-  const show = fresh => {
-    items = fresh;
+  const show = (fresh, offer) => {
+    items = fresh; delivery = offer;
     for (const [id, qty] of bag) {
       const item = find(id), left = item ? most(item) : 0;
       if (!left) bag.delete(id); else if (qty > left) bag.set(id, left);
@@ -105,23 +126,26 @@
     if (order && (await send('/cancel', { order })).ok) keepOrder(null);
     const res = await fetch(`${service}/items`, { cache: 'no-store' });
     if (!res.ok) throw new Error(`items ${res.status}`);
-    show((await res.json()).items);
+    const data = await res.json();
+    show(data.items, data.delivery);
   };
 
   pay.addEventListener('click', async () => {
     pay.disabled = true; say('');
     try {
-      const res = await send('/checkout', { items: [...bag].map(([listing_id, qty]) => ({ listing_id, qty })) });
+      const res = await send('/checkout', { items: [...bag].map(([listing_id, qty]) => ({ listing_id, qty })), delivery: way });
       const data = await res.json();
       if (res.ok) { keepOrder(data.order); location.href = data.url; return; }
       say(data.error);
       if (res.status === 409) await load();   // someone else got there first
     } catch { say("That didn't go through. Please check your connection and try again."); }
-    pay.disabled = !bag.size;
+    pay.disabled = !bag.size || !way;
     message.scrollIntoView({ block: 'center' });
   });
 
-  if (!service) { show(samples); return; }
+  ways.addEventListener('change', e => { way = e.target.value; drawBag(); });
+
+  if (!service) { show(samples.map(i => ({ can_ship: true, ship_cents: sample_delivery.ship_cents, ...i })), sample_delivery); return; }
   // Coming back from Stripe with the browser's Back button can show an old copy of this page.
   window.addEventListener('pageshow', e => { if (e.persisted) load().catch(() => {}); });
   if (new URLSearchParams(location.search).get('order') === 'thanks') {

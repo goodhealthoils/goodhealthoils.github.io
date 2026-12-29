@@ -106,6 +106,13 @@ sample_items:
   preorder: Pre-order, ships after November 1
   description: "Nothing captures the season like the warm spice of Cinnamon. Cinnamon Drops deliver a smooth, comforting burst of cinnamon flavor. Made with just 3 simple ingredients - organic cane sugar, organic brown rice syrup, and Cinnamon Bark essential oil - they're a clean, flavorful treat."
   keywords: candy spice treat gift
+# Delivery for the samples. In the finished shop these come from the Shop tab in the inventory app.
+sample_delivery:
+  pickup: true
+  pickup_note: I'll text you to set a time.
+  ship: true
+  ship_cents: 699
+  ship_extra_cents: 0
 thanks: Thank you! Your order is in, and Stripe will email your receipt. I'll be in touch when it's ready.
 bag:
   title: Your Bag
