@@ -3,14 +3,13 @@
 (() => {
   const configEl = document.getElementById('overstock-config');
   if (!configEl) return;
-  const { service, samples, sample_delivery, sample_sale, root, thanks } = JSON.parse(configEl.textContent);
+  const { service, samples, sample_delivery, sample_sales, regular, root, thanks } = JSON.parse(configEl.textContent);
   const $ = sel => document.querySelector(sel);
   const shelf = $('#overstock-items'), message = $('.overstock-message'), list = $('.bag-list'), empty = $('.bag-empty'),
-        total = $('.bag-open .bag-total'), ways = $('.bag-delivery:not(.bag-pay)'), pay = $('.bag-checkout'), status = $('.bag-status'),
-        kicker = $('.shop-kicker'), note = $('.shop-note'), offerLine = $('.shop-offer'),
+        total = $('.bag-open .bag-total'), ways = $('.bag-delivery:not(.bag-pay)'), pay = $('.bag-checkout'), status = $('.bag-status'), jump = $('.shop-jump'),
         methods = $('.bag-pay'), form = $('.bag-buyer'), bagBox = $('.bag-open'), owed = $('.bag-owed');
   const KEY = 'gho-overstock-bag', ORDER = 'gho-overstock-order', OWED = 'gho-overstock-owed';
-  const WAY = { venmo: 'Venmo', zelle: 'Zelle' };
+  const WAY = { venmo: 'Venmo', zelle: 'Zelle', paypal: 'PayPal' };
   const money = cents => '$' + (cents / 100).toFixed(2);
   const say = text => { message.textContent = text; message.hidden = !text; };
   // textContent, never innerHTML: names and descriptions are typed in by people.
@@ -21,18 +20,19 @@
     return el;
   };
   let items = [], bag = new Map();   // item id -> how many
-  let sale = null;                   // the sale running now, if there is one
-  let offers = {}, method = 'stripe', owing = null;   // ways to pay besides Stripe, the one chosen, and a Venmo or Zelle order not finished
+  let sales = [];                    // the sales running now; an item's sale_id says which one it's in
+  let offers = {}, method = 'stripe', owing = null;   // ways to pay besides Stripe, the one chosen, and one of those orders not finished
   let delivery = {}, way = '';       // what the shop offers, and 'pickup' or 'ship' once chosen
-  // Buy some, get some: in every full group, the cheapest pieces in the bag are free. The shop service works this out
+  // Buy some, get some: in every full group of one sale's pieces, the cheapest are free. The shop service works this out
   // again (start_shop_order in gho-suite), so change both together.
-  const freebies = () => {
-    const free = new Map(), pieces = [...bag].flatMap(([id, qty]) => Array(qty).fill(id)).sort((a, b) => find(a).price_cents - find(b).price_cents || (a < b ? -1 : 1));
-    const n = sale?.buy_qty ? Math.floor(pieces.length / (sale.buy_qty + sale.get_qty)) * sale.get_qty : 0;
-    for (const id of pieces.slice(0, n)) free.set(id, (free.get(id) || 0) + 1);
-    return free;
+  const savedIn = sale => {
+    if (!sale.buy_qty) return 0;
+    const pieces = [...bag].filter(([id]) => find(id).sale_id === sale.id).flatMap(([id, qty]) => Array(qty).fill(id)).sort((a, b) => find(a).price_cents - find(b).price_cents || (a < b ? -1 : 1));
+    const n = Math.floor(pieces.length / (sale.buy_qty + sale.get_qty)) * sale.get_qty;
+    return pieces.slice(0, n).reduce((sum, id) => sum + find(id).price_cents, 0);
   };
-  const saved = () => [...freebies()].reduce((sum, [id, n]) => sum + find(id).price_cents * n, 0);
+  const saved = () => sales.reduce((sum, s) => sum + savedIn(s), 0);
+  const saleOf = item => sales.find(s => s.id === item.sale_id);
   // The highest cost once, then each other item's own "extra item" amount. The shop service charges its own sum
   // (private.order_shipping in gho-suite), so change both together.
   const shipping = () => {
@@ -58,14 +58,14 @@
     }
     return p;
   };
-  const card = item => {
+  const card = (item, level) => {
     const el = make('article', 'product overstock-item searchable'), img = make('img', item.photo ? '' : 'no-photo');
-    el.dataset.keywords = `${item.category} ${item.keywords}`;
+    el.dataset.keywords = `${item.category} ${item.keywords} ${saleOf(item)?.name || ''}`;
     img.src = item.photo ? (service ? item.photo : root + item.photo) : root + 'assets/img/brand/mark.webp';
     img.alt = item.photo ? item.title : ''; img.loading = 'lazy';
     el.append(img);
     if (!most(item)) el.append(make('span', 'ribbon', 'SOLD OUT'));
-    el.append(make('h3', '', item.title), price(item));
+    el.append(make(level, '', item.title), price(item));
     if (item.description && item.description.length < 160) el.append(make('p', '', item.description));
     else if (item.description) {
       const more = make('details', 'item-more'), label = make('summary', '', 'Read more');
@@ -88,13 +88,28 @@
   };
 
   const drawShelf = () => {
-    const names = [...new Set(items.map(i => i.category))].sort((a, b) => !a - !b);   // no section goes last
-    shelf.replaceChildren(...names.map(name => {
-      const section = make('section', 'wrap shop-sec search-section'), grid = make('div', 'grid grid-4');
-      grid.append(...items.filter(i => i.category === name).map(card));
-      section.append(make('h2', '', name || (names.length > 1 ? 'More Good Things' : 'On the Shelf')), grid);
+    // Each kind of product with its own heading, the ones without a kind last.
+    const kinds = (list, heading, level, cls, none) => [...new Set(list.map(i => i.category))].sort((a, b) => !a - !b).map((name, _, names) => {
+      const section = make('section', cls), grid = make('div', 'grid grid-4');
+      grid.append(...list.filter(i => i.category === name).map(i => card(i, level)));
+      section.append(...(heading === 'h2' || names.length > 1 ? [make(heading, 'shop-cat', name || (names.length > 1 ? 'More Good Things' : none))] : []), grid);
       return section;
-    }));
+    });
+    const rest = items.filter(i => !saleOf(i)), many = list => new Set(list.map(i => i.category)).size > 1;
+    const group = (id, title, extra, list) => {
+      const section = make('section', 'wrap shop-sec sale-sec search-section'); section.id = id;
+      section.append(make('h2', '', title), ...extra, ...kinds(list, 'h3', many(list) ? 'h4' : 'h3', 'search-section'));
+      return section;
+    };
+    const groups = sales.map((s, n) => [s, `sale-${n + 1}`, items.filter(i => i.sale_id === s.id)]).filter(([, , list]) => list.length).map(([s, id, list]) => {
+      const last = s.ends_on && new Date(`${s.ends_on}T12:00`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+      const offer = [s.percent_off ? `${s.percent_off}% off everything in this section` : s.buy_qty ? `Buy ${s.buy_qty}, get ${s.get_qty} free. The lowest-priced items from this section are the free ones` : '', last && `Ends ${last}`].filter(Boolean).join('. ');
+      return group(id, s.name, [...(offer ? [make('p', 'shop-offer', offer)] : []), ...(s.note ? [make('p', '', s.note)] : [])], list);
+    });
+    if (groups.length && rest.length) groups.push(group('overstock-shelf', regular, [], rest));
+    shelf.replaceChildren(...(groups.length ? groups : kinds(rest, 'h2', 'h3', 'wrap shop-sec search-section', 'On the Shelf')));
+    jump.hidden = groups.length < 2;
+    jump.replaceChildren(...(jump.hidden ? [] : groups.map(g => { const a = make('a', 'btn btn-small', g.querySelector('h2').textContent); a.href = `#${g.id}`; return a; })));
     document.dispatchEvent(new Event('cards-changed'));
   };
 
@@ -108,7 +123,9 @@
         status.textContent = `${item.title} removed from your bag.`;
         document.querySelector(`.bag-add[data-id="${id}"]`)?.focus();
       });
-      li.append(make('span', '', `${item.title} × ${qty} - ${money(item.price_cents * qty)}`), remove);
+      const line = make('span', '', `${item.title} × ${qty} - ${money(item.price_cents * qty)}`), from = saleOf(item);
+      if (from) line.append(make('small', '', from.name));
+      li.append(line, remove);
       return li;
     }));
     empty.hidden = bag.size > 0;
@@ -125,8 +142,8 @@
     const items_cents = [...bag].reduce((sum, [id, qty]) => sum + find(id).price_cents * qty, 0), row = (a, b) => { const div = make('div'); div.append(make('dt', '', a), make('dd', '', b)); return div; };
     const ship_cents = way === 'ship' ? shipping() : 0;
     const off = saved();
-    total.replaceChildren(row('Items', money(items_cents)), ...(off ? [row(`Buy ${sale.buy_qty}, get ${sale.get_qty} free`, `-${money(off)}`)] : []), ...(way === 'ship' ? [row('Shipping', ship_cents ? money(ship_cents) : 'Free')] : []), row('Total', money(items_cents - off + ship_cents)));
-    methods.hidden = !bag.size || !(offers.venmo || offers.zelle);
+    total.replaceChildren(row('Items', money(items_cents)), ...sales.filter(savedIn).map(s => row(`${s.name} (${s.get_qty} free with ${s.buy_qty})`, `-${money(savedIn(s))}`)), ...(way === 'ship' ? [row('Shipping', ship_cents ? money(ship_cents) : 'Free')] : []), row('Total', money(items_cents - off + ship_cents)));
+    methods.hidden = !bag.size || !Object.keys(WAY).some(w => offers[w]);
     if (method !== 'stripe' && !offers[method]) method = 'stripe';
     methods.querySelectorAll('input').forEach(i => { i.checked = i.value === method; i.closest('label').hidden = i.value !== 'stripe' && !offers[i.value]; });
     form.hidden = !bag.size || method === 'stripe';
@@ -141,7 +158,7 @@
     });
   };
 
-  // A Venmo or Zelle order: who to pay, how much, and "I've paid".
+  // A Venmo, Zelle or PayPal order: who to pay, how much, and "I've paid".
   const drawOwed = () => {
     bagBox.hidden = !!owing; owed.hidden = !owing;
     if (!owing) return;
@@ -172,14 +189,7 @@
 
   // Shows what's for sale now, and trims the bag to match.
   const show = (fresh, offer, now) => {
-    items = fresh; delivery = offer; sale = now;
-    if (service) {
-      kicker.textContent = sale ? sale.name : kicker.dataset.usual;
-      note.textContent = sale ? sale.note : note.dataset.usual; note.hidden = !note.textContent;
-    }
-    const last = sale?.ends_on && new Date(`${sale.ends_on}T12:00`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
-    offerLine.textContent = !sale ? '' : [sale.percent_off ? `${sale.percent_off}% off everything` : sale.buy_qty ? `Buy ${sale.buy_qty}, get ${sale.get_qty} free. The lowest-priced items are the free ones` : '', last && `Sale ends ${last}`].filter(Boolean).join('. ');
-    offerLine.hidden = !offerLine.textContent;
+    items = fresh; delivery = offer; sales = now;
     for (const [id, qty] of bag) {
       const item = find(id), left = item ? most(item) : 0;
       if (!left) bag.delete(id); else if (qty > left) bag.set(id, left);
@@ -199,7 +209,7 @@
     if (!res.ok) throw new Error(`items ${res.status}`);
     const data = await res.json();
     offers = data.pay;
-    show(data.items, data.delivery, data.sale);
+    show(data.items, data.delivery, data.sales);
     if (data.closed) say(data.closed);
   };
 
@@ -232,7 +242,7 @@
   methods.addEventListener('change', e => { method = e.target.value; drawBag(); });
   ways.addEventListener('change', e => { way = e.target.value; drawBag(); });
 
-  if (!service) { offers = { venmo: true, zelle: true }; show(samples.map(i => ({ can_ship: true, ship_cents: sample_delivery.ship_cents, ship_extra_cents: sample_delivery.ship_extra_cents, ...i })), sample_delivery, sample_sale); return; }
+  if (!service) { offers = { venmo: true, zelle: true, paypal: true }; show(samples.map(i => ({ can_ship: true, ship_cents: sample_delivery.ship_cents, ship_extra_cents: sample_delivery.ship_extra_cents, ...i })), sample_delivery, sample_sales); return; }
   // Coming back from Stripe with the browser's Back button can show an old copy of this page.
   window.addEventListener('pageshow', e => { if (e.persisted) load().catch(() => {}); });
   if (new URLSearchParams(location.search).get('order') === 'thanks') {

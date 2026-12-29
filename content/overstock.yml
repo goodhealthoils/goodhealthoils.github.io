@@ -7,20 +7,30 @@ shop_service: ""
 title: Overstock
 headline: Extras from my shelf, ready for a new home
 intro: These are products I have on hand and ready to share. When they're gone, they're gone!
-# A running sale's name and note take the place of the headline and intro. They come from the Shop tab in the inventory app.
+# The heading for regular overstock while a sale is running too.
+regular: More from My Shelf
 draft_note: "DRAFT PREVIEW: everything below is a sample. The items are not for sale, and no payment or phone number is collected."
 steps:
 - Tap "Add to Bag" on anything you'd like.
 - Check out securely with your card.
 - I'll get your order ready and send you the details.
-sample_sale:
+# Every running sale is its own section, with one bag for all of them. They come from the Shop tab in the inventory app.
+sample_sales:
+- id: bogo
+  name: Buy One, Get One Free
+  note: Mix and match anything in this section.
+  buy_qty: 1
+  get_qty: 1
+- id: holiday
   name: Holiday 2026 Presale
   note: To pre-order Holiday items, add them to your bag and I will order for you. I take payment ahead of time and ship to you after November 1, when the items become available. Shipping is $6.99 for the whole order, not per item, and tax is based on your local area.
 # Samples, with the same fields the shop service sends. These recreate Stephne's Holiday 2026 Presale, which has ended.
+# The others show how a second sale and regular overstock look beside it. Lavender is in two places on purpose.
 # `preorder` means it isn't on the shelf yet: any number can be ordered, and the text says when it ships.
 sample_items:
 - id: sample-advent-calendar
   title: "Advent Calendar - 12 Days of Wellness"
+  sale_id: holiday
   category: Holiday Favorites
   photo: assets/img/promos/holiday-2026/advent-calendar.webp
   price_cents: 12500
@@ -29,6 +39,7 @@ sample_items:
   keywords: gift christmas 12 days oils personal care surprise
 - id: sample-lumist-holiday-joy
   title: "Red Lumist Diffuser & Holiday Joy 15 mL"
+  sale_id: holiday
   category: Holiday Favorites
   photo: assets/img/promos/holiday-2026/lumist-holiday-joy.webp
   price_cents: 5900
@@ -37,6 +48,7 @@ sample_items:
   keywords: diffuser gift set christmas spicy
 - id: sample-holiday-joy
   title: "Holiday Joy 15 mL"
+  sale_id: holiday
   category: Holiday Favorites
   photo: assets/img/promos/holiday-2026/holiday-joy.webp
   price_cents: 2850
@@ -45,6 +57,7 @@ sample_items:
   keywords: oil blend christmas spicy orange clove diffuse
 - id: sample-holiday-peace
   title: "Holiday Peace 15 mL"
+  sale_id: holiday
   category: Holiday Favorites
   photo: assets/img/promos/holiday-2026/holiday-peace.webp
   price_cents: 2850
@@ -53,6 +66,7 @@ sample_items:
   keywords: oil blend christmas calm fir tree diffuse
 - id: sample-winterberry
   title: "Winterberry 15 mL"
+  sale_id: holiday
   category: Holiday Favorites
   photo: assets/img/promos/holiday-2026/winterberry.webp
   price_cents: 3200
@@ -61,6 +75,7 @@ sample_items:
   keywords: oil blend christmas berry spice cozy diffuse
 - id: sample-yule-log
   title: "Yule Log 15 mL"
+  sale_id: holiday
   category: Holiday Favorites
   photo: assets/img/promos/holiday-2026/yule-log.webp
   price_cents: 3800
@@ -69,6 +84,7 @@ sample_items:
   keywords: oil blend christmas woodsy fire cozy diffuse
 - id: sample-vanilla-dream-hand-cream
   title: "Vanilla Dream Restorative Hand Cream (2.5 oz)"
+  sale_id: holiday
   category: Holiday Favorites
   photo: assets/img/promos/holiday-2026/vanilla-dream-hand-cream.webp
   price_cents: 1450
@@ -77,6 +93,7 @@ sample_items:
   keywords: hands lotion skin soft shea
 - id: sample-mini-stick-trio
   title: "Mini Stick Trio"
+  sale_id: holiday
   category: Holiday Favorites
   photo: assets/img/promos/holiday-2026/mini-stick-trio.webp
   price_cents: 4800
@@ -85,6 +102,7 @@ sample_items:
   keywords: deep blue frankincense serenity travel roll stick
 - id: sample-pink-sand-lip-oil
   title: "Pink Sand Lip Oil (8 mL)"
+  sale_id: holiday
   category: Holiday Favorites
   photo: assets/img/promos/holiday-2026/pink-sand-lip-oil.webp
   price_cents: 1650
@@ -93,6 +111,7 @@ sample_items:
   keywords: lips gloss shine makeup
 - id: sample-lemon-lime-drops
   title: "Lemon-Lime Drops"
+  sale_id: holiday
   category: Holiday Favorites
   photo: assets/img/promos/holiday-2026/lemon-lime-drops.webp
   price_cents: 1450
@@ -101,12 +120,64 @@ sample_items:
   keywords: candy citrus treat gift
 - id: sample-cinnamon-drops
   title: "Cinnamon Drops"
+  sale_id: holiday
   category: Holiday Favorites
   photo: assets/img/promos/holiday-2026/cinnamon-drops.webp
   price_cents: 1450
   preorder: Pre-order, ships after November 1
   description: "Nothing captures the season like the warm spice of Cinnamon. Cinnamon Drops deliver a smooth, comforting burst of cinnamon flavor. Made with just 3 simple ingredients - organic cane sugar, organic brown rice syrup, and Cinnamon Bark essential oil - they're a clean, flavorful treat."
   keywords: candy spice treat gift
+- id: sample-bogo-lavender
+  title: "Lavender 15 mL"
+  sale_id: bogo
+  category: Essential Oils
+  photo: assets/img/shop/16.webp
+  price_cents: 2900
+  available: 4
+  description: ""
+  keywords: calm sleep relax skin
+- id: sample-bogo-wild-orange
+  title: "Wild Orange 15 mL"
+  sale_id: bogo
+  category: Essential Oils
+  photo: assets/img/shop/17.webp
+  price_cents: 1300
+  available: 6
+  description: ""
+  keywords: citrus uplifting happy
+- id: sample-bogo-balance
+  title: "Balance 15 mL"
+  sale_id: bogo
+  category: Essential Oils
+  photo: assets/img/shop/18.webp
+  price_cents: 2600
+  available: 3
+  description: ""
+  keywords: grounding calm
+- id: sample-lavender
+  title: "Lavender 15 mL"
+  category: Essential Oils
+  photo: assets/img/shop/16.webp
+  price_cents: 2900
+  available: 2
+  description: ""
+  keywords: calm sleep relax skin
+- id: sample-dish-soap
+  title: "abōde Liquid Dish Soap - 16 oz"
+  category: Clean Living
+  photo: assets/img/shop/05.webp
+  price_cents: 1300
+  available: 5
+  description: ""
+  keywords: kitchen clean dishes
+- id: sample-breathe
+  title: "Breathe 15 mL"
+  category: Essential Oils
+  photo: assets/img/shop/10.webp
+  price_cents: 2900
+  available: 0
+  description: ""
+  keywords: fresh air seasonal
 # Delivery for the samples. In the finished shop these come from the Shop tab in the inventory app.
 sample_delivery:
   pickup: true
