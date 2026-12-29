@@ -3,8 +3,8 @@
 {% if not page.shop_service %}<p class="draft-bar" role="note">{{ page.draft_note }}</p>{% endif %}
 <section class="page-head"><div class="wrap">
   <h1>{{ page.title }}</h1>
-  <p class="kicker">{{ page.headline }}</p>
-  <p class="catalog-note">{{ page.intro }}</p>
+  <p class="kicker">{{ page.sale_headline or page.headline }}</p>
+  <p class="catalog-note">{{ page.sale_note or page.intro }}</p>
   <ol class="steps">{% for s in page.steps %}<li>{{ s }}</li>{% endfor %}</ol>
 </div></section>
 <section class="wrap shop-search-wrap">

@@ -7,69 +7,105 @@ shop_service: ""
 title: Overstock
 headline: Extras from my shelf, ready for a new home
 intro: These are products I have on hand and ready to share. When they're gone, they're gone!
+# During a sale these take the place of the headline and intro. Remove them when there isn't one.
+sale_headline: Holiday 2026 Presale
+sale_note: To pre-order Holiday items, add them to your bag and I will order for you. I take payment ahead of time and ship to you after November 1, when the items become available. Shipping is $6.99 for the whole order, not per item, and tax is based on your local area.
 draft_note: "DRAFT PREVIEW: everything below is a sample. The items are not for sale, and no payment or phone number is collected."
 steps:
 - Tap "Add to Bag" on anything you'd like.
 - Check out securely with your card.
 - I'll get your order ready and send you the details.
-# Samples, with the same fields the shop service sends.
+# Samples, with the same fields the shop service sends. These recreate Stephne's Holiday 2026 Presale, which has ended.
+# `preorder` means it isn't on the shelf yet: any number can be ordered, and the text says when it ships.
 sample_items:
-- id: sample-lavender
-  title: Lavender 15 mL
-  category: Essential Oils
-  photo: assets/img/shop/16.webp
-  price_cents: 2900
-  available: 3
-  keywords: calm sleep relax skin stress
-- id: sample-wild-orange
-  title: Wild Orange 15 mL
-  category: Essential Oils
-  photo: assets/img/shop/17.webp
-  price_cents: 1300
-  available: 2
-  keywords: uplifting mood happy energy citrus cleaning
-- id: sample-balance
-  title: Balance 15 mL
-  category: Essential Oils
-  photo: assets/img/shop/18.webp
-  price_cents: 2600
-  available: 1
-  keywords: grounding calm stress emotions
-- id: sample-serenity
-  title: Serenity 15 mL
-  category: Essential Oils
-  photo: assets/img/shop/22.webp
-  price_cents: 4200
-  available: 0
-  keywords: sleep rest bedtime relax calm
-- id: sample-lavender-touch
-  title: Lavender Touch 10 mL
-  category: Touch Roll-Ons
-  photo: assets/img/shop/lavender-touch.webp
-  price_cents: 2100
-  available: 2
-  keywords: calm sleep relax skin roll-on
-- id: sample-balance-touch
-  title: Balance Touch 10 mL
-  category: Touch Roll-Ons
-  photo: assets/img/shop/balance-touch.webp
-  price_cents: 1675
-  available: 4
-  keywords: grounding calm stress emotions roll-on
-- id: sample-laundry-pods
-  title: abōde Laundry Pods - 45 count
-  category: Clean Living
-  photo: assets/img/shop/abode-laundry-pods.webp
-  price_cents: 2250
-  available: 1
-  keywords: laundry clothes washing cleaning abode
-- id: sample-dishwasher-pods
-  title: abōde Dishwasher Pods - 24 count
-  category: Clean Living
-  photo: assets/img/shop/abode-dishwasher-pods.webp
-  price_cents: 1625
-  available: 0
-  keywords: dishwasher dishes kitchen cleaning abode
+- id: sample-advent-calendar
+  title: "Advent Calendar - 12 Days of Wellness"
+  category: Holiday Favorites
+  photo: assets/img/promos/holiday-2026/advent-calendar.webp
+  price_cents: 12500
+  preorder: Pre-order, ships after November 1
+  description: "Message me if you want to know what's in the calendar! It's time for a new holiday tradition with the first-ever 12 Days of Wellness dōTERRA Advent Calendar! Each day reveals an exclusive essential oil, personal care product, or festive surprise, inviting you to pause for a moment and enjoy a daily wellness ritual. Beautifully packaged for premium holiday gifting and offering over $96 in retail savings, this limited-edition collectible offers a special way to treat yourself or share 12 days of natural discovery and delight with someone you love. The Advent Calendar includes full-sized and trial-sized products. Each Advent Calendar comes with the same products."
+  keywords: gift christmas 12 days oils personal care surprise
+- id: sample-lumist-holiday-joy
+  title: "Red Lumist Diffuser & Holiday Joy 15 mL"
+  category: Holiday Favorites
+  photo: assets/img/promos/holiday-2026/lumist-holiday-joy.webp
+  price_cents: 5900
+  preorder: Pre-order, ships after November 1
+  description: "Welcome the warmth of the season with Holiday Joy® 15 mL and the Red Lumist™ Diffuser! This gift-ready set pairs a sleek, motion-activated diffuser with the warm, spicy-sweet aroma of Holiday Joy. The Lumist automatically releases a burst of scent as you enter the room, making it easy to create a cozy, inviting atmosphere. Featuring Wild Orange, Clove, Cassia, Siberian Fir, Frankincense, Benzoin, Ginger, Balsam Peru, and Cistus, Holiday Joy brings festive cheer to your home or office. Treat yourself this holiday season or share festive warmth with someone special."
+  keywords: diffuser gift set christmas spicy
+- id: sample-holiday-joy
+  title: "Holiday Joy 15 mL"
+  category: Holiday Favorites
+  photo: assets/img/promos/holiday-2026/holiday-joy.webp
+  price_cents: 2850
+  preorder: Pre-order, ships after November 1
+  description: "Enjoy a welcoming atmosphere during holiday gatherings with Holiday Joy. Holiday Joy combines the warm, spicy-sweet aroma of CPTG Certified Pure Tested Grade® Wild Orange, Clove, and Cassia with crisp and airy Siberian Fir and Peru Balsam to freshen the air and fill your home with holiday magic. Diffuse Holiday Joy in every room so memories and traditions come to life. Inspire everyone around you by putting a drop of Holiday Joy on your coat or scarf for a festive personal fragrance. This holiday season, delight in friends and family, sparkling conversation, and Holiday Joy."
+  keywords: oil blend christmas spicy orange clove diffuse
+- id: sample-holiday-peace
+  title: "Holiday Peace 15 mL"
+  category: Holiday Favorites
+  photo: assets/img/promos/holiday-2026/holiday-peace.webp
+  price_cents: 2850
+  preorder: Pre-order, ships after November 1
+  description: "The grounding, calming aroma of Holiday Peace features CPTG Certified Pure Tested Grade® essential oils reminiscent of wintertime traditions. Siberian, Douglas, and Himalayan Fir are complemented by Grapefruit, Frankincense, and Vetiver, filling the air with an elusive, calming aroma during the busy holiday season. Diffuse Holiday Peace or apply it topically during family gatherings and seasonal prep to keep the atmosphere peaceful and merry."
+  keywords: oil blend christmas calm fir tree diffuse
+- id: sample-winterberry
+  title: "Winterberry 15 mL"
+  category: Holiday Favorites
+  photo: assets/img/promos/holiday-2026/winterberry.webp
+  price_cents: 3200
+  preorder: Pre-order, ships after November 1
+  description: "Winterberry is a warm and spicy essential oil blend that captures the magic of the season in every drop. Infused with a playful touch of holiday charm, this enchanting blend opens with bright, cheerful top notes and unfolds into a heart of cozy spices, layered with delicate hints of sugared berry essence. A creamy, woodsy base adds depth and elegance, grounding the scent like a quiet winter forest. Perfect for creating a festive atmosphere or adding a comforting touch to everyday moments, Winterberry fills your space with nostalgic charm and the comforting glow of the season."
+  keywords: oil blend christmas berry spice cozy diffuse
+- id: sample-yule-log
+  title: "Yule Log 15 mL"
+  category: Holiday Favorites
+  photo: assets/img/promos/holiday-2026/yule-log.webp
+  price_cents: 3800
+  preorder: Pre-order, ships after November 1
+  description: "The ancient practice of burning the yule log can be traced back to European and Nordic traditions centered around the winter solstice, the longest night of the year. Many stories and beliefs surround this custom. In all of them, the yule log brings people together as a source of warmth and a symbol of hope. Yule Log is the quintessential essential oil blend of holiday togetherness. With rich timbers, including CPTG Certified Pure Tested Grade® Cedarwood, Siam Wood, Sandalwood, and Nootka essential oils and warm Labdanum and Cistus extracts, Yule Log Inviting Blend captures the celebratory tradition of lighting a special seasonal fire. Diffuse Yule Log essential oil blend to fill your home with an enchanting appeal all winter."
+  keywords: oil blend christmas woodsy fire cozy diffuse
+- id: sample-vanilla-dream-hand-cream
+  title: "Vanilla Dream Restorative Hand Cream (2.5 oz)"
+  category: Holiday Favorites
+  photo: assets/img/promos/holiday-2026/vanilla-dream-hand-cream.webp
+  price_cents: 1450
+  preorder: Pre-order, ships after November 1
+  description: "Indulge your skin with the transformative luxury of Vanilla Dream Restorative Hand Cream. This deeply moisturizing formula includes shea butter to nourish and soften the skin, leaving your hands smooth, soft, and beautifully cared for. The rich, non-greasy texture absorbs into the skin quickly, delivering soothing hydration with every use. Packaged in a convenient squeeze tube, it's perfect for daily use at home or on the go."
+  keywords: hands lotion skin soft shea
+- id: sample-mini-stick-trio
+  title: "Mini Stick Trio"
+  category: Holiday Favorites
+  photo: assets/img/promos/holiday-2026/mini-stick-trio.webp
+  price_cents: 4800
+  preorder: Pre-order, ships after November 1
+  description: "Experience three powerful dōTERRA products anytime, anywhere with the Mini Stick Trio. This kit features miniature versions of Deep Blue® Stick, Frankincense Stick + Naio, and dōTERRA Serenity® Stick + Valerian. Deep Blue Stick provides cooling relief from minor aches and pains. Frankincense Stick + Naio promotes the look of renewed and revived skin. dōTERRA Serenity Stick helps you unwind and prepare for a restful night's sleep. Use these sticks on their own or layer them together to support overall well-being. Designed in a travel-friendly size, they're easy to keep on hand, wherever your day takes you."
+  keywords: deep blue frankincense serenity travel roll stick
+- id: sample-pink-sand-lip-oil
+  title: "Pink Sand Lip Oil (8 mL)"
+  category: Holiday Favorites
+  photo: assets/img/promos/holiday-2026/pink-sand-lip-oil.webp
+  price_cents: 1650
+  preorder: Pre-order, ships after November 1
+  description: "Ultra-hydrating Pink Sand Lip Oil delivers a silky, glass-like shine with a hint of nude-pink flush - the kind of finish that looks like your lips, just better. Featuring dōTERRA essential oils with a peptide and hyaluronic acid blend, it locks in moisture, supports fuller-looking lips, and leaves them looking soft and smooth from the first swipe."
+  keywords: lips gloss shine makeup
+- id: sample-lemon-lime-drops
+  title: "Lemon-Lime Drops"
+  category: Holiday Favorites
+  photo: assets/img/promos/holiday-2026/lemon-lime-drops.webp
+  price_cents: 1450
+  preorder: Pre-order, ships after November 1
+  description: "Add a burst of brightness to your day with Lemon-Lime Drops. Infused with CPTG Lemon and Lime essential oils, these individually wrapped treats deliver a fresh, citrusy flavor. Made with simple ingredients, they're perfect for gifting, sharing or keeping on hand for a flavorful pick-me-up."
+  keywords: candy citrus treat gift
+- id: sample-cinnamon-drops
+  title: "Cinnamon Drops"
+  category: Holiday Favorites
+  photo: assets/img/promos/holiday-2026/cinnamon-drops.webp
+  price_cents: 1450
+  preorder: Pre-order, ships after November 1
+  description: "Nothing captures the season like the warm spice of Cinnamon. Cinnamon Drops deliver a smooth, comforting burst of cinnamon flavor. Made with just 3 simple ingredients - organic cane sugar, organic brown rice syrup, and Cinnamon Bark essential oil - they're a clean, flavorful treat."
+  keywords: candy spice treat gift
 thanks: Thank you! Your order is in, and Stripe will email your receipt. I'll be in touch when it's ready.
 bag:
   title: Your Bag

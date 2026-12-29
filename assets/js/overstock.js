@@ -23,6 +23,7 @@
   const keepOrder = id => { try { if (id) localStorage.setItem(ORDER, id); else localStorage.removeItem(ORDER); } catch { /* same */ } };
   const lastOrder = () => { try { return localStorage.getItem(ORDER); } catch { return null; } };
   const send = (path, body) => fetch(service + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const most = item => item.preorder ? 99 : item.available;   // a pre-order isn't limited by what's on the shelf
   const find = id => items.find(i => i.id === id);
 
   const card = item => {
@@ -31,16 +32,21 @@
     img.src = item.photo ? (service ? item.photo : root + item.photo) : root + 'assets/img/brand/mark.webp';
     img.alt = item.photo ? item.title : ''; img.loading = 'lazy';
     el.append(img);
-    if (!item.available) el.append(make('span', 'ribbon', 'SOLD OUT'));
+    if (!most(item)) el.append(make('span', 'ribbon', 'SOLD OUT'));
     el.append(make('h3', '', item.title), make('p', 'card-price', money(item.price_cents)));
-    if (item.description) el.append(make('p', '', item.description));
-    el.append(make('p', 'card-avail', `${service ? '' : 'Sample · '}${item.available ? `${item.available} available` : 'None left'}`));
-    if (item.available) {
+    if (item.description && item.description.length < 160) el.append(make('p', '', item.description));
+    else if (item.description) {
+      const more = make('details', 'item-more'), label = make('summary', '', 'Read more');
+      label.append(make('span', 'visually-hidden', ` about ${item.title}`));
+      more.append(label, make('p', '', item.description)); el.append(more);
+    }
+    el.append(make('p', 'card-avail', `${service ? '' : 'Sample · '}${item.preorder || (item.available ? `${item.available} available` : 'None left')}`));
+    if (most(item)) {
       const buttons = make('div', 'product-btns'), add = make('button', 'btn btn-small bag-add');
       add.type = 'button'; add.dataset.id = item.id;
       add.addEventListener('click', () => {
         const qty = bag.get(item.id) || 0;
-        if (qty >= item.available) { status.textContent = `That's all I have of ${item.title}.`; return; }
+        if (qty >= most(item)) { status.textContent = `That's all I have of ${item.title}.`; return; }
         bag.set(item.id, qty + 1); drawBag();
         status.textContent = `${item.title} added to your bag.`;
       });
@@ -88,7 +94,7 @@
   const show = fresh => {
     items = fresh;
     for (const [id, qty] of bag) {
-      const left = find(id)?.available || 0;
+      const item = find(id), left = item ? most(item) : 0;
       if (!left) bag.delete(id); else if (qty > left) bag.set(id, left);
     }
     drawShelf(); drawBag();
