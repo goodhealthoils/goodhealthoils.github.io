@@ -1,15 +1,17 @@
-# DRAFT - Overstock page (/overstock/). Not on the live site: it is only built by `python3 build.py --drafts`,
-# and it is not in the menu (content/site.yml).
+# Overstock page (/overstock/). It isn't in the menu (content/site.yml) or in search yet, so only people with the address see it.
 # This repository is public, so never put real inventory, client details or keys in this file.
 # Products, prices and what's left come from the private inventory app, through the shop service (gho-suite, shop-worker/).
-# Its address goes in shop_service. While that is empty, the page shows the sample items below and nothing can be bought.
-shop_service: ""
+# Its address goes in shop_service. `python3 build.py --drafts` shows the sample items
+# below instead, and with shop_service empty the page isn't on the live site at all.
+shop_service: https://gho-shop.goodhealthoils-605921.workers.dev
 title: Overstock
 headline: Extras from my shelf, ready for a new home
 intro: These are products I have on hand and ready to share. When they're gone, they're gone!
 # The heading for regular overstock while a sale is running too.
 regular: More from My Shelf
 draft_note: "DRAFT PREVIEW: everything below is a sample. The items are not for sale, and no payment or phone number is collected."
+# Shown at the top while the shop uses Stripe's practice mode. Empty it when the shop opens.
+practice_note: "This page is being tested and isn't open yet. Please don't order here: nothing will be charged or shipped."
 steps:
 - Tap "Add to Bag" on anything you'd like.
 - Check out securely with your card.

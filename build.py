@@ -4,7 +4,7 @@
 Reads content/*.yml and content/promos/*.yml, renders templates/*.html, and writes the
 finished static site to _site/. GitHub Actions runs this on every push (see
 .github/workflows/pages.yml). Run locally with:  python3 build.py
-Add --drafts to also build pages that are not on the live site yet (the Overstock page).
+Add --drafts to build the Overstock page with its sample items instead of the real ones.
 """
 import datetime, hashlib, os, re, shutil, sys
 import yaml
@@ -169,8 +169,11 @@ def main():
     render('learn.html', 'learn', page=load('learn.yml'), title='Learn')
     render('shop.html', 'shop', page=load('shop.yml'), title='Shop')
     render('reset.html', '90-day-reset', page=load('90-day-reset.yml'), title='90 Day Reset')
-    if '--drafts' in sys.argv[1:]:   # pages not on the live site yet; the publish workflow never passes --drafts
-        render('overstock.html', 'overstock', page=load('overstock.yml'), title='Overstock (draft)', noindex=True)
+    # Overstock is only at its address, not in the menu or in search, until the shop opens. --drafts shows its sample items instead.
+    overstock = load('overstock.yml')
+    if '--drafts' in sys.argv[1:]: overstock['shop_service'] = ''
+    if overstock['shop_service'] or '--drafts' in sys.argv[1:]:
+        render('overstock.html', 'overstock', page=overstock, title='Overstock', noindex=True)
     monthly_now = next(iter(home_promos.get('monthly') or []), {})
     render('join.html', 'join', page=load('join.yml'), new_member=monthly_now.get('new_member'), title='Join')
     for p in promos:

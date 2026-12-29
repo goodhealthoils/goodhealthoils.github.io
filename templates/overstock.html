@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
-{% if not page.shop_service %}<p class="draft-bar" role="note">{{ page.draft_note }}</p>{% endif %}
+{% set note = page.practice_note if page.shop_service else page.draft_note %}{% if note %}<p class="draft-bar" role="note">{{ note }}</p>{% endif %}
 <section class="page-head"><div class="wrap">
   <h1>{{ page.title }}</h1>
   <p class="kicker">{{ page.headline }}</p>
@@ -73,6 +73,6 @@
 {% endif %}
 </div>
 <dialog class="bag-picker" aria-labelledby="picker-title"></dialog>
-<script id="overstock-config" type="application/json">{{ {"service": page.shop_service, "samples": page.sample_items, "sample_delivery": page.sample_delivery, "sample_sales": page.sample_sales, "regular": page.regular, "root": root, "thanks": page.thanks} | tojson }}</script>
+<script id="overstock-config" type="application/json">{{ {"service": page.shop_service, "samples": [] if page.shop_service else page.sample_items, "sample_delivery": page.sample_delivery, "sample_sales": [] if page.shop_service else page.sample_sales, "regular": page.regular, "root": root, "thanks": page.thanks} | tojson }}</script>
 <script src="{{ root }}assets/js/overstock.js" defer></script>
 {% endblock %}
