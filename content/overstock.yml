@@ -29,7 +29,7 @@ sample_sales:
   - {buy_id: sample-pair-breathe, free_id: sample-pair-breathe-touch}
 - id: holiday
   name: Holiday 2026 Presale
-  note: To pre-order Holiday items, add them to your bag and I will order for you. I take payment ahead of time and ship to you after November 1, when the items become available. Shipping is $6.99 for the whole order, not per item, and tax is based on your local area.
+  note: To pre-order Holiday items, add them to your bag and I will order for you. I take payment ahead of time and ship to you after November 1, when the items become available. Shipping is $6.99 for the whole order, not per item.
 # Samples, with the same fields the shop service sends. These recreate Stephne's Holiday 2026 Presale, which has ended.
 # The others show both kinds of BOGO (`choice` and `pairs`), and how regular overstock looks beside them. Lavender is in two places on purpose.
 # `preorder` means it isn't on the shelf yet: any number can be ordered, and the text says when it ships.
@@ -234,6 +234,7 @@ bag:
   button: Check Out with Stripe
   card: Card, Apple Pay, Google Pay or Cash App
   note: Cards are paid on Stripe's own secure page.
+  returns: You can return an item within 30 days. You pay the shipping to send it back.
   sample_note: "Not connected yet. In the finished shop, this button opens Stripe's own secure payment page, so card numbers never touch this website."
 texts:
   title: Want a text when I add something new?

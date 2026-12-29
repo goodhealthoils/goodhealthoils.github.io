@@ -55,6 +55,7 @@
     </fieldset>
     <dl class="bag-total" hidden></dl>
     <button type="button" class="btn bag-checkout" data-stripe="{{ page.bag.button }}" disabled>{{ page.bag.button }}</button>
+    <p class="fine"><strong>Returns:</strong> {{ page.bag.returns }}</p>
     <p class="fine">{{ page.bag.note if page.shop_service else page.bag.sample_note }}</p>
     </div>
     <p class="visually-hidden bag-status" role="status"></p>
