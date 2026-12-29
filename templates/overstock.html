@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block content %}
+{% set note = page.practice_note if page.shop_service else page.draft_note %}{% if note %}<p class="draft-bar" role="note">{{ note }}</p>{% endif %}
+<section class="page-head"><div class="wrap">
+  <h1>{{ page.title }}</h1>
+  <p class="kicker">{{ page.headline }}</p>
+  <p class="catalog-note">{{ page.intro }}</p>
+  <ol class="steps">{% for s in page.steps %}<li>{{ s }}</li>{% endfor %}</ol>
+  <nav class="shop-jump" aria-label="Sections" hidden></nav>
+</div></section>
+<section class="wrap shop-search-wrap">
+  <div class="learn-search page-search" role="search">
+    <label for="overstock-q" class="visually-hidden">Search Overstock</label>
+    <input id="overstock-q" type="search" placeholder="Search overstock - try &ldquo;sleep&rdquo; or &ldquo;lavender&rdquo;" autocomplete="off" spellcheck="false">
+    <button type="button" class="learn-clear" hidden aria-label="Clear search">&times;</button>
+  </div>
+  <p class="learn-count" aria-live="polite"></p>
+</section>
+<p class="wrap overstock-message" role="status" hidden></p>
+<div id="overstock-items"></div>
+<p class="wrap learn-none" hidden>Nothing on the shelf matches that right now. <a href="{{ site.links.ask }}" target="_blank" rel="noopener">Ask me</a> - I'm happy to help you find it!</p>
+<div class="wrap overstock-panels">
+  <section class="overstock-panel" id="bag" aria-labelledby="bag-title">
+    <div class="bag-owed" tabindex="-1" hidden></div>
+    <div class="bag-open">
+    <h2 id="bag-title">{{ page.bag.title }}</h2>
+    <p class="bag-empty">{{ page.bag.empty }}</p>
+    <ul class="bag-list" hidden></ul>
+    <fieldset class="bag-delivery" hidden>
+      <legend>How would you like to get it?</legend>
+      <label><input type="radio" name="delivery" value="pickup"> <span>Pick it up <small class="pickup-note"></small></span></label>
+      <label><input type="radio" name="delivery" value="ship"> <span>Ship it to me <small class="ship-note"></small></span></label>
+    </fieldset>
+    <fieldset class="bag-delivery bag-pay" hidden>
+      <legend>How would you like to pay?</legend>
+      <label><input type="radio" name="pay" value="stripe"> <span>{{ page.bag.card }}</span></label>
+      <label><input type="radio" name="pay" value="venmo"> <span>Venmo</span></label>
+      <label><input type="radio" name="pay" value="zelle"> <span>Zelle</span></label>
+      <label><input type="radio" name="pay" value="paypal"> <span>PayPal</span></label>
+    </fieldset>
+    <fieldset class="bag-buyer" hidden>
+      <legend>Your details</legend>
+      <label>Name <input name="name" autocomplete="name" maxlength="100" required></label>
+      <label>Mobile number <input name="phone" type="tel" autocomplete="tel" maxlength="30" required></label>
+      <label>Email <input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+      <fieldset class="buyer-address" hidden>
+        <legend class="visually-hidden">Shipping address</legend>
+        <label>Street address <input name="line1" autocomplete="address-line1" maxlength="200" required></label>
+        <label>Apartment or unit (optional) <input name="line2" autocomplete="address-line2" maxlength="200"></label>
+        <label>City <input name="city" autocomplete="address-level2" maxlength="100" required></label>
+        <label>State <input name="state" autocomplete="address-level1" maxlength="40" required></label>
+        <label>ZIP code <input name="postal_code" inputmode="numeric" autocomplete="postal-code" pattern="\d{5}(-\d{4})?" title="5 digits" required></label>
+      </fieldset>
+      <label>Note (optional) <input name="note" maxlength="255"></label>
+    </fieldset>
+    <dl class="bag-total" hidden></dl>
+    <button type="button" class="btn bag-checkout" data-stripe="{{ page.bag.button }}" disabled>{{ page.bag.button }}</button>
+    <p class="fine"><strong>Returns:</strong> {{ page.bag.returns }}</p>
+    <p class="fine">{{ page.bag.note if page.shop_service else page.bag.sample_note }}</p>
+    </div>
+    <p class="visually-hidden bag-status" role="status"></p>
+  </section>
+{% if not page.shop_service %}{# text sign-up waits for the texting service #}
+  <section class="overstock-panel" aria-labelledby="texts-title">
+    <h2 id="texts-title">{{ page.texts.title }}</h2>
+    <p>{{ page.texts.intro }}</p>
+    <label class="texts-label" for="texts-phone">Mobile number</label>
+    <input id="texts-phone" type="tel" autocomplete="tel" disabled>
+    <label class="texts-consent"><input type="checkbox" disabled> <span>{{ page.texts.consent }}</span></label>
+    <button type="button" class="btn" disabled>{{ page.texts.button }}</button>
+    <p class="fine">{{ page.texts.sample_note }}</p>
+  </section>
+{% endif %}
+</div>
+<dialog class="bag-picker" aria-labelledby="picker-title"></dialog>
+<script id="overstock-config" type="application/json">{{ {"service": page.shop_service, "samples": [] if page.shop_service else page.sample_items, "sample_delivery": page.sample_delivery, "sample_sales": [] if page.shop_service else page.sample_sales, "regular": page.regular, "root": root, "thanks": page.thanks} | tojson }}</script>
+<script src="{{ root }}assets/js/overstock.js" defer></script>
+{% endblock %}

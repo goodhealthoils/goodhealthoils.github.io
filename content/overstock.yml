@@ -1,0 +1,249 @@
+# Overstock page (/overstock/). It isn't in the menu (content/site.yml) or in search yet, so only people with the address see it.
+# This repository is public, so never put real inventory, client details or keys in this file.
+# Products, prices and what's left come from the private inventory app, through the shop service (gho-suite, shop-worker/).
+# Its address goes in shop_service. `python3 build.py --drafts` shows the sample items
+# below instead, and with shop_service empty the page isn't on the live site at all.
+shop_service: https://gho-shop.goodhealthoils-605921.workers.dev
+title: Overstock
+headline: Extras from my shelf, ready for a new home
+intro: These are products I have on hand and ready to share. When they're gone, they're gone!
+# The heading for regular overstock while a sale is running too.
+regular: More from My Shelf
+draft_note: "DRAFT PREVIEW: everything below is a sample. The items are not for sale, and no payment or phone number is collected."
+# Shown at the top while the shop uses Stripe's practice mode. Empty it when the shop opens.
+practice_note: "This page is being tested and isn't open yet. Please don't order here: nothing will be charged or shipped."
+steps:
+- Tap "Add to Bag" on anything you'd like.
+- Check out securely with your card.
+- I'll get your order ready and send you the details.
+# Every running sale is its own section, with one bag for all of them. They come from the Shop tab in the inventory app.
+sample_sales:
+- id: bogo
+  name: Buy One, Get One Free
+  note: Mix and match anything in this section.
+  bogo: choice
+- id: pairs
+  name: This Week's Pairs
+  note: ""
+  bogo: pairs
+  pairs:
+  - {buy_id: sample-pair-on-guard, free_id: sample-pair-on-guard-touch}
+  - {buy_id: sample-pair-breathe, free_id: sample-pair-breathe-touch}
+- id: holiday
+  name: Holiday 2026 Presale
+  note: To pre-order Holiday items, add them to your bag and I will order for you. I take payment ahead of time and ship to you after November 1, when the items become available. Shipping is $6.99 for the whole order, not per item.
+# Samples, with the same fields the shop service sends. These recreate Stephne's Holiday 2026 Presale, which has ended.
+# The others show both kinds of BOGO (`choice` and `pairs`), and how regular overstock looks beside them. Lavender is in two places on purpose.
+# `preorder` means it isn't on the shelf yet: any number can be ordered, and the text says when it ships.
+sample_items:
+- id: sample-advent-calendar
+  title: "Advent Calendar - 12 Days of Wellness"
+  sale_id: holiday
+  category: Holiday Favorites
+  photo: assets/img/promos/holiday-2026/advent-calendar.webp
+  price_cents: 12500
+  preorder: Pre-order, ships after November 1
+  description: "Message me if you want to know what's in the calendar! It's time for a new holiday tradition with the first-ever 12 Days of Wellness dōTERRA Advent Calendar! Each day reveals an exclusive essential oil, personal care product, or festive surprise, inviting you to pause for a moment and enjoy a daily wellness ritual. Beautifully packaged for premium holiday gifting and offering over $96 in retail savings, this limited-edition collectible offers a special way to treat yourself or share 12 days of natural discovery and delight with someone you love. The Advent Calendar includes full-sized and trial-sized products. Each Advent Calendar comes with the same products."
+  keywords: gift christmas 12 days oils personal care surprise
+- id: sample-lumist-holiday-joy
+  title: "Red Lumist Diffuser & Holiday Joy 15 mL"
+  sale_id: holiday
+  category: Holiday Favorites
+  photo: assets/img/promos/holiday-2026/lumist-holiday-joy.webp
+  price_cents: 5900
+  preorder: Pre-order, ships after November 1
+  description: "Welcome the warmth of the season with Holiday Joy® 15 mL and the Red Lumist™ Diffuser! This gift-ready set pairs a sleek, motion-activated diffuser with the warm, spicy-sweet aroma of Holiday Joy. The Lumist automatically releases a burst of scent as you enter the room, making it easy to create a cozy, inviting atmosphere. Featuring Wild Orange, Clove, Cassia, Siberian Fir, Frankincense, Benzoin, Ginger, Balsam Peru, and Cistus, Holiday Joy brings festive cheer to your home or office. Treat yourself this holiday season or share festive warmth with someone special."
+  keywords: diffuser gift set christmas spicy
+- id: sample-holiday-joy
+  title: "Holiday Joy 15 mL"
+  sale_id: holiday
+  category: Holiday Favorites
+  photo: assets/img/promos/holiday-2026/holiday-joy.webp
+  price_cents: 2850
+  preorder: Pre-order, ships after November 1
+  description: "Enjoy a welcoming atmosphere during holiday gatherings with Holiday Joy. Holiday Joy combines the warm, spicy-sweet aroma of CPTG Certified Pure Tested Grade® Wild Orange, Clove, and Cassia with crisp and airy Siberian Fir and Peru Balsam to freshen the air and fill your home with holiday magic. Diffuse Holiday Joy in every room so memories and traditions come to life. Inspire everyone around you by putting a drop of Holiday Joy on your coat or scarf for a festive personal fragrance. This holiday season, delight in friends and family, sparkling conversation, and Holiday Joy."
+  keywords: oil blend christmas spicy orange clove diffuse
+- id: sample-holiday-peace
+  title: "Holiday Peace 15 mL"
+  sale_id: holiday
+  category: Holiday Favorites
+  photo: assets/img/promos/holiday-2026/holiday-peace.webp
+  price_cents: 2850
+  preorder: Pre-order, ships after November 1
+  description: "The grounding, calming aroma of Holiday Peace features CPTG Certified Pure Tested Grade® essential oils reminiscent of wintertime traditions. Siberian, Douglas, and Himalayan Fir are complemented by Grapefruit, Frankincense, and Vetiver, filling the air with an elusive, calming aroma during the busy holiday season. Diffuse Holiday Peace or apply it topically during family gatherings and seasonal prep to keep the atmosphere peaceful and merry."
+  keywords: oil blend christmas calm fir tree diffuse
+- id: sample-winterberry
+  title: "Winterberry 15 mL"
+  sale_id: holiday
+  category: Holiday Favorites
+  photo: assets/img/promos/holiday-2026/winterberry.webp
+  price_cents: 3200
+  preorder: Pre-order, ships after November 1
+  description: "Winterberry is a warm and spicy essential oil blend that captures the magic of the season in every drop. Infused with a playful touch of holiday charm, this enchanting blend opens with bright, cheerful top notes and unfolds into a heart of cozy spices, layered with delicate hints of sugared berry essence. A creamy, woodsy base adds depth and elegance, grounding the scent like a quiet winter forest. Perfect for creating a festive atmosphere or adding a comforting touch to everyday moments, Winterberry fills your space with nostalgic charm and the comforting glow of the season."
+  keywords: oil blend christmas berry spice cozy diffuse
+- id: sample-yule-log
+  title: "Yule Log 15 mL"
+  sale_id: holiday
+  category: Holiday Favorites
+  photo: assets/img/promos/holiday-2026/yule-log.webp
+  price_cents: 3800
+  preorder: Pre-order, ships after November 1
+  description: "The ancient practice of burning the yule log can be traced back to European and Nordic traditions centered around the winter solstice, the longest night of the year. Many stories and beliefs surround this custom. In all of them, the yule log brings people together as a source of warmth and a symbol of hope. Yule Log is the quintessential essential oil blend of holiday togetherness. With rich timbers, including CPTG Certified Pure Tested Grade® Cedarwood, Siam Wood, Sandalwood, and Nootka essential oils and warm Labdanum and Cistus extracts, Yule Log Inviting Blend captures the celebratory tradition of lighting a special seasonal fire. Diffuse Yule Log essential oil blend to fill your home with an enchanting appeal all winter."
+  keywords: oil blend christmas woodsy fire cozy diffuse
+- id: sample-vanilla-dream-hand-cream
+  title: "Vanilla Dream Restorative Hand Cream (2.5 oz)"
+  sale_id: holiday
+  category: Holiday Favorites
+  photo: assets/img/promos/holiday-2026/vanilla-dream-hand-cream.webp
+  price_cents: 1450
+  preorder: Pre-order, ships after November 1
+  description: "Indulge your skin with the transformative luxury of Vanilla Dream Restorative Hand Cream. This deeply moisturizing formula includes shea butter to nourish and soften the skin, leaving your hands smooth, soft, and beautifully cared for. The rich, non-greasy texture absorbs into the skin quickly, delivering soothing hydration with every use. Packaged in a convenient squeeze tube, it's perfect for daily use at home or on the go."
+  keywords: hands lotion skin soft shea
+- id: sample-mini-stick-trio
+  title: "Mini Stick Trio"
+  sale_id: holiday
+  category: Holiday Favorites
+  photo: assets/img/promos/holiday-2026/mini-stick-trio.webp
+  price_cents: 4800
+  preorder: Pre-order, ships after November 1
+  description: "Experience three powerful dōTERRA products anytime, anywhere with the Mini Stick Trio. This kit features miniature versions of Deep Blue® Stick, Frankincense Stick + Naio, and dōTERRA Serenity® Stick + Valerian. Deep Blue Stick provides cooling relief from minor aches and pains. Frankincense Stick + Naio promotes the look of renewed and revived skin. dōTERRA Serenity Stick helps you unwind and prepare for a restful night's sleep. Use these sticks on their own or layer them together to support overall well-being. Designed in a travel-friendly size, they're easy to keep on hand, wherever your day takes you."
+  keywords: deep blue frankincense serenity travel roll stick
+- id: sample-pink-sand-lip-oil
+  title: "Pink Sand Lip Oil (8 mL)"
+  sale_id: holiday
+  category: Holiday Favorites
+  photo: assets/img/promos/holiday-2026/pink-sand-lip-oil.webp
+  price_cents: 1650
+  preorder: Pre-order, ships after November 1
+  description: "Ultra-hydrating Pink Sand Lip Oil delivers a silky, glass-like shine with a hint of nude-pink flush - the kind of finish that looks like your lips, just better. Featuring dōTERRA essential oils with a peptide and hyaluronic acid blend, it locks in moisture, supports fuller-looking lips, and leaves them looking soft and smooth from the first swipe."
+  keywords: lips gloss shine makeup
+- id: sample-lemon-lime-drops
+  title: "Lemon-Lime Drops"
+  sale_id: holiday
+  category: Holiday Favorites
+  photo: assets/img/promos/holiday-2026/lemon-lime-drops.webp
+  price_cents: 1450
+  preorder: Pre-order, ships after November 1
+  description: "Add a burst of brightness to your day with Lemon-Lime Drops. Infused with CPTG Lemon and Lime essential oils, these individually wrapped treats deliver a fresh, citrusy flavor. Made with simple ingredients, they're perfect for gifting, sharing or keeping on hand for a flavorful pick-me-up."
+  keywords: candy citrus treat gift
+- id: sample-cinnamon-drops
+  title: "Cinnamon Drops"
+  sale_id: holiday
+  category: Holiday Favorites
+  photo: assets/img/promos/holiday-2026/cinnamon-drops.webp
+  price_cents: 1450
+  preorder: Pre-order, ships after November 1
+  description: "Nothing captures the season like the warm spice of Cinnamon. Cinnamon Drops deliver a smooth, comforting burst of cinnamon flavor. Made with just 3 simple ingredients - organic cane sugar, organic brown rice syrup, and Cinnamon Bark essential oil - they're a clean, flavorful treat."
+  keywords: candy spice treat gift
+- id: sample-bogo-lavender
+  title: "Lavender 15 mL"
+  sale_id: bogo
+  category: Essential Oils
+  photo: assets/img/shop/16.webp
+  price_cents: 2900
+  available: 4
+  description: ""
+  keywords: calm sleep relax skin
+- id: sample-bogo-wild-orange
+  title: "Wild Orange 15 mL"
+  sale_id: bogo
+  category: Essential Oils
+  photo: assets/img/shop/17.webp
+  price_cents: 1300
+  available: 6
+  description: ""
+  keywords: citrus uplifting happy
+- id: sample-bogo-balance
+  title: "Balance 15 mL"
+  sale_id: bogo
+  category: Essential Oils
+  photo: assets/img/shop/18.webp
+  price_cents: 2600
+  available: 3
+  description: ""
+  keywords: grounding calm
+- id: sample-lavender
+  title: "Lavender 15 mL"
+  category: Essential Oils
+  photo: assets/img/shop/16.webp
+  price_cents: 2900
+  available: 2
+  description: ""
+  keywords: calm sleep relax skin
+- id: sample-dish-soap
+  title: "abōde Liquid Dish Soap - 16 oz"
+  category: Clean Living
+  photo: assets/img/shop/05.webp
+  price_cents: 1300
+  available: 5
+  description: ""
+  keywords: kitchen clean dishes
+- id: sample-breathe
+  title: "Breathe 15 mL"
+  category: Essential Oils
+  photo: assets/img/shop/10.webp
+  price_cents: 2900
+  available: 0
+  description: ""
+  keywords: fresh air seasonal
+- id: sample-pair-on-guard
+  title: "On Guard 15 mL"
+  sale_id: pairs
+  category: Essential Oils
+  photo: assets/img/shop/24.webp
+  price_cents: 3900
+  available: 3
+  description: ""
+  keywords: fresh air seasonal
+- id: sample-pair-on-guard-touch
+  title: "On Guard Touch 10 mL"
+  sale_id: pairs
+  category: Essential Oils
+  photo: assets/img/shop/on-guard-touch.webp
+  price_cents: 2700
+  available: 3
+  description: ""
+  keywords: fresh air seasonal
+- id: sample-pair-breathe
+  title: "Breathe 15 mL"
+  sale_id: pairs
+  category: Essential Oils
+  photo: assets/img/shop/26.webp
+  price_cents: 2900
+  available: 2
+  description: ""
+  keywords: fresh air seasonal
+- id: sample-pair-breathe-touch
+  title: "Breathe Touch 10 mL"
+  sale_id: pairs
+  category: Essential Oils
+  photo: assets/img/shop/breathe-touch.webp
+  price_cents: 2050
+  available: 4
+  description: ""
+  keywords: fresh air seasonal
+# Delivery for the samples. In the finished shop these come from the Shop tab in the inventory app.
+sample_delivery:
+  pickup: true
+  pickup_note: I'll text you to set a time.
+  ship: true
+  ship_cents: 699
+  ship_extra_cents: 0
+thanks: Thank you! Your order is in, and Stripe will email your receipt. I'll be in touch when it's ready.
+bag:
+  title: Your Bag
+  empty: Your bag is empty. Tap "Add to Bag" on anything you'd like.
+  button: Check Out with Stripe
+  card: Card, Apple Pay, Google Pay or Cash App
+  note: Cards are paid on Stripe's own secure page.
+  returns: You can return an item within 30 days. You pay the shipping to send it back.
+  sample_note: "Not connected yet. In the finished shop, this button opens Stripe's own secure payment page, so card numbers never touch this website."
+texts:
+  title: Want a text when I add something new?
+  intro: Leave your mobile number and I'll text you when fresh overstock goes up.
+  consent: >-
+    Yes, please send me recurring marketing texts from Good Health Oils about overstock products at the number above.
+    Consent is not a condition of purchase. Message frequency varies. Message and data rates may apply.
+    Reply STOP to stop or HELP for help.
+  button: Text Me
+  sample_note: "Not connected yet. The finished form will also link to your texting terms and privacy policy."
