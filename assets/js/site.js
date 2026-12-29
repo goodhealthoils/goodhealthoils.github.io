@@ -37,11 +37,15 @@ document.querySelectorAll('.yt[data-yt]').forEach(a => a.addEventListener('click
   const q = document.querySelector('.page-search input');
   if (!q) return;
   const clear = document.querySelector('.learn-clear'), count = document.querySelector('.learn-count'),
-        none = document.querySelector('.learn-none'), items = [...document.querySelectorAll('.searchable')],
-        sections = [...document.querySelectorAll('.search-section')];
+        none = document.querySelector('.learn-none');
+  let items, sections;
   const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  items.forEach(el => { el._text = norm(el.textContent + ' ' + (el.dataset.keywords || '')); });
-  sections.forEach(s => { s._text = norm(s.querySelector('h2')?.textContent || ''); });
+  const collect = () => {
+    items = [...document.querySelectorAll('.searchable')]; sections = [...document.querySelectorAll('.search-section')];
+    items.forEach(el => { el._text = norm(el.textContent + ' ' + (el.dataset.keywords || '')); });
+    sections.forEach(s => { s._text = norm(s.querySelector('h2')?.textContent || ''); });
+  };
+  collect();
   const run = () => {
     const words = norm(q.value).trim().split(/\s+/).filter(Boolean);
     clear.hidden = !words.length;
@@ -56,6 +60,7 @@ document.querySelectorAll('.yt[data-yt]').forEach(a => a.addEventListener('click
     count.textContent = words.length ? (shown ? `${shown} result${shown === 1 ? '' : 's'} for "${q.value.trim()}"` : '') : '';
   };
   q.addEventListener('input', run);
+  document.addEventListener('cards-changed', () => { collect(); run(); });   // the Overstock page draws its own cards
   q.addEventListener('keydown', e => { if (e.key === 'Escape') { q.value = ''; run(); } });
   clear.addEventListener('click', () => { q.value = ''; run(); q.focus(); });
   const pre = new URLSearchParams(location.search).get('q');
