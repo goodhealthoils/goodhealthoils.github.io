@@ -21,6 +21,8 @@
 <p class="wrap learn-none" hidden>Nothing on the shelf matches that right now. <a href="{{ site.links.ask }}" target="_blank" rel="noopener">Ask me</a> - I'm happy to help you find it!</p>
 <div class="wrap overstock-panels">
   <section class="overstock-panel" id="bag" aria-labelledby="bag-title">
+    <div class="bag-owed" tabindex="-1" hidden></div>
+    <div class="bag-open">
     <h2 id="bag-title">{{ page.bag.title }}</h2>
     <p class="bag-empty">{{ page.bag.empty }}</p>
     <ul class="bag-list" hidden></ul>
@@ -29,9 +31,31 @@
       <label><input type="radio" name="delivery" value="pickup"> <span>Pick it up <small class="pickup-note"></small></span></label>
       <label><input type="radio" name="delivery" value="ship"> <span>Ship it to me <small class="ship-note"></small></span></label>
     </fieldset>
+    <fieldset class="bag-delivery bag-pay" hidden>
+      <legend>How would you like to pay?</legend>
+      <label><input type="radio" name="pay" value="stripe"> <span>{{ page.bag.card }}</span></label>
+      <label><input type="radio" name="pay" value="venmo"> <span>Venmo</span></label>
+      <label><input type="radio" name="pay" value="zelle"> <span>Zelle</span></label>
+    </fieldset>
+    <fieldset class="bag-buyer" hidden>
+      <legend>Your details</legend>
+      <label>Name <input name="name" autocomplete="name" maxlength="100" required></label>
+      <label>Mobile number <input name="phone" type="tel" autocomplete="tel" maxlength="30" required></label>
+      <label>Email <input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+      <fieldset class="buyer-address" hidden>
+        <legend class="visually-hidden">Shipping address</legend>
+        <label>Street address <input name="line1" autocomplete="address-line1" maxlength="200" required></label>
+        <label>Apartment or unit (optional) <input name="line2" autocomplete="address-line2" maxlength="200"></label>
+        <label>City <input name="city" autocomplete="address-level2" maxlength="100" required></label>
+        <label>State <input name="state" autocomplete="address-level1" maxlength="40" required></label>
+        <label>ZIP code <input name="postal_code" inputmode="numeric" autocomplete="postal-code" pattern="\d{5}(-\d{4})?" title="5 digits" required></label>
+      </fieldset>
+      <label>Note (optional) <input name="note" maxlength="255"></label>
+    </fieldset>
     <dl class="bag-total" hidden></dl>
-    <button type="button" class="btn bag-checkout" disabled>{{ page.bag.button }}</button>
+    <button type="button" class="btn bag-checkout" data-stripe="{{ page.bag.button }}" disabled>{{ page.bag.button }}</button>
     <p class="fine">{{ page.bag.note if page.shop_service else page.bag.sample_note }}</p>
+    </div>
     <p class="visually-hidden bag-status" role="status"></p>
   </section>
 {% if not page.shop_service %}{# text sign-up waits for the texting service #}

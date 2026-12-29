@@ -119,7 +119,8 @@ bag:
   title: Your Bag
   empty: Your bag is empty. Tap "Add to Bag" on anything you'd like.
   button: Check Out with Stripe
-  note: You'll pay on Stripe's own secure page.
+  card: Card, Apple Pay, Google Pay or Cash App
+  note: Cards are paid on Stripe's own secure page.
   sample_note: "Not connected yet. In the finished shop, this button opens Stripe's own secure payment page, so card numbers never touch this website."
 texts:
   title: Want a text when I add something new?

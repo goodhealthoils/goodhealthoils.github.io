@@ -366,6 +366,11 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 .overstock-panel{background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow);padding:26px 28px}
 .overstock-panel .btn{font:700 1rem var(--sans)} .overstock-panel .btn:disabled{opacity:.55;transform:none;background:var(--plum)}
 .card-price .was { font-weight: 400; opacity: .8; margin-right: .3em; }
+.bag-buyer, .buyer-address { border: 0; padding: 0; margin: 14px 0 0; min-width: 0; }
+.bag-buyer[hidden], .buyer-address[hidden], .bag-owed[hidden], .bag-open[hidden] { display: none; }
+.bag-buyer legend { font-weight: 700; padding: 0; } .bag-buyer label { display: block; margin-top: 10px; font-weight: 600; }
+.bag-buyer input { display: block; width: 100%; box-sizing: border-box; font: inherit; padding: 10px 12px; margin-top: 4px; border: 1px solid #756e85; border-radius: 10px; }
+.bag-owed .gho-link { display: block; margin-top: 14px; } .bag-owed dd { overflow-wrap: anywhere; text-align: right; }
 .shop-offer { font-weight: 700; margin-top: .6em; }
 .bag-delivery{border:0;padding:0;margin:18px 0 0} .bag-delivery legend{font-weight:700;padding:0;margin-bottom:6px}
 .bag-delivery label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer} .bag-delivery label[hidden]{display:none} .bag-delivery input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--plum);flex:none} .bag-delivery small{display:block;font-size:.95rem}
