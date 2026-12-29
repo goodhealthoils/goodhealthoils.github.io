@@ -71,6 +71,7 @@
   </section>
 {% endif %}
 </div>
+<dialog class="bag-picker" aria-labelledby="picker-title"></dialog>
 <script id="overstock-config" type="application/json">{{ {"service": page.shop_service, "samples": page.sample_items, "sample_delivery": page.sample_delivery, "sample_sales": page.sample_sales, "regular": page.regular, "root": root, "thanks": page.thanks} | tojson }}</script>
 <script src="{{ root }}assets/js/overstock.js" defer></script>
 {% endblock %}

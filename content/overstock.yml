@@ -19,13 +19,19 @@ sample_sales:
 - id: bogo
   name: Buy One, Get One Free
   note: Mix and match anything in this section.
-  buy_qty: 1
-  get_qty: 1
+  bogo: choice
+- id: pairs
+  name: This Week's Pairs
+  note: ""
+  bogo: pairs
+  pairs:
+  - {buy_id: sample-pair-on-guard, free_id: sample-pair-on-guard-touch}
+  - {buy_id: sample-pair-breathe, free_id: sample-pair-breathe-touch}
 - id: holiday
   name: Holiday 2026 Presale
   note: To pre-order Holiday items, add them to your bag and I will order for you. I take payment ahead of time and ship to you after November 1, when the items become available. Shipping is $6.99 for the whole order, not per item, and tax is based on your local area.
 # Samples, with the same fields the shop service sends. These recreate Stephne's Holiday 2026 Presale, which has ended.
-# The others show how a second sale and regular overstock look beside it. Lavender is in two places on purpose.
+# The others show both kinds of BOGO (`choice` and `pairs`), and how regular overstock looks beside them. Lavender is in two places on purpose.
 # `preorder` means it isn't on the shelf yet: any number can be ordered, and the text says when it ships.
 sample_items:
 - id: sample-advent-calendar
@@ -176,6 +182,42 @@ sample_items:
   photo: assets/img/shop/10.webp
   price_cents: 2900
   available: 0
+  description: ""
+  keywords: fresh air seasonal
+- id: sample-pair-on-guard
+  title: "On Guard 15 mL"
+  sale_id: pairs
+  category: Essential Oils
+  photo: assets/img/shop/24.webp
+  price_cents: 3900
+  available: 3
+  description: ""
+  keywords: fresh air seasonal
+- id: sample-pair-on-guard-touch
+  title: "On Guard Touch 10 mL"
+  sale_id: pairs
+  category: Essential Oils
+  photo: assets/img/shop/on-guard-touch.webp
+  price_cents: 2700
+  available: 3
+  description: ""
+  keywords: fresh air seasonal
+- id: sample-pair-breathe
+  title: "Breathe 15 mL"
+  sale_id: pairs
+  category: Essential Oils
+  photo: assets/img/shop/26.webp
+  price_cents: 2900
+  available: 2
+  description: ""
+  keywords: fresh air seasonal
+- id: sample-pair-breathe-touch
+  title: "Breathe Touch 10 mL"
+  sale_id: pairs
+  category: Essential Oils
+  photo: assets/img/shop/breathe-touch.webp
+  price_cents: 2050
+  available: 4
   description: ""
   keywords: fresh air seasonal
 # Delivery for the samples. In the finished shop these come from the Shop tab in the inventory app.
