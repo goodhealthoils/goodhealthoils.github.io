@@ -229,7 +229,11 @@ sample_delivery:
   ship: true
   ship_cents: 699
   ship_extra_cents: 0
-thanks: Thank you! Your order is in, and Stripe will email your receipt. I'll be in touch when it's ready.
+# The popup after someone pays. Venmo, Zelle and PayPal buyers see thanks_direct after tapping "I've Paid".
+thanks_title: Thank You!
+thanks_direct: Your order is in. I'll check for your payment and be in touch.
+thanks_button: Close
+thanks: Your order is in, and Stripe will email your receipt. I'll be in touch when it's ready.
 bag:
   title: Your Bag
   empty: Your bag is empty. Tap "Add to Bag" on anything you'd like.
