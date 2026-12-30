@@ -10,8 +10,8 @@ intro: These are products I have on hand and ready to share. When they're gone, 
 # The heading for regular overstock while a sale is running too.
 regular: More from My Shelf
 draft_note: "DRAFT PREVIEW: everything below is a sample. The items are not for sale, and no payment or phone number is collected."
-# Shown at the top while the shop uses Stripe's practice mode. Empty it when the shop opens.
-practice_note: "This page is being tested and isn't open yet. Please don't order here: nothing will be charged or shipped."
+# Shown at the top until the shop opens. Then empty it.
+practice_note: "This page is being tested and isn't open yet. Please don't order here."
 steps:
 - Tap "Add to Bag" on anything you'd like.
 - Check out securely with your card.
