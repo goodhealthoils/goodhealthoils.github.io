@@ -29,6 +29,7 @@
     <nav id="site-nav" class="site-nav" aria-label="Main menu">
       {% for n in site.nav %}<a href="{{ root }}{{ n.url.lstrip('/') }}"{% if current == n.url %} aria-current="page"{% endif %}>{{ n.label }}</a>{% endfor %}
     </nav>
+    <a class="badge header-badge" href="{{ site.links.certified_badge }}" target="_blank" rel="noopener"><img src="{{ root }}assets/img/brand/certified-site.webp" alt="dōTERRA certified site" width="44" height="44"></a>
   </div>
 {% set b = current_bogo %}
 {% if b and b.start and current != '/bogo/' %}
