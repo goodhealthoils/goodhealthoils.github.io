@@ -3,7 +3,7 @@
 (() => {
   const configEl = document.getElementById('overstock-config');
   if (!configEl) return;
-  const { service, samples, sample_delivery, sample_sales, regular, root, thanks } = JSON.parse(configEl.textContent);
+  const { service, samples, sample_delivery, sample_sales, regular, root, thanks, thanks_direct } = JSON.parse(configEl.textContent);
   const $ = sel => document.querySelector(sel);
   const shelf = $('#overstock-items'), message = $('.overstock-message'), list = $('.bag-list'), empty = $('.bag-empty'),
         total = $('.bag-open .bag-total'), ways = $('.bag-delivery:not(.bag-pay)'), pay = $('.bag-checkout'), status = $('.bag-status'), jump = $('.shop-jump'), picker = $('.bag-picker'),
@@ -11,6 +11,7 @@
   const KEY = 'gho-overstock-bag', ORDER = 'gho-overstock-order', OWED = 'gho-overstock-owed';
   const WAY = { venmo: 'Venmo', zelle: 'Zelle', paypal: 'PayPal' };
   const money = cents => '$' + (cents / 100).toFixed(2);
+  const thank = text => { const box = $('.bag-thanks'); $('#thanks-text').textContent = text; if (!box.open) box.showModal(); };
   const say = text => { message.textContent = text; message.hidden = !text; };
   // textContent, never innerHTML: names and descriptions are typed in by people.
   const make = (tag, className, text) => {
@@ -244,7 +245,7 @@
         ...(owing.says_paid ? [make('p', '', "I'll check for your payment and be in touch about your order.")]
           : [make('p', '', `Your order is saved. I'm holding your items until ${until}.`), facts,
             make('p', 'fine', `Open ${name}, send the payment, then come back and tap the button.`),
-            button("I've Paid", 'btn', ask('/order', { says_paid: true }, fresh => { owing = fresh; drawOwed(); owed.focus(); })),
+            button("I've Paid", 'btn', ask('/order', { says_paid: true }, fresh => { owing = fresh; drawOwed(); owed.focus(); thank(thanks_direct); })),
             button('Cancel this order', 'gho-link', ask('/cancel', {}, close))]));
       if (owing.says_paid) owed.append(facts, button('Shop for more', 'btn', () => close().catch(() => {})));
     }
@@ -320,7 +321,7 @@
   window.addEventListener('pageshow', e => { if (e.persisted) load().catch(() => {}); });
   if (new URLSearchParams(location.search).get('order') === 'thanks') {
     bag.clear(); save(); keepOrder(null);
-    say(thanks);
+    thank(thanks);
     history.replaceState(null, '', location.pathname);
   }
   load().then(() => { if (!items.length) say(message.textContent || 'The shelf is empty right now. Please check back soon!'); })

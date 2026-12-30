@@ -73,6 +73,11 @@
 {% endif %}
 </div>
 <dialog class="bag-picker" aria-labelledby="picker-title"></dialog>
-<script id="overstock-config" type="application/json">{{ {"service": page.shop_service, "samples": [] if page.shop_service else page.sample_items, "sample_delivery": page.sample_delivery, "sample_sales": [] if page.shop_service else page.sample_sales, "regular": page.regular, "root": root, "thanks": page.thanks} | tojson }}</script>
+<dialog class="bag-picker bag-thanks" aria-labelledby="thanks-title" aria-describedby="thanks-text">
+  <h2 id="thanks-title">{{ page.thanks_title }}</h2>
+  <p id="thanks-text"></p>
+  <form method="dialog"><button class="btn" autofocus>{{ page.thanks_button }}</button></form>
+</dialog>
+<script id="overstock-config" type="application/json">{{ {"service": page.shop_service, "samples": [] if page.shop_service else page.sample_items, "sample_delivery": page.sample_delivery, "sample_sales": [] if page.shop_service else page.sample_sales, "regular": page.regular, "root": root, "thanks": page.thanks, "thanks_direct": page.thanks_direct} | tojson }}</script>
 <script src="{{ root }}assets/js/overstock.js" defer></script>
 {% endblock %}
