@@ -3,7 +3,7 @@
 slug: 2026-12-monthly
 type: monthly
 month: December 2026
-show_on_home: true
+show_on_home: false
 banner:                      # wide banner at the top of the promotions section
   image: assets/img/promos/2026-12/banner.webp
   alt: "December Promotions: hands holding dōTERRA Frankincense 15 mL beside Breathe 5 mL and a white bell ornament, with cozy blankets and books."

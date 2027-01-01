@@ -1,56 +1,50 @@
 # Monthly newsletter page. Each month: set title, replace pages (tall images, top to bottom), and the optional PDF.
-# Source: doTERRA Digital Marketing Kit > -Monthly Promotions- > Monthly Materials > "<Month> <Year>-Printable Newsletter" PDF.
-title: December 2026 Newsletter
-pdf: assets/docs/newsletter-2026-12.pdf
+# Source: doTERRA Digital Marketing Kit > January Promotions > Monthly Materials > "January-Printable Newsletter-US-English-2027" PDF.
+title: January 2027 Newsletter
+pdf: assets/docs/newsletter-2027-01.pdf
 pages:
-  - {image: assets/img/newsletter/2026-12/page-1.webp, url: "https://www.doterra.com/US/en/promotions?OwnerID=88739"}
-  - {image: assets/img/newsletter/2026-12/page-2.webp, url: "https://www.doterra.com/US/en/promotions?OwnerID=88739"}
+  - {image: assets/img/newsletter/2027-01/page-1.webp, url: "https://www.doterra.com/US/en/promotions?OwnerID=88739"}
+  - {image: assets/img/newsletter/2027-01/page-2.webp, url: "https://www.doterra.com/US/en/promotions?OwnerID=88739"}
 # Text version of the newsletter (accessibility). Shown under the images in a "Read this newsletter as text" link.
 # Update it every month with everything the newsletter pages say.
 text:
-  - heading: "Product of the Month: dōTERRA Breathe + Exclusive Gift"
+  - heading: "Product of the Month: Motivate 5 mL"
     paragraphs:
-      - Get dōTERRA Breathe 5 mL PLUS a festive bell ornament for FREE December 1-15 with a 125 PV Rewards order, or anytime this month with a Foundational Wellness Bundle purchase on dōTERRA Rewards. Available while supplies last.
-      - "Combined retail value: $21.33"
+      - Get dōTERRA Motivate 5 mL for FREE January 1-15 with a 125 PV Rewards order, or anytime this month with a Foundational Wellness Bundle purchase on dōTERRA Rewards. Available while supplies last.
+      - "$32.00 retail value!"
       - "3 ways to use:"
     bullets:
-      - Dilute with a carrier oil and rub on your chest or feet for a cooling sensation.
-      - Diffuse during seasonal shifts, after long days indoors, or while traveling.
-      - Place a drop in your palms and inhale at bedtime as part of a restful routine.
-  - heading: "200 PV Promo: Frankincense 15 mL"
+      - Apply to the bottoms of the feet to jumpstart the day.
+      - Place 2-3 drops in a diffuser while working on a project to create a motivating space.
+      - Apply to the pulse points before exercising.
+  - heading: "New Year, New Energy"
+  - heading: "The Starting Point: Foundational Wellness Bundle"
     paragraphs:
-      - A timeless gift. Get Frankincense for FREE with any 200 PV order in December and fill your home with its warm, resinous aroma! Available while supplies last.
-      - "Retail value: $105.33"
-      - "Benefits:"
-    bullets:
-      - Creates a centering aroma during reflection or meditation.
-      - Supports overall well-being, including mood, sleep, and movement, when ingested.*
-      - Supports a healthy inflammatory response when taken internally.*
-  - heading: "Limited-Time Offer: dōTERRA Holiday Collection"
+      - It all starts here with VMG+, EO Mega+, and dōTERRA PB Restore. The Foundational Wellness Bundle is the easiest way to build a daily routine that sets anyone up for wellness success!
+      - "Foundational Wellness Bundle (item 60230014, 1 kit): Wholesale $149.50, PV 125."
+  - heading: "The Next Step: Metabolic Health Bundle"
     paragraphs:
-      - There's still time for a Season of Wōnder! Enjoy festive favorites like Holiday Joy 15 mL and Vanilla Dream Restorative Hand Cream. Plus, discover new products like the Mini Stick Trio and Pink Sand Lip Oil! Limit of 10 per product per account. Available while supplies last.
-  - heading: "Limited-Time Offer: Midnight Forest 15 mL"
+      - The Metabolic Health Bundle offers targeted metabolic support in one simple system that's designed to work with your body, not against it.*
+      - "Metabolic Health Bundle (item 60234514, 1 kit): Wholesale $75.00, PV 60."
+  - heading: "DIY: Motivate Clothing Mist"
     paragraphs:
-      - Experience Midnight Forest and its fresh, woody aroma before it's gone. Available while supplies last.
-      - "Midnight Forest 15 mL (item 60222194): Wholesale $44.00, PV 44."
-  - heading: "DIY: dōTERRA Breathe Bath Salts"
-    paragraphs:
-      - "Ingredients: 1 cup Epsom salts, ½ cup sea salt, 10 drops dōTERRA Breathe. (dōTERRA Breathe 15 mL, item 60200190: Wholesale $29.00, PV 29.)"
+      - "Ingredients: a 2-ounce glass spray bottle, 1 tablespoon witch hazel, 3 tablespoons distilled water, and 10 drops dōTERRA Motivate. (dōTERRA Motivate 5 mL, item 60218764: Wholesale $24.00, PV 24.)"
       - "Instructions:"
     bullets:
-      - Combine the Epsom salts and sea salt in a glass bowl.
-      - Add the dōTERRA Breathe drops and stir until thoroughly combined.
-      - Allow the mixture to air-dry before transferring it to a glass jar with a lid.
-      - To use, add ¼ to ½ cup to warm running bathwater.
-      - Soak while enjoying the fresh, invigorating aroma.
-  - heading: "Your Choice Matters: Cardamom, a key ingredient in dōTERRA Breathe"
+      - In the glass spray bottle, add the witch hazel and drops of dōTERRA Motivate, then swirl.
+      - Top off with distilled water (about 3 tablespoons) and cap.
+      - Shake before each use, then spritz on a jacket collar or scarf daily for an aromatic motivational cue.
+  - paragraphs:
+      - The mist has no preservative, so make a fresh batch every other week. Keep it away from your eyes and face.
+  - heading: "Impact Snapshot: Peppermint, a key ingredient in dōTERRA Motivate"
     paragraphs:
-      - When you choose Cardamom, a key ingredient in dōTERRA Breathe, you're helping support reforestation efforts, organic cultivation practices, and harvesting communities in Guatemala.
-      - "Cardamom 5 mL (item 49350001): Wholesale $31.00, PV 31."
+      - "Origin: United States and India."
+      - "Your choice matters: when you choose dōTERRA Motivate, you're supporting the responsible sourcing of Peppermint, one of its key ingredients, and helping create income opportunities for farming families."
+      - "Peppermint 15 mL (item 30190001): Wholesale $26.00, PV 26."
     bullets:
-      - More than 22,000 trees have been planted to help restore ecosystems and protect water sources.
-      - Approximately 180 hectares are cultivated using organic practices, such as composting and natural fertilizers.
-      - Farmers receive biweekly training in growing and harvesting to improve crop quality and quantity, and ultimately their earning potential.
+      - "2 countries, 1 unique oil: dōTERRA sources Peppermint oil from growers in both the United States and India to create a distinctive essential oil."
+      - "Additional farmer income: Indian farmers grow peppermint between food-crop seasons, giving them an additional opportunity to earn income from their land."
+      - "Quality at the source: partner collection centers test quality onsite to ensure purity before the essential oil moves further through the supply chain."
   - heading: To order
     paragraphs:
       - "Contact your dōTERRA representative or call (800) 411-8151 and select option 9 (Monday-Friday, 9:00 a.m.-5:00 p.m. MT)."

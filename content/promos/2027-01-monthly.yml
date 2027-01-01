@@ -1,0 +1,97 @@
+# MONTHLY promotions (Product of the Month + regular offers). One file per month.
+# Sources: doTERRA Digital Marketing Kit > January Promotions (Product of the Month, New Member, Monthly Materials:
+# January 2027 Printable Newsletter) and Limited Time Offers folders. doterra.com/US/en/promotions was blocked by its
+# bot checker on Jan 1, 2027, so offer wording comes from the DMK newsletter and graphics.
+slug: 2027-01-monthly
+type: monthly
+month: January 2027
+show_on_home: true
+banner:                      # wide banner at the top of the promotions section
+  image: assets/img/promos/2027-01/banner.webp
+  alt: "January Promotions: hands holding a bottle of dōTERRA Motivate Encouraging Blend 5 mL."
+  url: https://www.doterra.com/US/en/promotions?OwnerID=88739
+banner_options:              # the 3 style choices shown at /promos/<slug>/banner-options/
+  - {label: A, image: assets/img/promos/2027-01/banner-option-a.webp, note: "Soft and elegant - script \"January Promotions\" with hands holding Motivate (DMK)"}
+  - {label: B, image: assets/img/promos/2027-01/banner-option-b.webp, note: "Bright and fresh - \"Start 2027 Motivated\" with Motivate, rosemary, mint and orange peel (DMK)"}
+  - {label: C, image: assets/img/promos/2027-01/banner-option-c.webp, note: "Light and airy - \"Hello January\" with a woman enjoying Motivate beside pink tulips (DMK)"}
+intro: A new year is a fresh start! Step into January feeling encouraged, energized and ready for what's ahead.
+items:                       # one picture card per promotion; picture opens url in a new tab
+  - title: FREE Motivate 5 mL
+    alt: "Product of the Month: dōTERRA Motivate Encouraging Blend 5 mL lying on a cream background with rosemary, mint leaves and orange peel."
+    subtitle: FREE with a 125 PV Rewards order, Jan 1-15
+    image: assets/img/promos/2027-01/motivate-pom.webp
+    url: https://www.doterra.com/US/en/promotions?OwnerID=88739
+    price: "$32.00 retail value"
+    text: >-
+      Start the year with confidence! Get dōTERRA Motivate 5 mL FREE when your 125 PV Rewards order processes
+      January 1-15, or anytime this month with a Foundational Wellness Bundle purchase on dōTERRA Rewards. Available
+      while supplies last.
+  - title: Foundational Wellness Bundle
+    alt: "Foundational Wellness Bundle: dōTERRA VMG+ box and stick pack, EO Mega+ and PB Restore bottles. Wholesale $149.50, 125 PV."
+    subtitle: The starting point - plus FREE Motivate all month on Rewards
+    image: assets/img/promos/2027-01/foundational-wellness-bundle.webp
+    url: https://www.doterra.com/US/en/p/foundational-wellness-bundle?OwnerID=88739
+    price: "Wholesale $149.50 (125 PV)"
+    text: >-
+      New year, new energy! It all starts here with VMG+, EO Mega+ and dōTERRA PB Restore. The Foundational Wellness
+      Bundle is the easiest way to build a daily routine that sets you up for wellness success. Buy it on dōTERRA
+      Rewards anytime in January and get Motivate 5 mL FREE.
+  - title: Metabolic Health Bundle
+    alt: "Metabolic Health Bundle: dōTERRA MetaPWR Metabolic Assist and MetaPWR Metabolic Blend Softgels bottles beside a bag of Fiber with Lemon essential oil. Wholesale $75.00, 60 PV."
+    subtitle: The next step
+    image: assets/img/promos/2027-01/metabolic-health-bundle.webp
+    url: https://www.doterra.com/US/en/p/targeted-solutions-metabolic-bundle?OwnerID=88739
+    price: "Wholesale $75.00 (60 PV)"
+    text: >-
+      Ready for the next step? The Metabolic Health Bundle offers targeted metabolic support in one simple system
+      that's designed to work with your body, not against it.*
+footnote: "Also this month - FREE gifts for new members who join with at least 100 PV, and limited-time favorites while supplies last. Offers valid in the US while supplies last. *These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease."
+# New Member Promos - DMK "January Promotions" > "New Member" album (carousel slides 2-4; only 3 PV levels in January). Check every month.
+new_member:
+  title: New Member Promos
+  home_highlight: Reach 150 PV   # which card to feature on the home page (by title); the rest are on /join/
+  intro: Thinking about joining dōTERRA? New members qualify for these FREE gifts this month!
+  url: https://referral.doterra.me/88739
+  button: Create Your Account
+  items:
+    - title: Order 100 PV
+      subtitle: Free shipping, a mini YŌU guide, and the Rewards Welcome Gift
+      text: Order 100 PV for free shipping and a mini YŌU guide. Set up Subscribe to Save to get the Rewards Welcome Gift.
+      image: assets/img/promos/2027-01/new-member-100pv.webp
+      alt: "New member, order 100 PV: free shipping, mini YŌU guide, and set up Subscribe to Save to get the Rewards Welcome Gift."
+      url: https://referral.doterra.me/88739
+    - title: 125 PV Rewards Order
+      subtitle: Free Motivate 5 mL
+      text: Get the Product of the Month, dōTERRA Motivate 5 mL, FREE. Plus Peppermint 5 mL and a Glass Shaker with the Wellness Bundle (January only).
+      image: assets/img/promos/2027-01/new-member-125pv.webp
+      alt: "New member, 125 PV Rewards order: free Product of the Month Motivate 5 mL, plus Peppermint 5 mL and Glass Shaker with the Wellness Bundle. January only. Free shipping."
+      url: https://referral.doterra.me/88739
+    - title: Reach 150 PV
+      subtitle: Choose one free gift
+      text: Choose one free gift - the NEW Pebble Diffuser, On Guard + SuperMint Toothpastes, or the abōde Hand Wash Set.
+      image: assets/img/promos/2027-01/new-member-150pv.webp
+      alt: "New member, reach 150 PV: choose one free gift - NEW Pebble Diffuser, On Guard and SuperMint Toothpastes, or abōde Hand Wash Set. Free shipping."
+      url: https://referral.doterra.me/88739
+# Ongoing Limited-Time Offers - DMK "Limited Time Offers" folder (one gallery per LTO). Check every month.
+# Jan 2027: Castor Oil + Castor Oil Pack is no longer in the folder, so it was dropped. Prices unchanged from the pricing posts.
+ltos:
+  title: Ongoing Limited-Time Offers
+  intro: These favorites are only here for a limited time, while supplies last.
+  items:
+    - title: Midnight Forest 15 mL
+      price: "Wholesale $44.00 (44 PV)"
+      image: assets/img/promos/2026-12/lto-midnight-forest.webp
+      alt: "Midnight Forest Nature Blend 15 mL in front of a misty pine forest. Retail $58.67, Wholesale $44.00, PV 44.00."
+      url: https://www.doterra.com/US/en/p/midnight-forest-oil?OwnerID=88739
+    - title: Pocket Diffusers
+      subtitle: On Guard and InTune
+      price: "Wholesale $12 each (10 PV)"
+      image: assets/img/promos/2026-12/lto-pocket-diffusers.webp
+      alt: "dōTERRA On Guard Pocket Diffuser. Retail $16, Wholesale $12, PV 10. For a limited time, while supplies last."
+      url: https://www.doterra.com/US/en/pl/pocket-diffusers?OwnerID=88739
+    - title: Salon Essentials
+      subtitle: Protecting Shampoo and Smoothing Conditioner
+      price: "Wholesale $54 (46 PV)"
+      image: assets/img/promos/2026-12/lto-salon-essentials.webp
+      alt: "Salon Essentials Protecting Shampoo and Smoothing Conditioner on a stone shower ledge. Retail $72, Wholesale $54, PV 46. Available while supplies last."
+      url: https://www.doterra.com/US/en/pl/salon-essentials?OwnerID=88739
